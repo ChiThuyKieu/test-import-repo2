@@ -1,0 +1,342 @@
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+.box_top {
+        width: 100vw;
+        height: 2.78vw;
+        background-color: #EBEBEB;
+        position: absolute;
+        top: 0vw;
+        left: 0vw;
+        display: flex;
+        align-items: center; /* Căn giữa theo trục dọc */
+        justify-content: center; /* Căn giữa theo trục ngang */
+        text-align: center; /* Căn giữa văn bản */
+        color: #7b7b7b;
+}
+
+.logo_position{
+    display: flex;
+    width: 9.1667vw;
+    height: auto;
+    position: absolute;
+    top: 0.278vw;
+    left: 5.2083vw;
+}
+
+.arrange_textbox { /*bo tri va tao o text */
+    position: absolute;
+    top: 2.46vw;
+    left: 32.01389vw;
+    display: flex;
+    gap: 2.778vw; /* khoang cach cac o text*/
+    padding: 0.41667vw 0.06944vw;
+    font-size: 1.25vw;
+}
+
+.searchbox {
+    width: 13.1944vw;
+    height: 2.222vw;
+    border: none;
+    border-radius: 2.0833vw;
+    background-color: #EBEBEB;
+    padding-left: 2.43056vw;
+    box-sizing: border-box;
+    position: absolute;
+    top: 3.75vw;
+    left: 68.402778vw;
+    font-size: 0.902778vw;
+}
+.searchbox:focus {
+    border: 0.13889vw solid #7ebd78;
+    outline: none;
+}
+
+.search-icon_position{
+    display: flex;
+    width: 1.7361vw;
+    height: auto;
+    position: absolute;
+    top: 4.0278vw;
+    left: 68.75vw;
+    z-index: 2;
+}
+
+.bag_position{
+    display: flex;
+    width: 2.15vw;
+    height: auto;
+    position: absolute;
+    top: 3.81944vw; 
+    right: 15.2083vw;
+}
+
+.signin_button {
+    width: 5.8461vw;
+    height: 1.875vw;
+    background-color: #EBEBEB;
+    border-radius: 1.389vw;
+    display: flex;
+    
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 2.9vw;
+    right: 6.25vw;
+}
+
+.user_position {
+    display: flex;
+    width: 1.8056vw;
+    height: auto;
+    position: absolute;
+    top: 3.9583vw;
+    right: 3.40278vw;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 6.944vw;
+    left: 0vw;
+    display: flex;
+    align-items: center; /* Căn giữa theo trục dọc */
+    justify-content: center; /* Căn giữa theo trục ngang */
+    text-align: center; /* Căn giữa văn bản */
+    font-size: 1.11vw;
+    color: #000000;
+}
+
+.video {
+    display: block;
+    width: 89.583vw;
+    height: 49.3056vw;
+    position: absolute;
+    top: 12.5vw;
+    left: 50vw;
+    transform: translateX(-50%);
+}
+
+.cms_text {
+    font-size: 2.5vw;
+    text-align: center;
+    transform: translateX(-50%);
+    position: absolute;
+    top: 66vw;
+    left: 50%;
+}
+.cms_img1 {
+    width: 39.2361vw;
+    height: 27.778vw;
+    position: absolute;
+    top: 71.5278vw;
+    right: 50vw;
+}
+.cms_img2 {
+    width: 39.2361vw;
+    height: 27.778vw;
+    position: absolute;
+    top: 71.5278vw;
+    left: 50vw;
+}
+.cms_box {
+    display: flex;
+    width: 35.4167vw;
+    height: 5.5556vw;
+    background-color: #00000060;
+    backdrop-filter: blur(0.3472vw);
+    border-radius: 1.04167vw;   
+    z-index: 1;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 2.01389vw;
+    font-weight: normal;
+    position: absolute;
+    top: 92.3611vw;
+    left: 50vw;
+    transform: translateX(-50%);
+}
+.newproduct_text {
+    font-size: 1.389vw;
+    align-items: start;
+    position: absolute;
+    top: 100.8vw;
+    left: 5.02833vw;
+}
+
+.newproduct_box {
+    width: 100vw;
+    height: 91.67vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 104.0278vw;
+    left: 0vw;
+}
+.each_box {
+    display: flex;
+    column-gap: 2.0833vw;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: absolute;
+    left: 0vw;
+    top: 3.4722vw;
+}
+.each_box figure {
+    margin-left: 0vw;
+    margin-right: 0vw;
+}
+.each_box img {
+    width: 20.833vw;
+    height: auto;
+    margin-bottom: 0vw;
+}
+
+.each_box figcaption {
+    font-size: 1.3889vw;
+    justify-content: center;
+    text-align: center;
+    font-weight: lighter;
+    line-height: 1.9vw;
+    margin-top: 0.6944vw;
+    max-width: 20.833vw;
+    max-height: 6.25vw;
+}
+
+.seemore_button {
+    width: 10.4167vw;
+    height: 3.4722vw;
+    background-color: #C7C7C7;
+    border-radius: 3.4722vw;
+    position: absolute;
+    top: 86.8056vw;
+    right: 5.2083vw;
+    display: flex;
+    font-size: 1.3889vw;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.signup_table {
+    width: 43.75vw;
+    height: 32.6389vw;
+    background-color: #EBEBEB;
+    border-radius: 0.6944vw;
+    display: flex;
+    position: absolute;
+    left: 50vw;
+    transform: translateX(-50%);
+    top: 199.1667vw;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.3889vw;
+    line-height: 2.63889vw;
+}
+.infor_box {
+    width: 28.47222vw;
+    height: 4.1667vw;
+    background-color: #D9D9D9;
+    box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
+    border-radius: 2.778vw;
+    border: none;
+    display: flex;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.111vw;    
+    padding-left: 2.0833vw;
+}
+.infor_box:focus {
+    border: 0.13889vw solid #7ebd78; /* Màu viền khi người dùng nhập vào */
+    outline: none; /* Loại bỏ đường viền mặc định của trình duyệt */
+}
+
+.signup_button{
+    width: 10.41667vw;
+    height: 2.778vw;
+    background-color: #D9D9D9;
+    border-radius: 2.778vw;
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    bottom: 1.3889vw;
+    right: 7.63889vw;
+    text-align: center;
+    box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
+}
+
+
+.option_img {
+    width: 89.5833vw;
+    height: auto;
+    position: absolute;
+    top: 245vw;
+    left: 50vw;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.option_button {
+    width: 32.6389vw;
+    height: 4.1667vw;
+    border-radius: 5.5555vw;
+    border: 0.104167vw solid #FFF;
+    position: absolute;
+    left: 50vw;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.40);
+    backdrop-filter: blur(0.34722vw);
+    display: flex;
+    font-size: 2.01389vw;
+    text-align: left;
+    justify-content: center;
+    align-items: center;
+}
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 309.722vw;
+    left: 0vw;
+}
+
+.text_bottom { /*bo tri va tao o text */
+    position: absolute;
+    top: 0vw;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+}
+
+.text_bottom p {
+    margin-bottom: 0.83333vw;
+}
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 323.81944vw;
+    left: 0vw;
+    color: #FFF;
+}
