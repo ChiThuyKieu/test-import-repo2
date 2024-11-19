@@ -1,0 +1,279 @@
+/* Reponsive */
+
+/* Mobile & Tablet: width <= 1024 */
+@media only screen and (max-width: 64em) {
+    .box_top{
+        height: 5vw;
+        color: #000000;
+        z-index: 1;
+    }
+    .box_top h1{
+        font-size: 2.5vw;
+        position: absolute;
+        margin: 2vw 0vw;
+    }
+}
+
+
+
+
+
+
+/* Mobile: Width < 740px */
+@media only screen and (max-width: 46.1875em) {
+
+    .background {
+        height: 190vw;
+        overflow: hidden;
+        position: absolute;
+        top: 0vw;
+        background-position: center;
+    }
+    .background img{
+        object-fit: cover;
+    }
+
+    .logo_top img{
+        width: 80vw;
+        top: -10vw;
+    }
+    
+    .logo_top p {
+        font-size:6vw;
+        display: flex;
+        justify-content: center;
+        top: 40vw;
+        right: 50vw;
+        transform: translateX(50%);
+    }
+
+    .signin_table .title{
+        font-size: 6vw;
+    }
+
+    .signin_table {
+        width: 90vw;
+        height: 60vw;
+        border-radius: 3vw;
+        top: 60vw;
+        font-size: 3.5vw;
+        line-height: 4vw;
+        padding-top: 6vw;
+    }
+    
+    
+    .infor_box {
+        width: 75vw;
+        height: 11vw;
+        border-radius: 10vw;
+        box-shadow: 1vw 1vw 2vw 0vw rgba(0, 0, 0, 0.30);
+        font-size: 3vw;    
+        padding-left: 4vw;
+    }
+    .in1 {
+        top: 20vw;
+    }
+    .in2 {
+        top: 35vw;
+    }
+    .in3 {
+        top: 50vw;
+    }
+
+    .signin_table u {
+        bottom: 7.2vw;
+        left: 10vw;
+    }
+    
+    .infor_box:focus {
+        border: 0.5vw solid #7ebd78; 
+    }
+    
+    .signin_button{
+        width: 25vw;
+        height: 9vw;
+        border-radius: 10vw;
+        bottom: 4.5vw;
+        right: 4.3vw;
+        box-shadow: 1vw 1vw 2vw 0vw rgba(0, 0, 0, 0.30);
+    }
+
+    .icon_tag {
+        height: 5vw;
+        top: 177vw;
+    }
+    .icon_tag img {
+        width: 11vw;
+        height: auto;
+    }
+    
+    .option_bottom{
+        height: 30vw;
+        top: 182vw;
+    }
+    .text_bottom {
+        font-size: 2.5vw;
+        line-height: 1.8vw;
+        position: absolute;
+        top: 3vw;
+    }
+    
+    .text_bottom span {
+        font-size: 2.5vw;
+        font-weight: bold;
+    }
+    
+    .text1 {
+        left: 10vw;
+    }
+    .text2 {
+        left: 31vw;
+    }
+    .text3 {
+        left: 54vw;
+    }
+    .text4 {
+        left: 74vw;
+    }
+
+    .copyright{
+        height: 5vw;
+        top: 212vw;
+        font-size: 3vw;
+    }
+}
+
+    
+
+
+/* Tablet: Width >= 740px and Width < 1024px  */
+@media only screen and (min-width: 46.25em) and (max-width: 64em) {
+
+    .background {
+        height: 133.4vw;
+        overflow: hidden;
+        position: absolute;
+        top: 0vw;
+        background-position: center;
+    }
+    .background img{
+        object-fit: cover;
+    }
+
+    .logo_top img{
+        width: 50vw;
+        top: -7vw;
+    }
+    
+    .logo_top p {
+        font-size:4vw;
+        display: flex;
+        justify-content: center;
+        top: 23vw;
+        right: 50vw;
+        transform: translateX(50%);
+    }
+
+    .signin_table .title{
+        font-size: 5vw;
+    }
+
+    .signin_table {
+        width: 75vw;
+        height: 54vw;
+        border-radius: 3vw;
+        top: 37vw;
+        font-size: 3vw;
+        line-height: 4vw;
+        padding-top: 4vw;
+    }
+    
+    
+    .infor_box {
+        width: 60vw;
+        height: 9vw;
+        border-radius: 10vw;
+        box-shadow: 1vw 1vw 2vw 0vw rgba(0, 0, 0, 0.30);
+        font-size: 2.5vw;    
+        padding-left: 4vw;
+    }
+    .in1 {
+        top: 20vw;
+    }
+    .in2 {
+        top: 33vw;
+    }
+    .in3 {
+        top: 46vw;
+    }
+
+    .signin_table u {
+        bottom: 6.5vw;
+        left: 10vw;
+    }
+    
+    .infor_box:focus {
+        border: 0.3vw solid #7ebd78; 
+    }
+    
+    .signin_button{
+        width: 18vw;
+        height: 7vw;
+        border-radius: 10vw;
+        bottom: 4.5vw;
+        right: 4.3vw;
+        box-shadow: 1vw 1vw 2vw 0vw rgba(0, 0, 0, 0.30);
+    }
+
+    .icon_tag {
+        height: 5vw;
+        top: 128.6vw;
+    }
+    .icon_tag img {
+        width: 11vw;
+        height: auto;
+    }
+    
+    .option_bottom{
+        height: 27vw;
+        top: 133.6vw
+    }
+    .text_bottom {
+        font-size: 2vw;
+        line-height: 1.8vw;
+        margin-bottom: 0.83333vw;
+        position: absolute;
+        top: 3vw;
+    }
+    
+    .text_bottom span {
+        font-size: 2.2vw;
+        color: #000;
+        font-weight: bold;
+    }
+    
+    .text1 {
+        position: absolute;
+        left: 10vw;
+    }
+    .text2 {
+        position: absolute;
+        left: 31vw;
+    }
+    .text3 {
+        position: absolute;
+        left: 54vw;
+    }
+    .text4 {
+        position: absolute;
+        left: 74vw;
+    }
+
+
+    .copyright{
+        height: 3vw;
+        top: 160.6vw;
+        font-size: 2vw;
+    }
+}
+
