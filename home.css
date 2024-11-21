@@ -362,11 +362,6 @@ body {
     top: 278.68056vw;
 }
 
-.option_button .box1{
-    position: absolute;
-    top: 100vw;
-    z-index: 1;
-}
 
 .option_bottom {
     width: 100vw;
@@ -426,8 +421,3 @@ body {
     left: 0vw;
     color: #FFF;
 }
-
-
-
-
-
