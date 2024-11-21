@@ -1,5 +1,6 @@
 /* Cài đặt chung */
-*, body {
+*,
+body {
     font-family: 'JetBrains Mono';
     box-sizing: border-box;
 }
@@ -13,6 +14,8 @@
 .split__left {
     flex-grow: 1;
     background-color: #3C5CFF;
+    position: relative;
+    /* Cần để định vị chính xác các ảnh */
 }
 
 .split__right {
@@ -64,9 +67,12 @@
     left: 20px;
     font-size: 1em;
     transition: 0.4s;
-    user-select: none;      /* Ngăn chọn văn bản */
-    pointer-events: none;   /* Bấm xuyên qua */
-    visibility: visible;    /* Đảm bảo thẻ vẫn hiển thị */
+    user-select: none;
+    /* Ngăn chọn văn bản */
+    pointer-events: none;
+    /* Bấm xuyên qua */
+    visibility: visible;
+    /* Đảm bảo thẻ vẫn hiển thị */
 }
 
 /* focus: bấm vào thì di chuyển, valid: giữ vị trí nổi  */
@@ -89,4 +95,42 @@
 
 .form__button:hover {
     background: linear-gradient(45deg, greenyellow, dodgerblue);
+}
+
+
+.split__left {
+    flex-grow: 1;
+    background-color: #3C5CFF;
+    position: relative;
+    overflow: hidden; /* Giới hạn nội dung trong vùng phần tử */
+}
+
+.shoe {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    border-radius: 20%; /* Bo góc hình ảnh */
+    object-fit: cover; /* Đảm bảo hình ảnh vừa khít trong khung */
+    transform: translate(-50%, -50%); /* Canh chỉnh ảnh dựa trên tâm */
+}
+
+/* Vị trí của từng hình ảnh */
+.shoe1 {
+    top: 20%; left: 30%;
+}
+
+.shoe2 {
+    top: 40%; left: 70%;
+}
+
+.shoe3 {
+    top: 60%; left: 40%;
+}
+
+.shoe4 {
+    top: 80%; left: 75%;
+}
+
+.shoe5 {
+    top: 90%; left: 25%;
 }
