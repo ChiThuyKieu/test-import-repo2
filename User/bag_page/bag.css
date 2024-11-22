@@ -126,7 +126,11 @@ body {
 
 
 
-
+.bag{
+    display: flex;
+    width: 100vw;
+    height: fit-content;
+}
 .order_box {
     width: 43.75vw;
     height: 33.6805556vw;
