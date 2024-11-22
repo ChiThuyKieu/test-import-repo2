@@ -13,6 +13,11 @@ body {
         justify-content: center; /* Căn giữa theo trục ngang */
         text-align: center; /* Căn giữa văn bản */
         color: #7b7b7b;
+        
+}
+
+.box_top h1 {
+    font-size: 1.11vw; font-weight: normal
 }
 
 .logo_position{
@@ -58,7 +63,7 @@ body {
     height: auto;
     position: absolute;
     top: 4.0278vw;
-    left: 68.75vw;
+    right: 29.4vw;
     z-index: 2;
 }
 
@@ -99,6 +104,15 @@ body {
     right: 3.40278vw;
 }
 
+.option-mobile_position{
+    display: none;
+    width: 5vw;
+    height: auto;
+    position: absolute;
+    top: 9.24vw;
+    right:6vw;
+}
+
 .box_top2 {
     width: 100vw;
     height: 5.556vw;
@@ -130,7 +144,7 @@ body {
     transform: translateX(-50%);
     position: absolute;
     top: 66vw;
-    left: 50%;
+    left: 50vw;
 }
 .cms_img1 {
     width: 39.2361vw;
@@ -165,8 +179,13 @@ body {
     left: 50vw;
     transform: translateX(-50%);
 }
+
+
+
+
 .newproduct_text {
     font-size: 1.389vw;
+    display: flex;
     align-items: start;
     position: absolute;
     top: 100.8vw;
@@ -188,15 +207,14 @@ body {
     flex-wrap: wrap;
     position: absolute;
     left: 0vw;
-    top: 3.4722vw;
+    top: 107.5vw;
 }
 .each_box figure {
-    margin-left: 0vw;
-    margin-right: 0vw;
+    margin: 0vw 0vw 2.63889vw 0vw;
 }
 .each_box img {
     width: 20.833vw;
-    height: auto;
+    height: 20.833vw;
     margin-bottom: 0vw;
 }
 
@@ -204,7 +222,6 @@ body {
     font-size: 1.3889vw;
     justify-content: center;
     text-align: center;
-    font-weight: lighter;
     line-height: 1.9vw;
     margin-top: 0.6944vw;
     max-width: 20.833vw;
@@ -217,7 +234,7 @@ body {
     background-color: #C7C7C7;
     border-radius: 3.4722vw;
     position: absolute;
-    top: 86.8056vw;
+    top: 83.33333vw;
     right: 5.2083vw;
     display: flex;
     font-size: 1.3889vw;
@@ -241,6 +258,16 @@ body {
     font-size: 1.3889vw;
     line-height: 2.63889vw;
 }
+.signup_table .title{
+    font-size: 2.222vw;
+}
+
+.signup_table u {
+    position: absolute;
+    bottom: 1.3889vw;
+    left: 5vw;
+}
+
 .infor_box {
     width: 28.47222vw;
     height: 4.1667vw;
@@ -250,11 +277,23 @@ body {
     border: none;
     display: flex;
     position: absolute;
+    top: 9.7222vw;
     left: 50%;
     transform: translateX(-50%);
     font-size: 1.111vw;    
     padding-left: 2.0833vw;
 }
+
+.in1 {
+    top: 9.7222vw;
+}
+.in2 {
+    top: 15.9722vw;
+}
+.in3 {
+    top: 22.222vw;
+}
+
 .infor_box:focus {
     border: 0.13889vw solid #7ebd78; /* Màu viền khi người dùng nhập vào */
     outline: none; /* Loại bỏ đường viền mặc định của trình duyệt */
@@ -270,7 +309,7 @@ body {
     justify-content: center;
     align-items: center;
     bottom: 1.3889vw;
-    right: 7.63889vw;
+    right: 6.55vw;
     text-align: center;
     box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
 }
@@ -303,6 +342,27 @@ body {
     align-items: center;
 }
 
+.box1 {
+    top: 253.80556vw;
+}
+
+.box2 {
+    top: 259.93056vw;
+}
+
+.box3 {
+    top: 266.18056vw;
+}
+
+.box4 {
+    top: 272.43056vw;
+}
+
+.box5 {
+    top: 278.68056vw;
+}
+
+
 .option_bottom {
     width: 100vw;
     height: 14.23611vw;
@@ -313,18 +373,39 @@ body {
 }
 
 .text_bottom { /*bo tri va tao o text */
-    position: absolute;
-    top: 0vw;
+    white-space: nowrap;
     /* gap: 2.778vw; */
     font-size: 0.97222vw;
     color: #7b7b7b;
     line-height: 1.1vw;
     text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
 }
 
-.text_bottom p {
-    margin-bottom: 0.83333vw;
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
 }
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
 
 .copyright {
     width: 100vw;
@@ -336,7 +417,7 @@ body {
     text-align: center;
     font-size: 1.180556vw;
     position: absolute;
-    top: 323.81944vw;
+    top: 323.95811vw;
     left: 0vw;
     color: #FFF;
 }

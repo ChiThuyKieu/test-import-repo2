@@ -1,0 +1,331 @@
+
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+.box_top {
+        width: 100vw;
+        height: 2.78vw;
+        background-color: #EBEBEB;
+        position: absolute;
+        top: 0vw;
+        left: 0vw;
+        display: flex;
+        align-items: center; /* Căn giữa theo trục dọc */
+        justify-content: center; /* Căn giữa theo trục ngang */
+        text-align: center; /* Căn giữa văn bản */
+        color: #7b7b7b;
+        
+}
+
+.box_top h1 {
+    font-size: 1.11vw; font-weight: normal
+}
+
+.logo_position{
+    display: flex;
+    width: 9.1667vw;
+    height: auto;
+    position: absolute;
+    top: 0.278vw;
+    left: 5.2083vw;
+}
+
+.arrange_textbox { /*bo tri va tao o text */
+    position: absolute;
+    top: 2.46vw;
+    left: 32.01389vw;
+    display: flex;
+    gap: 2.778vw; /* khoang cach cac o text*/
+    padding: 0.41667vw 0.06944vw;
+    font-size: 1.25vw;
+}
+
+.searchbox {
+    width: 13.1944vw;
+    height: 2.222vw;
+    border: none;
+    border-radius: 2.0833vw;
+    background-color: #EBEBEB;
+    padding-left: 2.43056vw;
+    box-sizing: border-box;
+    position: absolute;
+    top: 3.75vw;
+    left: 68.402778vw;
+    font-size: 0.902778vw;
+}
+.searchbox:focus {
+    border: 0.13889vw solid #7ebd78;
+    outline: none;
+}
+
+.search-icon_position{
+    display: flex;
+    width: 1.7361vw;
+    height: auto;
+    position: absolute;
+    top: 4.0278vw;
+    right: 29.4vw;
+    z-index: 2;
+}
+
+.bag_position{
+    display: flex;
+    width: 2.15vw;
+    height: auto;
+    position: absolute;
+    top: 3.81944vw; 
+    right: 15.2083vw;
+}
+
+.user_name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 3.5vw;
+    right: 5.8vw;
+}
+
+.user_position {
+    display: flex;
+    width: 1.8056vw;
+    height: auto;
+    position: absolute;
+    top: 3.9583vw;
+    right: 3.40278vw;
+}
+
+.option-mobile_position{
+    display: none;
+    width: 5vw;
+    height: auto;
+    position: absolute;
+    top: 9.24vw;
+    right:6vw;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 6.944vw;
+    left: 0vw;
+    display: flex;
+    align-items: center; /* Căn giữa theo trục dọc */
+    justify-content: center; /* Căn giữa theo trục ngang */
+    text-align: center; /* Căn giữa văn bản */
+    font-size: 1.11vw;
+    color: #000000;
+}
+
+
+
+
+.order_box {
+    width: 43.75vw;
+    height: 33.6805556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 18.75vw;
+    right: 5.208333vw;
+}
+
+.set_box{
+    display: flex;
+    flex-direction: column;
+    gap: 0.69444vw;
+    justify-content: flex-start;
+    position: absolute;
+    top: 18.75vw;
+    left: 5.208333vw;
+}
+
+.product_box {
+    width: 43.75vw;
+    height: 13.889vw;
+    border: 0.12vw solid #000;
+    display: flex;
+    gap: 1.38889vw;
+    position: absolute;
+    box-sizing: border-box;
+    flex-wrap: wrap; /* Cho phép các sản phẩm xuống dòng nếu không đủ không gian */
+    margin-bottom: 1vw; /* Thêm khoảng cách giữa các sản phẩm */
+    padding: 0;
+
+}
+
+.product_box img {
+    max-width: 100%;
+    max-height: 100%;
+    border-right: 0.12vw solid #000;
+    object-fit: cover;
+}
+.text_box {
+    display: flex;
+    padding-top: 1.5vw;
+    font-size: 1.25vw;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+.text_box p {
+    margin: 0;
+}
+.product_price {
+    font-size: 0.902778vw;
+    color: #CB0000;
+    padding-top: 0.2vw;
+}
+.product_size{
+    font-size: 0.902778vw;
+    padding-top: 1vw;
+}
+.product_available {   
+    font-size: 0.69vw;
+    padding-top: 2.9vw;
+    
+}
+.quantity_box {
+    width: 5.5556vw;
+    height: 2.083333vw;
+    border: 0.12vw solid #000;
+    display: flex;
+    align-items: center;
+    margin-top: 0.4vw;
+    padding: 0vw 0.7vw 0vw 0.7vw;
+    box-sizing: border-box;
+}
+.quantity_box p{
+    margin-right: 1.6vw;
+    justify-content: flex-start;
+}
+.quantity_button{
+    display: flex;
+    white-space: none;
+}
+.down {
+    display: inline-block;
+    width: 0.6vw;
+    height: 0.6vw;
+    border: solid black;
+    border-width: 0.13889vw 0.13889vw 0 0;
+    transform: rotate(-135deg);
+
+}
+.up {
+    display: inline-block;
+    width: 0.6vw;
+    height: 0.6vw;
+    border: solid black;
+    border-width: 0.13889vw 0.13889vw 0 0;
+    transform: rotate(45deg);
+
+}
+
+.select_button{
+    width: 1.597222vw;
+    height: 1.597222vw;
+    border: 0.138889vw solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -11.18055556vw;
+    margin-left: 25vw;
+}
+.selected{
+    width: 1.319444vw;
+    height: 1.319444vw;
+    border-radius: 50%;
+    background-color: #000;
+}
+.delete_button{
+    width: 1.52778vw;
+    height: auto;
+    margin-top: 7.2vw;
+    margin-left: 25.555556vw;
+}
+.delete_button img {
+    width: 100%;
+    height: auto;
+    border: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 309.722vw;
+    left: 0vw;
+    object-position: center;
+    
+}
+
+.text_bottom { /*bo tri va tao o text */
+    white-space: nowrap;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
+}
+
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
+}
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 323.95811vw;
+    left: 0vw;
+    color: #FFF;
+}
