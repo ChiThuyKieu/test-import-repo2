@@ -1,10 +1,15 @@
 /* Cài đặt chung */
-*,
-body {
-    font-family: 'JetBrains Mono';
+*{
     box-sizing: border-box;
 }
+html {
+    font-family: 'JetBrains Mono';
+    font-size: 62.5%;
+}
 
+body {
+    font-size: 1.6rem;
+}
 /* Block: split */
 .split {
     display: flex;
@@ -14,8 +19,8 @@ body {
 .split__left {
     flex-grow: 1;
     background-color: #3C5CFF;
-    position: relative;
     /* Cần để định vị chính xác các ảnh */
+    position: relative;
 }
 
 .split__right {
@@ -116,21 +121,21 @@ body {
 
 /* Vị trí của từng hình ảnh */
 .shoe1 {
-    top: 20%; left: 30%;
+    top: 15%; left: 30%;
 }
 
 .shoe2 {
-    top: 40%; left: 70%;
+    top: 30%; left: 70%;
 }
 
 .shoe3 {
-    top: 60%; left: 40%;
+    top: 50%; left: 40%;
 }
 
 .shoe4 {
-    top: 80%; left: 75%;
+    top: 70%; left: 75%;
 }
 
 .shoe5 {
-    top: 90%; left: 25%;
+    top: 80%; left: 25%;
 }
