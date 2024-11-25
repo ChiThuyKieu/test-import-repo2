@@ -23,7 +23,7 @@
 @media only screen and (max-width: 46.1875em) {
 
     .background {
-        height: 190vw;
+        height: 225vw;
         overflow: hidden;
         position: absolute;
         top: 0vw;
@@ -100,48 +100,67 @@
 
     .icon_tag {
         height: 5vw;
-        top: 177vw;
+        top: 217.9vw;
     }
     .icon_tag img {
         width: 11vw;
         height: auto;
     }
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     .option_bottom{
         height: 30vw;
-        top: 182vw;
+        top: 223vw
     }
     .text_bottom {
         font-size: 2.5vw;
         line-height: 1.8vw;
+        margin-bottom: 0.83333vw;
         position: absolute;
         top: 3vw;
     }
     
     .text_bottom span {
         font-size: 2.5vw;
+        color: #000;
         font-weight: bold;
     }
     
     .text1 {
+        position: absolute;
         left: 10vw;
     }
     .text2 {
+        position: absolute;
         left: 31vw;
     }
     .text3 {
+        position: absolute;
         left: 54vw;
     }
     .text4 {
+        position: absolute;
         left: 74vw;
     }
 
+
     .copyright{
         height: 5vw;
-        top: 212vw;
+        top: 253vw;
         font-size: 3vw;
     }
 }
+
 
     
 

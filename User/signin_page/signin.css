@@ -104,6 +104,7 @@ body {
     position: absolute;
     bottom: 1.3889vw;
     left: 12.708333vw;
+    color: #FFF;
 }
 
 .infor_box:focus {

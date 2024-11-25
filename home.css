@@ -94,6 +94,18 @@ body {
     top: 2.9vw;
     right: 6.25vw;
 }
+.user_name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 3.5vw;
+    right: 5.8vw;
+}
 
 .user_position {
     display: flex;
@@ -209,9 +221,19 @@ body {
     left: 0vw;
     top: 107.5vw;
 }
+.each_box a{
+    text-decoration: none;
+    color: #000;
+}
+
 .each_box figure {
     margin: 0vw 0vw 2.63889vw 0vw;
+    border: 0.13888vw solid transparent;
 }
+.each_box figure:focus{
+    border: 0.13888vw solid #000;
+}
+
 .each_box img {
     width: 20.833vw;
     height: 20.833vw;
@@ -421,3 +443,121 @@ body {
     left: 0vw;
     color: #FFF;
 }
+
+
+
+
+
+/* Ẩn checkbox */
+.hidden-checkbox {
+    display: none;
+  }
+  
+  /* Overlay phủ toàn màn hình */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 10;
+  }
+  
+  /* Popup ban đầu bị ẩn */
+  .popup {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    position: fixed;
+    top: 0vw;
+    left: 0vw;  
+    background-color: rgba(0, 0, 0, 0.50);
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+
+
+
+.signup_table_after {
+    width: 43.75vw;
+    height: 32.6389vw;
+    background-color: #EBEBEB;
+    border-radius: 0.6944vw;
+    display: flex;
+    position: absolute;
+    left: 50vw;
+    top: 50vh;
+    transform: translate(-50%,-50%);
+    justify-content: center;
+    text-align: center;
+    font-size: 1.3889vw;
+    line-height: 2.63889vw;
+}
+.signup_table_after .title_after{
+    font-size: 2.222vw;
+}
+
+.signup_table_after u {
+    position: absolute;
+    bottom: 1.3889vw;
+    left: 5vw;
+}
+
+.infor_box_after {
+    width: 28.47222vw;
+    height: 4.1667vw;
+    background-color: #D9D9D9;
+    box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
+    border-radius: 2.778vw;
+    border: none;
+    display: flex;
+    position: absolute;
+    top: 9.7222vw;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.111vw;    
+    padding-left: 2.0833vw;
+}
+
+.in1_after {
+    top: 9.7222vw;
+}
+.in2_after {
+    top: 15.9722vw;
+}
+.in3_after {
+    top: 22.222vw;
+}
+
+.infor_box_after:focus {
+    border: 0.13889vw solid #7ebd78; /* Màu viền khi người dùng nhập vào */
+    outline: none; /* Loại bỏ đường viền mặc định của trình duyệt */
+}
+
+.signup_button_after{
+    width: 10.41667vw;
+    height: 2.778vw;
+    background-color: #D9D9D9;
+    border-radius: 2.778vw;
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    bottom: 1.3889vw;
+    right: 6.55vw;
+    text-align: center;
+    box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
+}
+
+  
+  /* Hiển thị popup khi checkbox được chọn */
+  .hidden-checkbox:checked ~ .popup {
+    display: block;
+  }
+  
+
+  

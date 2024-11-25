@@ -76,6 +76,24 @@ body {
     right: 15.2083vw;
 }
 
+.signin_button {
+    width: 5.8461vw;
+    height: 1.875vw;
+    background-color: #EBEBEB;
+    border-radius: 1.389vw;
+    display: flex;
+    
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 2.9vw;
+    right: 6.25vw;
+}
 .user_name {
     display: flex;
     align-items: center;
