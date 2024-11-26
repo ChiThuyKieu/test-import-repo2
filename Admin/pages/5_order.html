@@ -75,9 +75,65 @@
             </div>
         </nav>
         <div class="container__content">
-            <h1>order</h1>
+            <table id="orderTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Order</th>
+                        <th onclick="sortTable(1)">Customer</th>
+                        <th onclick="sortTable(2)">Type</th>
+                        <th onclick="sortTable(3)">Status</th>
+                        <th onclick="sortTable(4)">Product</th>
+                        <th onclick="sortTable(5)">Total</th>
+                        <th onclick="sortTable(6)">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#163649</td>
+                        <td>David BC</td>
+                        <td>Shipping</td>
+                        <td>Paid</td>
+                        <td>2</td>
+                        <td>$6,569</td>
+                        <td>Jun 9</td>
+                    </tr>
+                    <tr>
+                        <td>#654616</td>
+                        <td>William Ne</td>
+                        <td>Shipping</td>
+                        <td>Cancel</td>
+                        <td>2</td>
+                        <td>$9,499</td>
+                        <td>Feb 15</td>
+                    </tr>
+                    <!-- Thêm các dòng dữ liệu khác ở đây -->
+                </tbody>
+            </table>
         </div>
     </div>
+    <script>
+        function sortTable(columnIndex) {
+            const table = document.getElementById("orderTable");
+            const rows = Array.from(table.rows).slice(1); // Lấy tất cả các dòng trừ tiêu đề
+            const isNumeric = columnIndex === 4 || columnIndex === 5; // Cột số sản phẩm hoặc tổng giá trị
+    
+            rows.sort((rowA, rowB) => {
+                const cellA = rowA.cells[columnIndex].innerText.trim();
+                const cellB = rowB.cells[columnIndex].innerText.trim();
+    
+                if (isNumeric) {
+                    // Sắp xếp số
+                    return parseFloat(cellA.replace(/[^0-9.-]+/g, "")) - parseFloat(cellB.replace(/[^0-9.-]+/g, ""));
+                }
+                // Sắp xếp chữ
+                return cellA.localeCompare(cellB);
+            });
+    
+            // Xóa các dòng cũ
+            rows.forEach(row => table.tBodies[0].appendChild(row));
+        }
+    </script>
+    
 </body>
 
 </html>

@@ -132,12 +132,38 @@ body {
 /* ==========content=========== */
 .container__content {
     flex-grow: 9;
-
     flex-basis: 0;
     /* Đảm bảo Flexbox chia tỷ lệ chính xác */
     background-color: #F7F7F7;
 
-    background: #C9CCD3;
-    background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.50) 0%, rgba(0, 0, 0, 0.50) 100%);
-    background-blend-mode: lighten;
+    display: grid;
+    grid-template-areas:
+        "header detail-1"
+        "order detail-2"
+        "order detail-3"
+        "order detail-4";
+}
+
+
+/* ================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 1.6rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #f4f4f4;
+    cursor: pointer;
+}
+
+th:hover {
+    background-color: #e0e0e0;
 }

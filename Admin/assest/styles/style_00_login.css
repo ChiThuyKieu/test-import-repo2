@@ -4,12 +4,8 @@
 }
 html {
     font-family: 'JetBrains Mono';
-    font-size: 62.5%;
 }
 
-body {
-    font-size: 1.6rem;
-}
 /* Block: split */
 .split {
     display: flex;
@@ -138,4 +134,11 @@ body {
 
 .shoe5 {
     top: 80%; left: 25%;
+}
+
+/* tablet and mobile */
+@media screen and (max-width: 768px){
+    .split__left {
+        display: none;
+    }
 }

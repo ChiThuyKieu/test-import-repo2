@@ -25,12 +25,23 @@
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="../assest/styles/reset.css">
-    <link rel="stylesheet" href="../assest/styles/style_01_dashboard.css">
+    <link rel="stylesheet" href="../assest/styles/style_01_overview.css">
+    <link rel="stylesheet" href="../assest/responsive/overview_responsive.css">
 </head>
 
 <body>
+    <!-- tablet & mobile menu -->
+    <nav class="nav-small">
+        <div class="sidebar__logo">
+            <img src="../assest/images/logo/cirlce_white.PNG" alt="logo">
+            <p>HSH Store</p>
+        </div>
+    </nav>
     <div class="Container">
         <nav class="container__sidebar">
             <div class="sidebar__logo">
@@ -75,7 +86,85 @@
             </div>
         </nav>
         <div class="container__content">
-            <h1>overview</h1>
+            <!-- <div class="time">
+                <p class="time_items">Last 24 hour</p>
+                <p class="time_items">Last weeks</p>
+                <p class="time_items">Last month</p>
+                <p class="time_items">Last Year</p>
+            </div> -->
+            <div class="detail">
+                <div class="detail__items">
+                    <img class="grid-item-1" src="../assest/images/overview_page/revenue.png" alt="Total Revenue">
+                    <!-- <i class="fa-solid fa-hand-holding-dollar grid-item-1"></i> -->
+                    <p class="grid-item-2">Total Revenue</p>
+                    <p class="grid-item-3">$2,895,456</p>
+                    <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
+                    <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
+                    <p class="grid-item-5">16%</p>
+                    <p class="grid-item-6">last 7 days</p>
+                </div>
+                <div class="detail__items">
+                    <img class="grid-item-1" src="../assest/images/overview_page/customer-review.png"
+                        alt="Total Customer">
+                    <!-- <i class="fa-solid fa-people-group grid-item-1" ></i> -->
+                    <p class="grid-item-2">Total Customer</p>
+                    <p class="grid-item-3">5,582,624</p>
+                    <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
+                    <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
+                    <p class="grid-item-5">30%</p>
+                    <p class="grid-item-6">last 7 days</p>
+                </div>
+                <div class="detail__items">
+                    <img class="grid-item-1" src="../assest/images/overview_page/transaction.png"
+                        alt="Total Transaction">
+                    <!-- <i class="fa-solid fa-money-bill-transfer grid-item-1"></i> -->
+                    <p class="grid-item-2">Total Transaction</p>
+                    <p class="grid-item-3">1,789,109</p>
+                    <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
+                    <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
+                    <p class="grid-item-5">26%</p>
+                    <p class="grid-item-6">last 7 days</p>
+                </div>
+                <div class="detail__items">
+                    <!-- <img class="grid-item-1" src="../assest/images/overview_page/product.png" alt="Total Revenue"> -->
+                    <img class="grid-item-1" src="../assest/images/overview_page/products.png" alt="">
+                    <!-- <i class="fa-brands fa-product-hunt grid-item-1 "></i> -->
+                    <p class="grid-item-2">Total Product</p>
+                    <p class="grid-item-3">$2,895,456</p>
+                    <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
+                    <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
+                    <p class="grid-item-5">16%</p>
+                    <p class="grid-item-6">last 7 days</p>
+                </div>
+            </div>
+            <div class="chart">
+                <div class="chart__items-1">
+                    <iframe title="Revenue Growth (USD)" aria-label="Grouped Columns" id="datawrapper-chart-85HsH"
+                        src="https://datawrapper.dwcdn.net/85HsH/6/" scrolling="no" frameborder="0"
+                        style="width: 0; min-width: 100%; border: none;" height="448" data-external="1"></iframe>
+                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    </script>
+                </div>
+                <div class="chart__items-2">
+                    <iframe title="Customer Growth" aria-label="Map" id="datawrapper-chart-vDFBP"
+                        src="https://datawrapper.dwcdn.net/vDFBP/2/" scrolling="no" frameborder="0"
+                        style="width: 0; min-width: 100% !important; border: none;" height="553"
+                        data-external="1"></iframe>
+                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    </script>
+                </div>
+                <div class="chart__items-3">
+                    <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
+                        src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
+                        style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
+                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    </script>
+                </div>
+                <div class="chart__items-4">
+                    <p>Top Product</p>
+                    <p>top 3 of the week based on total sold</p>
+                </div>
+            </div>
         </div>
     </div>
 </body>

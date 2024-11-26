@@ -33,7 +33,7 @@
 	<link rel="preload" href="assest/fonts/stylesheet.css" as="font" type="font/woff2" crossorigin>
 
 	<link rel="stylesheet" href="assest/styles/reset.css">
-	<link rel="stylesheet" href="assest/styles/style_login.css">
+	<link rel="stylesheet" href="assest/styles/style_00_login.css">
 </head>
 
 <body>
@@ -44,28 +44,29 @@
 			<img src="assest/images/login_page/login3.png" alt="Image 3" class="shoe shoe3">
 			<img src="assest/images/login_page/login4.png" alt="Image 4" class="shoe shoe4">
 			<img src="assest/images/login_page/login5.png" alt="Image 5" class="shoe shoe5">
-		  </div>
-		  
+		</div>
+
 		<div class="split__right">
 			<div class="split__center">
 				<img class="split__icon" src="assest/images/login_page/login_admin_icon.png" />
 				<h1 class="split__title">Hello Admin!</h1>
-				<form class="form" action="pages/1_overview.html">
-					<div class="form__input-box">
-						<input class="form__input" type="text" required autocomplete="off" />
-						<span class="form__label">Name</span>
-					</div>
-					<div class="form__input-box">
-						<input class="form__input" type="password" required />
-						<span class="form__label">Password</span>
-					</div>
-					<div class="form__input-box">
-						<input class="form__button" type="submit" value="Submit" />
-					</div>
-				</form>
+				<form class="form" onsubmit="handleLogin(event)">
+                    <div class="form__input-box">
+                        <input id="username" class="form__input" type="text" required autocomplete="off" />
+                        <span class="form__label">Name</span>
+                    </div>
+                    <div class="form__input-box">
+                        <input id="password" class="form__input" type="password" required />
+                        <span class="form__label">Password</span>
+                    </div>
+                    <div class="form__input-box">
+                        <input class="form__button" type="submit" value="Submit" />
+                    </div>
+                </form>
 			</div>
 		</div>
 	</div>
+	<script src="logic/login.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,44 @@
+/* PC */
+@media screen and (min-width: 992px) {
+    .nav-small {
+        display: none;
+    }
+}
+/* Tablet */
+@media screen and (max-width: 991px) {
+    .container__sidebar {
+        display: none;
+    }
+
+    .container__content {
+        margin-left: 0;
+    }
+
+    .detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .detail__items {
+        width: 100%;
+        /* Đảm bảo ô con chiếm toàn bộ chiều rộng cột */
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .grid-item-1 {
+        width: 20%;
+    }
+
+    .grid-item-3 {
+        font-size: 24px;
+    }
+    .grid-item-6{
+        font-size: 100%;
+    }
+    .chart {
+        display: block;
+    }
+}
