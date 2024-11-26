@@ -35,6 +35,9 @@
     .signin_button {
         display: none;
     }
+    .user_name{
+        display: none;
+    }
 
     .box_top2 {
         height: 12vw;

@@ -31,6 +31,9 @@
     .searchbox:focus{
         border: 0.2vw solid #7ebd78;
     }
+    .signin_button{
+        display: none;
+    }
     .user_name{
         display: none;
        }

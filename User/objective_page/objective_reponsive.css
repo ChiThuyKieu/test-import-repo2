@@ -31,6 +31,9 @@
     .searchbox:focus{
         border: 0.2vw solid #7ebd78;
     }
+    .signin_button{
+        display: none;
+    }
     .user_name{
         display: none;
        }
@@ -116,7 +119,7 @@
 
     .option_bottom{
         height: 30vw;
-        top: 182.1vw
+        top: 223vw
     }
     .text_bottom {
         font-size: 2.5vw;
@@ -152,7 +155,7 @@
 
     .copyright{
         height: 5vw;
-        top: 212.1vw;
+        top: 253vw;
         font-size: 3vw;
     }
 
@@ -246,7 +249,7 @@
 
     .option_bottom{
         height: 27vw;
-        top: 90vw
+        top: 121vw
     }
     .text_bottom {
         font-size: 2vw;
@@ -282,7 +285,7 @@
 
     .copyright{
         height: 3vw;
-        top: 117vw;
+        top: 148vw;
         font-size: 2vw;
     }
 
