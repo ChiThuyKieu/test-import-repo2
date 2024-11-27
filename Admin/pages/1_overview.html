@@ -36,12 +36,24 @@
 
 <body>
     <!-- tablet & mobile menu -->
-    <nav class="nav-small">
+    <div class="nav-small">
+        <lable class="toggle-menu">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 448 512"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                <path fill="currentColor"
+                    d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+            </svg>
+        </lable>
         <div class="sidebar__logo">
-            <img src="../assest/images/logo/cirlce_white.PNG" alt="logo">
+            <img src="../assest/images/logo/HSH_white.jpg" alt="logo">
             <p>HSH Store</p>
         </div>
-    </nav>
+        <div class="sidebar__account">
+            <img src="../assest/images/icon/admin_icon.png" alt="admin_icon">
+            <p>Nguyen Van A</p>
+        </div>
+    </div>
+    <!-- PC -->
     <div class="Container">
         <nav class="container__sidebar">
             <div class="sidebar__logo">
@@ -97,7 +109,7 @@
                     <img class="grid-item-1" src="../assest/images/overview_page/revenue.png" alt="Total Revenue">
                     <!-- <i class="fa-solid fa-hand-holding-dollar grid-item-1"></i> -->
                     <p class="grid-item-2">Total Revenue</p>
-                    <p class="grid-item-3">$2,895,456</p>
+                    <p class="grid-item-3">$995,456</p>
                     <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
                     <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
                     <p class="grid-item-5">16%</p>
@@ -108,7 +120,7 @@
                         alt="Total Customer">
                     <!-- <i class="fa-solid fa-people-group grid-item-1" ></i> -->
                     <p class="grid-item-2">Total Customer</p>
-                    <p class="grid-item-3">5,582,624</p>
+                    <p class="grid-item-3">582,624</p>
                     <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
                     <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
                     <p class="grid-item-5">30%</p>
@@ -119,7 +131,7 @@
                         alt="Total Transaction">
                     <!-- <i class="fa-solid fa-money-bill-transfer grid-item-1"></i> -->
                     <p class="grid-item-2">Total Transaction</p>
-                    <p class="grid-item-3">1,789,109</p>
+                    <p class="grid-item-3">789,109</p>
                     <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
                     <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
                     <p class="grid-item-5">26%</p>
@@ -130,7 +142,7 @@
                     <img class="grid-item-1" src="../assest/images/overview_page/products.png" alt="">
                     <!-- <i class="fa-brands fa-product-hunt grid-item-1 "></i> -->
                     <p class="grid-item-2">Total Product</p>
-                    <p class="grid-item-3">$2,895,456</p>
+                    <p class="grid-item-3">$895,456</p>
                     <img class="grid-item-4" src="../assest/images/overview_page/increase.png" alt="up">
                     <!-- <i class="fa-solid fa-arrow-trend-up grid-item-4"></i> -->
                     <p class="grid-item-5">16%</p>
@@ -141,7 +153,14 @@
                 <div class="chart__items-1">
                     <iframe title="Revenue Growth (USD)" aria-label="Grouped Columns" id="datawrapper-chart-85HsH"
                         src="https://datawrapper.dwcdn.net/85HsH/6/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="448" data-external="1"></iframe>
+                        style="width: 0; min-width: 100%; border: none;" height="400" data-external="1"></iframe>
+                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    </script>
+                </div>
+                <div class="chart__items-3">
+                    <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
+                        src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
+                        style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
                     <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
                     </script>
                 </div>
@@ -153,16 +172,27 @@
                     <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
                     </script>
                 </div>
-                <div class="chart__items-3">
-                    <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
-                        src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
-                    </script>
-                </div>
                 <div class="chart__items-4">
                     <p>Top Product</p>
-                    <p>top 3 of the week based on total sold</p>
+                    <p>Top 3 of the week based on total sold</p>
+                    <figure class="product rank1">
+                        <img class="rankicon" src="../assest/images/overview_page/badge_1.png" alt="top1">
+                        <img src="../assest/images/overview_page/shoes1-removebg-preview.png" alt="shoes1">
+                        <figcaption>JORDAN 1 MID POLLEN
+                            BLACK</figcaption>
+                    </figure>
+                    <figure class="product rank2">
+                        <img class="rankicon" src="../assest/images/overview_page/winner.png" alt="top1">
+                        <img src="../assest/images/overview_page/shoes2-removebg-preview.png" alt="shoes2">
+                        <figcaption>AIR MAX 97 SEAN
+                            WOTHERSPOON</figcaption>
+                    </figure>
+                    <figure class="product rank3">
+                        <img class="rankicon" src="../assest/images/overview_page/medal.png" alt="top1">
+                        <img src="../assest/images/overview_page/shoes3-removebg-preview.png" alt="shoes3">
+                        <figcaption>Ultra Boost 5 DNA CORE
+                            BLACK</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>

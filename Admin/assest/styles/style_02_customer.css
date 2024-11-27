@@ -11,6 +11,22 @@ body {
     font-size: 1.6rem;
 }
 
+/* =========scrollbar tiktok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
 /* =========container=========== */
 .Container {
     display: flex;
@@ -20,6 +36,8 @@ body {
 
 /* ==========side bar=========== */
 .container__sidebar {
+    position: fixed;
+    height: 100%;
     /* flex container */
     flex-grow: 1;
 
@@ -27,13 +45,12 @@ body {
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
-    max-width: 15%;
+    width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
 
     background-color: #FFDEE9;
     background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
-
 }
 
 /* ----logo------ */
@@ -45,11 +62,11 @@ body {
     margin-bottom: 80px;
 }
 
-.sidebar__logo>img {
+.sidebar__logo img {
     width: 2vw;
 }
 
-.sidebar__logo>p {
+.sidebar__logo p {
     display: inline-block;
     white-space: nowrap;
     font-size: 1vw;
@@ -93,7 +110,7 @@ body {
     flex-grow: 1;
     text-align: left;
     white-space: nowrap;
-    font-size: 2vh;
+    font-size: 1vw;
 }
 
 .sidebar__option {
@@ -118,11 +135,11 @@ body {
 }
 
 .sidebar__account>img {
+    margin-top: 8px;
     width: 3vw;
 }
 
 .sidebar__account>p {
-    /* display: inline-block; */
     white-space: nowrap;
     font-size: 1vw;
     text-align: center;
@@ -131,13 +148,66 @@ body {
 
 /* ==========content=========== */
 .container__content {
+    overflow: auto;
+    margin-left: 12%;
     flex-grow: 9;
-
     flex-basis: 0;
-    /* Đảm bảo Flexbox chia tỷ lệ chính xác */
-    background-color: #F7F7F7;
+    /* background-color: #F7F7F7; */
+    background-image: linear-gradient(to right, #ffefba, #ffffff);
+    background-image: linear-gradient(to right, #d3cce3, #e9e4f0);
+}
 
-    background: #C9CCD3;
-    background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.50) 0%, rgba(0, 0, 0, 0.50) 100%);
-    background-blend-mode: lighten;
+/* =====time===== */
+/* .time {
+    display: flex;
+    margin: 4vh 4vh 2vh 4vh;
+}
+
+.time_items {
+    margin: 0 1vw;
+} */
+
+/* =====datail===== */
+.detail {
+    display: flex;
+    justify-content: space-evenly;
+    height: 12vh;
+}
+
+.detail>.detail__items {
+    border-radius: 8px;
+}
+
+.detail__items {
+    margin-top: 4vh;
+    width: 18vw;
+    height: 10vh;
+    display: grid;
+    grid-template-areas:
+        "img title"
+        "img num";
+    /* background-color: #FFF; */
+    background-color: #FFDEE9;
+    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+}
+
+.grid-item-1 {
+    grid-area: img;
+    width: 2em;
+    justify-self: center;
+}
+
+.grid-item-2 {
+    grid-area: title;
+    font-size: 100%;
+    align-self: center;
+    text-wrap-mode: nowrap;
+}
+
+.grid-item-3 {
+    grid-area: num;
+    font-size: 120%;
+    justify-self: center;
+    align-self: center;
+    font-weight: bold;
 }
