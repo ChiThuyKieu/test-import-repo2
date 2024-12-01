@@ -15,9 +15,7 @@
         display: none;
         position: fixed;
         top: 0;
-        /* Thanh bar sẽ "dính" ở đầu trang khi cuộn xuống */
         width: 100%;
-        /* Chiếm toàn bộ chiều ngang */
         background: #FFF;
     }
 
@@ -32,11 +30,8 @@
         inset: 0;
         background-color: rgba(0, 0, 0, 0.3);
         z-index: 1;
-        /* dùng hai cái này để hỗ trợ hiệu ứng */
         opacity: 0;
-        /* để có thể tương tác với trang web, tránh bị phủ */
         visibility: hidden;
-
         transition: 0.5s ease;
     }
 
@@ -45,11 +40,12 @@
         inset: 0 40% 0 0;
         background: #fff;
         z-index: 2;
-        /* cho nó khuất khi mới truy cập */
         transform: translateX(-100%);
         transition: 0.5s ease;
         background-color: #FFDEE9;
-        background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+        /* background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%); */
+
+        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
     }
 
     .menu-checkbox:checked~.menu-overlay {
@@ -64,6 +60,7 @@
     .mobile-header .sidebar__logo a {
         margin-top: 1em;
     }
+
     .mobile-header .sidebar__logo p {
         margin-left: 1.5em;
     }
@@ -85,6 +82,9 @@
         padding: 0 0.5em;
         background-color: #FFDEE9;
         background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+
+        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
+
     }
 
     /* -------toggle------ */
@@ -121,8 +121,11 @@
     }
 
     .sidebar__account img {
-        width: 2em;
-        margin-top: 0.5em;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #4facfe;
     }
 
     .sidebar__account p {
@@ -194,6 +197,9 @@
 
     .nav-small .sidebar__account p {
         font-size: 0.6em;
+    }
+    .account-sub-menu{
+        left: 10em;
     }
 
     /* ===========content_4 block========= */

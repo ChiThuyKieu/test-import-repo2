@@ -49,8 +49,10 @@ html *::-webkit-scrollbar-track {
     background-color: #fff;
     padding: 2vh 1rem;
 
-    background-color: #FFDEE9;
-    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+    /* background-color: #FFDEE9;
+    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%); */
+
+    background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
 /* ----logo------ */
@@ -142,6 +144,7 @@ html *::-webkit-scrollbar-track {
 .account-menu {
     position: relative;
 }
+
 .account-menu img {
     width: 50px;
     height: 50px;
@@ -149,6 +152,7 @@ html *::-webkit-scrollbar-track {
     object-fit: cover;
     border: 3px solid #4facfe;
 }
+
 .account-menu a {
     color: black;
     text-decoration: none;
@@ -191,24 +195,18 @@ html *::-webkit-scrollbar-track {
     /* background-color: #F7F7F7; */
     background-image: linear-gradient(to right, #ffefba, #ffffff);
     background-image: linear-gradient(to right, #d3cce3, #e9e4f0);
+
+    background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%);
+
+    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
+
 }
 
-/* =====time===== */
-/* .time {
-    display: flex;
-    margin: 4vh 4vh 2vh 4vh;
-}
-
-.time_items {
-    margin: 0 1vw;
-} */
-
-/* =====datail===== */
 .detail {
     display: flex;
     justify-content: space-evenly;
-    margin-top: 1.5em;
-    margin-bottom: 2em;
+    margin-top: 1em;
+    margin-bottom: 1em;
     gap: 1em;
 }
 
@@ -221,12 +219,16 @@ html *::-webkit-scrollbar-track {
     height: auto;
     display: grid;
     grid-template-areas:
-        "img title title title title title"
-        "num num num updown num2 tmp2 "
-        "num num num vs vs vs";
-    background-color: #FFDEE9;
-    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+        "img title title"
+        "num num num";
+
     padding: 0.5em;
+
+    /* background-color: #FFDEE9;
+    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%); */
+
+    background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+
 }
 
 .grid-item-1 {
@@ -274,71 +276,255 @@ html *::-webkit-scrollbar-track {
     text-wrap-mode: nowrap;
 }
 
-.chart {
-    margin: 6vh 5vh 5vh 5vh;
+
+
+/* ===========LIST============ */
+/* ------------header list------------- */
+
+.header-detail {
+    display: grid;
+    grid-template-columns: 0fr 3fr 3fr 3fr 3fr 1fr;
+    justify-items: start;
+    align-items: center;
+    padding: 1px;
+    margin: 0 3em 1em 3.5em;
+    border-radius: 10px;
+    background-color: #f4f4f4;
+    font-weight: bold;
+    border-bottom: 2px solid #ccc;
+}
+
+
+.header-detail .header-item:nth-child(1) {
+    margin-left: 1em;
+}
+
+.header-detail .header-item:nth-child(2) {
+    justify-self: center;
+}
+
+.header-item {
+    padding: 10px;
+    text-align: left;
+    color: #333;
+}
+
+/* ---------------list-------------- */
+.items__detail {
     display: grid;
     grid-template-areas:
-        "chart-1 chart-2"
-        "chart-3 chart-4";
-    /* cho 4 ô đều nhau */
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 0fr 1fr;
-    gap: 1vw;
-}
-
-.chart>* {
-    background-color: #F7F7F7;
-    border-radius: 8px;
-    padding: 10px
-}
-
-.chart .chart__items-4 p:nth-child(1) {
-    color: rgb(0, 0, 0);
-    font-weight: 700;
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.chart .chart__items-4 p:nth-child(2) {
-    font-size: 14px;
-    line-height: 17px;
-}
-
-.product {
-    display: flex;
+        "check img name name mail mail phone addr status";
+    grid-template-columns: 0fr 1fr 2fr 0fr 2fr 1fr 3fr 3fr 1fr;
     align-items: center;
+    margin: 0 3em 1em 3.5em;
+    padding: 0.2em;
+    background-color: #fff;
+    border-radius: 14px;
+}
+
+.items__detail :nth-child(1) {
+    grid-area: check;
+    margin-left: 1em;
+}
+
+.items__detail :nth-child(2) {
+    grid-area: img;
+    align-self: center;
+    justify-self: center;
+}
+
+.items__detail :nth-child(3) {
+    grid-area: name;
+}
+
+.items__detail :nth-child(4) {
+    grid-area: mail;
+}
+
+.items__detail :nth-child(5) {
+    grid-area: phone;
+}
+
+.items__detail :nth-child(6) {
+    grid-area: addr;
+}
+
+.items__detail :nth-child(7) {
+    grid-area: status;
+    text-align: center;
     border-radius: 10px;
-    margin: 30px 0;
+    /* margin-right: 1em; */
 }
 
-.product img {
-    width: 150px;
-    margin-right: 15px;
+.items__detail img {
+    width: 30px;
 }
 
-.product .rankicon {
-    width: 100px;
-}
-
-.product figcaption {
-    font-size: 16px;
-    /* color: #333; */
-}
-
-.rank1 {
-    background-color: #FAD961;
-    background-image: linear-gradient(90deg, #FAD961 0%, #F76B1C 100%);
+.online-status {
+    background-color: #85FFBD;
+    background-image: linear-gradient(45deg, #85FFBD 0%, #FFFB7D 100%);
 
 }
 
-.rank2 {
-    background-color: #FAACA8;
-    background-image: linear-gradient(19deg, #FAACA8 0%, #DDD6F3 100%);
+.blocked-status {
+    background-color: #FFE53B;
+    background-image: linear-gradient(147deg, #FFE53B 0%, #FF2525 74%);
 
 }
 
-.rank3 {
-    background-color: #F4D03F;
-    background-image: linear-gradient(132deg, #F4D03F 0%, #16A085 100%);
+.offline-status {
+    background-color: #ccc;
+}
 
+/* -----------detail each items --------------- */
+
+.overlay-customer {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Tăng độ tối để nổi bật chi tiết */
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    /* Làm mờ nhanh hơn */
+}
+
+.detail-customer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Đặt ở chính giữa */
+    width: 500px;
+    max-width: 90%;
+    z-index: 2;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.select-items:checked~.overlay-customer {
+    opacity: 1;
+    visibility: visible;
+}
+
+.select-items:checked~.detail-customer {
+    display: block;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    /* Hiện tại vị trí chính giữa */
+}
+
+/* Chi tiết khách hàng */
+.detail-customer h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.customer-info {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.customer-info p {
+    margin: 8px 0;
+}
+
+.customer-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.action-button {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.edit-button {
+    background-color: #007bff;
+    color: white;
+}
+
+.edit-button:hover {
+    background-color: #0056b3;
+}
+
+.block-button {
+    background-color: #ffc107;
+    color: white;
+}
+
+.block-button:hover {
+    background-color: #d39e00;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #a71d2a;
+}
+
+.notify-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.notify-button:hover {
+    background-color: #1e7e34;
+}
+
+/* ===========pagination========== */
+
+.center-pagination {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination {
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 1em;
+    /* background-color: #FBDA61;
+    background-image: linear-gradient(45deg, #FBDA61 0%, #FF5ACD 100%); */
+    /* background-image: linear-gradient(to top, #feada6 0%, #f5efef 100%); */
+    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
+}
+
+
+.pagination a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 8px 15px;
+    color: #000;
+    border-radius: 5px;
+}
+
+.pagination a.active-page {
+    background-color: #B5FFFC;
+}
+
+.pagination a:hover:not(.active-page) {
+    background-color: #ccc;
 }
