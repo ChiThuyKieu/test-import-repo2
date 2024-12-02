@@ -168,86 +168,522 @@
             </div>
         </nav>
         <div class="container__content">
-            <div class="detail">
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/Admin/assest/images/overview_page/revenue.png" alt="Total Revenue">
-                    <p class="grid-item-2">Total Revenue</p>
-                    <p class="grid-item-3">$10,995,456</p>
-                    <img class="grid-item-4" src="/Admin/assest/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">16%</p>
-                    <p class="grid-item-6">last 7 days</p>
+            <div class="container-product">
+                <div class="toolbar">
+                    <div class="view-toggle">
+                        <button><i class="fa-solid fa-table-cells"></i></button>
+                        <button><i class="fa-solid fa-list"></i></button>
+                    </div>
+                    <input type="text" class="search-bar" placeholder="Search...">
+                    <select class="filter-dropdown">
+                        <option>Show: All Products</option>
+                        <option>Show: Active Products</option>
+                        <option>Show: Inactive Products</option>
+                    </select>
+                    <select class="sort-dropdown">
+                        <option>Sort by: Default</option>
+                        <option>Sort by: Price</option>
+                        <option>Sort by: Name</option>
+                    </select>
+                    <button class="filter-btn">
+                        <i class="fa-solid fa-filter"></i>Filter
+                    </button>
+                    <button class="add-btn">+ Add new product</button>
                 </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/Admin/assest/images/overview_page/customer-review.png"
-                        alt="Total Customer">
-                    <p class="grid-item-2">Total Customer</p>
-                    <p class="grid-item-3">122,582,624</p>
-                    <img class="grid-item-4" src="/Admin/assest/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">30%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/Admin/assest/images/overview_page/transaction.png"
-                        alt="Total Transaction">
-                    <p class="grid-item-2">Total Transaction</p>
-                    <p class="grid-item-3">956,789,109</p>
-                    <img class="grid-item-4" src="/Admin/assest/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">26%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/Admin/assest/images/overview_page/products.png" alt="">
-                    <p class="grid-item-2">Total Product</p>
-                    <p class="grid-item-3">$92,895,456</p>
-                    <img class="grid-item-4" src="/Admin/assest/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">16%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-            </div>
-            <div class="chart">
-                <div class="chart__items-1">
-                    <iframe title="Revenue Growth (USD)" aria-label="Grouped Columns" id="datawrapper-chart-85HsH"
-                        src="https://datawrapper.dwcdn.net/85HsH/6/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="400" data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
-                    </script>
-                </div>
-                <div class="chart__items-3">
-                    <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
-                        src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
-                    </script>
-                </div>
-                <div class="chart__items-2">
-                    <iframe title="Customer Growth" aria-label="Map" id="datawrapper-chart-vDFBP"
-                        src="https://datawrapper.dwcdn.net/vDFBP/2/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100% !important; border: none;" height="553"
-                        data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
-                    </script>
-                </div>
-                <div class="chart__items-4">
-                    <p>Top Product</p>
-                    <p>Top 3 of the week based on total sold</p>
-                    <figure class="product rank1">
-                        <img class="rankicon" src="/Admin/assest/images/overview_page/badge_1.png" alt="top1">
-                        <img src="/Admin/assest/images/overview_page/shoes1-removebg-preview.png" alt="shoes1">
-                        <figcaption>JORDAN 1 MID POLLEN
-                            BLACK</figcaption>
-                    </figure>
-                    <figure class="product rank2">
-                        <img class="rankicon" src="/Admin/assest/images/overview_page/winner.png" alt="top1">
-                        <img src="/Admin/assest/images/overview_page/shoes2-removebg-preview.png" alt="shoes2">
-                        <figcaption>AIR MAX 97 SEAN
-                            WOTHERSPOON</figcaption>
-                    </figure>
-                    <figure class="product rank3">
-                        <img class="rankicon" src="/Admin/assest/images/overview_page/medal.png" alt="top1">
-                        <img src="/Admin/assest/images/overview_page/shoes3-removebg-preview.png" alt="shoes3">
-                        <figcaption>Ultra Boost 5 DNA CORE
-                            BLACK</figcaption>
-                    </figure>
+                
+                <div class="cotainer-product__items">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Info</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-air-force-1-low-coral-chalk-laser-orange-dv7762-100.jpg" alt="Nike Air Max">
+                                        <div>
+                                            <p>Nike Air Max</p>
+                                            <small>ID: 001NIKE</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$120.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 75%;"></div>
+                                    </div>
+                                    <small>750/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-air-force-1-low-white-315115-112-2.jpg" alt="Adidas Ultraboost">
+                                        <div>
+                                            <p>Adidas Ultraboost</p>
+                                            <small>ID: 002ADIDAS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$140.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 60%;"></div>
+                                    </div>
+                                    <small>600/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-by-you-custom-gucci-ct7865-994-1.jpg" alt="Puma RS-X">
+                                        <div>
+                                            <p>Puma RS-X</p>
+                                            <small>ID: 003PUMA</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$110.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 80%;"></div>
+                                    </div>
+                                    <small>800/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-court-vision-low-white-red-gold-dh3158-106-4.jpg" alt="Converse Chuck Taylor">
+                                        <div>
+                                            <p>Converse Chuck Taylor</p>
+                                            <small>ID: 004CONVERSE</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$70.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 95%;"></div>
+                                    </div>
+                                    <small>950/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-air-force-1-low-white-315115-112-2.jpg" alt="Vans Old Skool">
+                                        <div>
+                                            <p>Vans Old Skool</p>
+                                            <small>ID: 005VANS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$65.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 50%;"></div>
+                                    </div>
+                                    <small>500/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-acer-ni-sp-classics-bandana-black-vn0a4uwyd9s-1.jpg" alt="Reebok Classic">
+                                        <div>
+                                            <p>Reebok Classic</p>
+                                            <small>ID: 006REEBOK</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$80.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 85%;"></div>
+                                    </div>
+                                    <small>850/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-authentic-national-geographic-vn0a2z5i002.jpg" alt="New Balance 574">
+                                        <div>
+                                            <p>New Balance 574</p>
+                                            <small>ID: 007NB</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$90.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 65%;"></div>
+                                    </div>
+                                    <small>650/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-era-x-c2h4-virtual-reality-beta-black-used-vn0a5efn626-used.jpg" alt="Asics Gel Lyte III">
+                                        <div>
+                                            <p>Asics Gel Lyte III</p>
+                                            <small>ID: 008ASICS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$130.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 70%;"></div>
+                                    </div>
+                                    <small>700/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-era-x-c2h4-virtual-reality-beta-black-used-vn0a5efn626-used.jpg" alt="Under Armour Curry 8">
+                                        <div>
+                                            <p>Under Armour Curry 8</p>
+                                            <small>ID: 009UA</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$150.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 90%;"></div>
+                                    </div>
+                                    <small>900/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/yeezy-350-v2-slate-hp7870.jpg" alt="Jordan Retro 1">
+                                        <div>
+                                            <p>Jordan Retro 1</p>
+                                            <small>ID: 010JORDAN</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$200.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 95%;"></div>
+                                    </div>
+                                    <small>950/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/nike-by-you-custom-gucci-ct7865-994-1.jpg" alt="Nike Air Max">
+                                        <div>
+                                            <p>Nike Air Max</p>
+                                            <small>ID: 001NIKE</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$120.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 75%;"></div>
+                                    </div>
+                                    <small>750/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/yeezy-350-v2-blue-tint-b37571-2.jpg" alt="Adidas Ultraboost">
+                                        <div>
+                                            <p>Adidas Ultraboost</p>
+                                            <small>ID: 002ADIDAS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$140.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 60%;"></div>
+                                    </div>
+                                    <small>600/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-era-x-c2h4-virtual-reality-beta-black-used-vn0a5efn626-used.jpg" alt="Puma RS-X">
+                                        <div>
+                                            <p>Puma RS-X</p>
+                                            <small>ID: 003PUMA</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$110.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 80%;"></div>
+                                    </div>
+                                    <small>800/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-authentic-national-geographic-vn0a2z5i002.jpg" alt="Converse Chuck Taylor">
+                                        <div>
+                                            <p>Converse Chuck Taylor</p>
+                                            <small>ID: 004CONVERSE</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$70.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 95%;"></div>
+                                    </div>
+                                    <small>950/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-authentic-national-geographic-vn0a2z5i002.jpg" alt="Vans Old Skool">
+                                        <div>
+                                            <p>Vans Old Skool</p>
+                                            <small>ID: 005VANS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$65.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 50%;"></div>
+                                    </div>
+                                    <small>500/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-acer-ni-sp-classics-bandana-chili-pepper-vn0a4uwy8ck.jpg" alt="Reebok Classic">
+                                        <div>
+                                            <p>Reebok Classic</p>
+                                            <small>ID: 006REEBOK</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$80.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 85%;"></div>
+                                    </div>
+                                    <small>850/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-authentic-black-vn000ee3blk.jpg" alt="New Balance 574">
+                                        <div>
+                                            <p>New Balance 574</p>
+                                            <small>ID: 007NB</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$90.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 65%;"></div>
+                                    </div>
+                                    <small>650/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-authentic-national-geographic-vn0a2z5i002.jpg" alt="Asics Gel Lyte III">
+                                        <div>
+                                            <p>Asics Gel Lyte III</p>
+                                            <small>ID: 008ASICS</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$130.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 70%;"></div>
+                                    </div>
+                                    <small>700/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/vans-era-x-c2h4-virtual-reality-beta-black-used-vn0a5efn626-used.jpg" alt="Under Armour Curry 8">
+                                        <div>
+                                            <p>Under Armour Curry 8</p>
+                                            <small>ID: 009UA</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$150.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 90%;"></div>
+                                    </div>
+                                    <small>900/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="/Admin/assest/images/Shoes/yeezy-350-v2-blue-tint-b37571-2.jpg" alt="Jordan Retro 1">
+                                        <div>
+                                            <p>Jordan Retro 1</p>
+                                            <small>ID: 010JORDAN</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$200.00</td>
+                                <td>
+                                    <div class="status-bar">
+                                        <div class="progress" style="width: 95%;"></div>
+                                    </div>
+                                    <small>950/1000</small>
+                                </td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>                        
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

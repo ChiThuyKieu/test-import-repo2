@@ -11,6 +11,22 @@ body {
     font-size: 1.6rem;
 }
 
+/* =========scrollbar tiktok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
 /* =========container=========== */
 .Container {
     display: flex;
@@ -20,6 +36,8 @@ body {
 
 /* ==========side bar=========== */
 .container__sidebar {
+    position: fixed;
+    height: 100%;
     /* flex container */
     flex-grow: 1;
 
@@ -27,32 +45,41 @@ body {
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
-    max-width: 15%;
+    width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-
+/* 
     background-color: #FFDEE9;
     background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
 
+    background-image: linear-gradient(-20deg, #00cdac 0%, #8ddad5 100%);
+
+    background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%); */
+
+    background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
 /* ----logo------ */
 .sidebar__logo {
-    flex-grow: 0;
+    margin-bottom: 10vh;
+}
+
+.sidebar__logo img {
+    width: 2.5em;
+}
+
+.sidebar__logo a {
+    all: unset;
     display: flex;
     align-items: center;
-    gap: 1.3vw;
-    margin-bottom: 80px;
+    justify-content: center;
+    gap: 1vw;
 }
 
-.sidebar__logo>img {
-    width: 2vw;
-}
-
-.sidebar__logo>p {
+.sidebar__logo p {
     display: inline-block;
-    white-space: nowrap;
-    font-size: 1vw;
+    /* white-space: nowrap; */
+    font-size: 1em;
 }
 
 /* -------option-------- */
@@ -93,7 +120,7 @@ body {
     flex-grow: 1;
     text-align: left;
     white-space: nowrap;
-    font-size: 2vh;
+    font-size: 1.2em;
 }
 
 .sidebar__option {
@@ -107,7 +134,6 @@ body {
     /* Đảm bảo item con chiếm toàn bộ chiều rộng */
 }
 
-
 /* -------account------- */
 .sidebar__account {
     flex-grow: 0;
@@ -115,29 +141,215 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-bottom: 3vh;
 }
 
-.sidebar__account>img {
-    width: 3vw;
+.account-menu {
+    position: relative;
 }
 
-.sidebar__account>p {
-    /* display: inline-block; */
-    white-space: nowrap;
-    font-size: 1vw;
-    text-align: center;
-    margin: 2vh 0;
+.account-menu img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4facfe;
+}
+
+.account-menu a {
+    color: black;
+    text-decoration: none;
+}
+
+.account-sub-menu {
+    position: absolute;
+    top: 0em;
+    left: 6em;
+    display: none;
+    padding: 0 1em 0 4em;
+    background-color: #FFDEE9;
+    background-image: linear-gradient(90deg, #FFDEE9 0%, #B5FFFC 100%);
+
+    border-radius: 10%;
+}
+
+.account-menu li:hover>.account-sub-menu {
+    display: block;
+}
+
+.account-sub-menu li {
+    margin: 1em 0;
+}
+
+.account-sub-menu li:hover {
+    padding: 3px;
+    border-radius: 20px;
+    text-wrap: nowrap;
+    background-color: #FF9A8B;
+    background-image: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
 }
 
 /* ==========content=========== */
 .container__content {
+    overflow: auto;
+    margin-left: 12%;
     flex-grow: 9;
-
     flex-basis: 0;
-    /* Đảm bảo Flexbox chia tỷ lệ chính xác */
-    background-color: #F7F7F7;
 
-    background: #C9CCD3;
-    background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.50) 0%, rgba(0, 0, 0, 0.50) 100%);
-    background-blend-mode: lighten;
+    /* background-color: #F7F7F7;
+    background-image: linear-gradient(to right, #ffefba, #ffffff);
+    background-image: linear-gradient(to right, #d3cce3, #e9e4f0);
+    background-color: #FEE140;
+    background-image: linear-gradient(90deg, #FEE140 0%, #FA709A 100%); */
+
+    /* background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%); */
+    
+    /* background-image: linear-gradient(to top, #ff0844 0%, #ffb199 100%); */
+
+    /* background-image: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%); */
+
+    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);    
+
+}
+
+.detail {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 1.5em;
+    margin-bottom: 2em;
+    gap: 1em;
+}
+
+.detail>.detail__items {
+    border-radius: 8px;
+}
+
+.detail__items {
+    width: 15em;
+    height: auto;
+    display: grid;
+    grid-template-areas:
+        "img title title title title title"
+        "num num num updown num2 tmp2 "
+        "num num num vs vs vs";
+    background-color: #FFDEE9;
+    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+
+    background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+    
+    padding: 0.5em;
+}
+
+.grid-item-1 {
+    grid-area: img;
+    width: 1.5em;
+    justify-self: center;
+    align-self: flex-end;
+    margin: 0.5em;
+}
+
+.grid-item-2 {
+    grid-area: title;
+    font-size: 100%;
+    align-self: center;
+    text-wrap-mode: nowrap;
+}
+
+.grid-item-3 {
+    grid-area: num;
+    font-size: 1.5em;
+    justify-self: center;
+    align-self: center;
+    font-weight: bold;
+}
+
+.grid-item-4 {
+    grid-area: updown;
+    width: 100%;
+    justify-self: end;
+    align-self: flex-end;
+}
+
+.grid-item-5 {
+    grid-area: num2;
+    font-size: 1em;
+    justify-self: center;
+    align-self: center;
+}
+
+.grid-item-6 {
+    grid-area: vs;
+    font-size: 60%;
+    justify-self: center;
+    align-self: center;
+    text-wrap-mode: nowrap;
+}
+
+.chart {
+    margin: 4vh 5vh 5vh 5vh;
+    display: grid;
+    grid-template-areas:
+        "chart-1 chart-2"
+        "chart-3 chart-4";
+    /* cho 4 ô đều nhau */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0fr 1fr;
+    gap: 1vw;
+}
+
+.chart>* {
+    background-color: #F7F7F7;
+    border-radius: 8px;
+    padding: 10px
+}
+
+.chart .chart__items-4 p:nth-child(1) {
+    color: rgb(0, 0, 0);
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.chart .chart__items-4 p:nth-child(2) {
+    font-size: 14px;
+    line-height: 17px;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    margin: 30px 0;
+}
+
+.product img {
+    width: 150px;
+    margin-right: 15px;
+}
+
+.product .rankicon {
+    width: 100px;
+}
+
+.product figcaption {
+    font-size: 16px;
+    /* color: #333; */
+}
+
+.rank1 {
+    background-color: #FAD961;
+    background-image: linear-gradient(90deg, #FAD961 0%, #F76B1C 100%);
+
+}
+
+.rank2 {
+    background-color: #FAACA8;
+    background-image: linear-gradient(19deg, #FAACA8 0%, #DDD6F3 100%);
+
+}
+
+.rank3 {
+    background-color: #F4D03F;
+    background-image: linear-gradient(132deg, #F4D03F 0%, #16A085 100%);
+
 }
