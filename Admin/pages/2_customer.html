@@ -479,10 +479,21 @@
                     </div>
 
                     <div class="customer-actions">
-                        <button class="action-button edit-button">Edit</button>
-                        <button class="action-button block-button">Block</button>
-                        <button class="action-button delete-button">Delete</button>
-                        <button class="action-button notify-button">Notify</button>
+                        <label for="edit-modal" class="action-button edit-button">Edit</label>
+                        <label for="warning-block-modal" class="action-button block-button">Block</label>
+                        <!-- <button class="action-button delete-button">Delete</button> -->
+                        <label for="message-notify" class="action-button notify-button">Notify</label>
+                    </div>
+                </div>
+            </div>
+            <!-- Edit Modal -->
+            <input class="edit-modal-toggle" type="checkbox" id="edit-modal" hidden>
+            <div class="edit-modal">
+                <label for="edit-modal" class="overlay-edit"></label>
+                <div class="modal-content">
+                    <h2>Edit Customer</h2>
+                    <div class="modal-actions">
+                        <label for="edit-modal" class="action-button reset-password-btn">Reset Password</label>
                     </div>
                 </div>
             </div>
@@ -498,6 +509,37 @@
                     <a href="sub_pages/page2_cus.html">></a>
                 </div>
             </div>
+            <!-- Warning Block Modal -->
+            <input class="warning-block-toggle" type="checkbox" id="warning-block-modal" hidden>
+            <div class="warning-block-modal">
+                <label for="warning-block-modal" class="overlay-warning"></label>
+                <div class="modal-content">
+                    <h2>Block Customer</h2>
+                    <p>Are you sure you want to block this customer?</p>
+                    <div class="modal-actions">
+                        <label for="warning-block-modal" class="action-button cancel-btn">Cancel</label>
+                        <button class="action-button confirm-block-btn">Confirm</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Notify Customer Modal -->
+            <input class="message-notify-toggle" type="checkbox" id="message-notify" hidden>
+            <div class="message-notify-modal">
+                <label for="message-notify" class="overlay-notify"></label>
+                <div class="modal-content">
+                    <h2>Send Notification</h2>
+                    <p>Write your message to notify the customer:</p>
+                    <form>
+                        <textarea name="notification-message" placeholder="Enter your message here..." rows="5"
+                            required></textarea>
+                        <div class="modal-actions">
+                            <label for="message-notify" class="action-button cancel-btn">Cancel</label>
+                            <button type="submit" class="action-button send-btn">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
         </div>
     </div>
 </body>

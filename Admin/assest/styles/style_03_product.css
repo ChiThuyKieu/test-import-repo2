@@ -301,8 +301,92 @@ html *::-webkit-scrollbar-track {
     cursor: pointer;
 }
 
-.add-btn:hover {
-    background-color: #e64a19;
+.overlay-addProduct{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.add-product {
+    position: fixed;
+    inset: 10%;
+    background-color: #fff;
+    border-radius: 4px;
+    display: none;
+    z-index: 3;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+}
+
+.add-show:checked~.overlay-addProduct{
+    opacity: 1;
+    visibility: visible;
+}
+
+.add-show:checked~.add-product{
+    display: block;
+}
+
+.add-product {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.add-product h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.add-product__form-group {
+    margin-bottom: 15px;
+}
+
+.add-product label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 1em;
+    font-size: 14px;
+    color: #555;
+}
+
+.add-product input, 
+.add-product select, 
+.add-product button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.add-product input:focus, 
+.add-product select:focus, 
+.add-product button:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+.add-product button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-product button:hover {
+    background-color: #0056b3;
 }
 
 /* -----------table product-------- */
@@ -409,4 +493,126 @@ input:checked+.slider {
 
 input:checked+.slider:before {
     transform: translateX(14px);
+}
+
+/* General Modal Styles */
+.product-edit-modal,
+.confirm-delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: left;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.product-edit-toggle:checked ~ .product-edit-modal,
+.confirm-delete-toggle:checked ~ .confirm-delete-modal {
+    display: block;
+}
+
+/* Form Elements */
+form label {
+    display: block;
+    /* margin-bottom: 10px; */
+}
+
+form input,
+form select {
+    width: calc(100% - 20px);
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Actions Row */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.save-btn, .delete-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Button Styles */
+.save-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #ff5f5f;
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #45a049;
+}
+
+.delete-btn:hover {
+    background-color: #ff4c4c;
+}
+
+/* Confirmation Modal */
+.confirm-delete-modal .actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.cancel-btn, .confirm-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.confirm-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #ccc;
+}
+
+.confirm-btn:hover {
+    background-color: #45a049;
 }

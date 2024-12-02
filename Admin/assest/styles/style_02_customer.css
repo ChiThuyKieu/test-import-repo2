@@ -322,9 +322,9 @@ html *::-webkit-scrollbar-track {
     border-radius: 4px;
 }
 
-.items:nth-child(odd) .items__detail {
-    /* background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); */
-}
+/* .items:nth-child(odd) .items__detail {
+    background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+} */
 
 .items:nth-child(2n) .items__detail {
     background-color: #D6D6D6;
@@ -438,7 +438,253 @@ html *::-webkit-scrollbar-track {
     /* Hiện tại vị trí chính giữa */
 }
 
-/* Chi tiết khách hàng */
+/* -------------edit reset password----------- */
+.edit-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.edit-modal-toggle:checked~.edit-modal {
+    display: block;
+}
+
+.overlay-edit {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Button Styles */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.action-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.reset-password-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.reset-password-btn:hover {
+    background-color: #45a049;
+}
+
+/* ---------------warning --------------*/
+/* General Modal Styles */
+.warning-block-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.warning-block-toggle:checked~.warning-block-modal {
+    display: block;
+}
+
+.overlay-warning {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Button Styles */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.action-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background-color: #ccc;
+}
+
+/* Confirm Block Button */
+.confirm-block-btn {
+    background-color: #ff5f5f;
+    color: white;
+}
+
+.confirm-block-btn:hover {
+    background-color: #ff4c4c;
+}
+
+/* --------------notify message------------ */
+/* General Modal Styles */
+.message-notify-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.message-notify-toggle:checked ~ .message-notify-modal {
+    display: block;
+}
+
+.overlay-notify {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.modal-content textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    resize: none;
+}
+
+/* Actions Row */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.action-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background-color: #ccc;
+}
+
+/* Send Button */
+.send-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.send-btn:hover {
+    background-color: #45a049;
+}
+
+
+/* -----------Chi tiết khách hàng ------------ */
 .detail-customer h2 {
     font-size: 20px;
     margin-bottom: 15px;
