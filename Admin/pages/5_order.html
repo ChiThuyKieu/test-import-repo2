@@ -177,7 +177,7 @@
                         <label for="end-date">To:</label>
                         <input type="date" id="end-date">
                     </div>
-                
+
                     <!-- Lọc đơn hàng theo tình trạng -->
                     <select class="filter-status">
                         <option value="all">All Status</option>
@@ -186,19 +186,19 @@
                         <option value="delivered">Delivered</option>
                         <option value="cancelled">Cancelled</option>
                     </select>
-                
+
                     <!-- Sắp xếp đơn hàng theo địa chỉ (quận) -->
                     <select class="sort-address">
                         <option value="default">Sort by: Default</option>
                         <option value="asc">Sort by: District (A-Z)</option>
                         <option value="desc">Sort by: District (Z-A)</option>
                     </select>
-                
+
                     <!-- Nút lọc -->
                     <button class="filter-btn">
                         <i class="fa-solid fa-filter"></i> Filter
                     </button>
-                
+
                     <!-- Tìm kiếm đơn hàng -->
                     <input type="text" class="search-bar" placeholder="Search orders...">
                 </div>
@@ -215,10 +215,12 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #001</strong></p>
-                                        <small>Customer: John Doe</small>
-                                    </div>
+                                    <label for="detail-modal">
+                                        <div class="order-info">
+                                            <p><strong>Order #001</strong></p>
+                                            <small>Customer: John Doe</small>
+                                        </div>
+                                    </label>
                                 </td>
                                 <td>$65.00</td>
                                 <td><span class="status pending">Pending</span></td>
@@ -325,6 +327,54 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+            <!-- datail order modal -->
+            <input type="checkbox" id="detail-modal" hidden>
+            <div class="detail-order">
+                <!-- Overlay để đóng modal -->
+                <label for="detail-modal" class="overlay"></label>
+                <!-- Nội dung chi tiết đơn -->
+                <div class="modal-content">
+                    <h2>Order Details</h2>
+                    <p><strong>Order ID:</strong> 001</p>
+                    <p><strong>Customer:</strong> John Doe</p>
+                    <p><strong>Address:</strong> 123 Main Street, New York</p>
+                    <p><strong>Order Date:</strong> 2024-12-03</p>
+                    <p><strong>Status:</strong> <span class="status-pending">Pending</span></p>
+                    <p><strong>Total:</strong> $265.00</p>
+                
+                    <h3>Items:</h3>
+                    <div class="product-list">
+                        <div class="product-item">
+                            <p><strong>Product 1:</strong> Nike Shoes</p>
+                            <p><strong>Price:</strong> $120.00</p>
+                            <p><strong>Quantity:</strong> 2</p>
+                        </div>
+                        <div class="product-item">
+                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Price:</strong> $25.00</p>
+                            <p><strong>Quantity:</strong> 3</p>
+                        </div>
+                        <div class="product-item">
+                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Price:</strong> $25.00</p>
+                            <p><strong>Quantity:</strong> 3</p>
+                        </div>
+                        <div class="product-item">
+                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Price:</strong> $25.00</p>
+                            <p><strong>Quantity:</strong> 3</p>
+                        </div>
+                        <div class="product-item">
+                            <p><strong>Product 3:</strong> Running Shoes</p>
+                            <p><strong>Price:</strong> $100.00</p>
+                            <p><strong>Quantity:</strong> 1</p>
+                        </div>
+                        <!-- Thêm nhiều sản phẩm khác tại đây -->
+                    </div>
+                
+                    <label for="detail-modal" class="close-btn">Close</label>
                 </div>
                 
             </div>

@@ -275,8 +275,129 @@ html *::-webkit-scrollbar-track {
     align-self: center;
     text-wrap-mode: nowrap;
 }
+/* -------------Add Customer -------------- */
+.add-btn {
+    background-image: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
 
+/* Overlay for Add Customer Modal */
+.overlay-addCustomer {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
 
+/* Modal Content */
+.add-customer {
+    position: fixed;
+    inset: 15%;
+    background-color: #fff;
+    border-radius: 8px;
+    display: none;
+    z-index: 3;
+    padding: 20px;
+    max-width: 500px;
+    margin: auto;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Show Modal When Checked */
+.add-customer-show:checked~.overlay-addCustomer {
+    opacity: 1;
+    visibility: visible;
+}
+
+.add-customer-show:checked~.add-customer {
+    display: block;
+}
+
+/* Form Styling */
+.add-customer h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.add-customer__form-group {
+    margin-bottom: 15px;
+}
+
+.add-customer label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 1em;
+    font-size: 14px;
+    color: #555;
+}
+
+.add-customer input, 
+.add-customer textarea, 
+.add-customer button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.add-customer input:focus, 
+.add-customer textarea:focus, 
+.add-customer button:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+    outline: none;
+}
+
+.add-customer button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-customer button:hover {
+    background-color: #218838;
+}
+
+/* Nút Add trong Modal */
+.add-customer__submit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff; /* Màu xanh dương */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-customer__submit-btn:hover {
+    background-color: #0056b3; /* Màu đậm hơn khi hover */
+    transform: translateY(-2px); /* Hiệu ứng nhấn nổi */
+}
+
+.add-customer__submit-btn:active {
+    background-color: #003f7f; /* Màu đậm hơn khi click */
+    transform: translateY(1px); /* Hiệu ứng nhấn chìm */
+}
 
 /* ===========LIST============ */
 /* ------------header list------------- */
@@ -287,7 +408,7 @@ html *::-webkit-scrollbar-track {
     justify-items: start;
     align-items: center;
     padding: 1px;
-    margin: 0 3em 1em 3.5em;
+    margin: 0 3em 0.5em 3.5em;
     border-radius: 10px;
     background-color: #f4f4f4;
     font-weight: bold;
@@ -382,6 +503,76 @@ html *::-webkit-scrollbar-track {
 .offline-status {
     background-color: #ccc;
 }
+/* ---------------tool bar -------------------- */
+/* Toolbar container */
+.toolbar {
+    display: flex;
+    align-items: center;
+    margin: 0 1em 0.5em;
+    gap: 10px;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* View toggle buttons */
+.view-toggle button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.view-toggle button img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Search bar */
+.search-bar {
+    flex-grow: 1;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Dropdown filters */
+.filter-dropdown,
+.sort-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Filter button */
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #f8f9fa;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Add new product button */
+.add-btn {
+    /* background-color: #ff5722; */
+    background-image: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
 
 /* -----------detail each items --------------- */
 
@@ -405,7 +596,7 @@ html *::-webkit-scrollbar-track {
 .list-customer {
     background-color: #fff;
     border-radius: 4px;
-    margin: 1em;
+    margin: 0 1em;
 }
 
 .detail-customer {

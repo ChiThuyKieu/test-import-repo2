@@ -25,6 +25,9 @@
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_02_customer.css">
@@ -189,6 +192,73 @@
                     <p class="grid-item-2">Unverified Customer</p>
                     <p class="grid-item-3">195,456</p>
                 </div>
+            </div>
+            <div class="toolbar">
+                <div class="view-toggle">
+                    <button><i class="fa-solid fa-table-cells"></i></button>
+                    <button><i class="fa-solid fa-list"></i></button>
+                </div>
+                <input type="text" class="search-bar" placeholder="Search...">
+                <select class="filter-dropdown">
+                    <option value="all">Show: All Customers</option>
+                    <option value="active">Show: Active Customers</option>
+                    <option value="inactive">Show: Inactive Customers</option>
+                    <option value="vip">Show: VIP Customers</option>
+                    <option value="new">Show: New Customers</option>
+                </select>
+                
+                <select class="sort-dropdown">
+                    <option value="default">Sort by: Default</option>
+                    <option value="name-asc">Sort by: Name (A-Z)</option>
+                    <option value="name-desc">Sort by: Name (Z-A)</option>
+                    <option value="recent-orders">Sort by: Recent Orders</option>
+                    <option value="total-orders">Sort by: Total Orders</option>
+                    <option value="registration-date">Sort by: Registration Date</option>
+                </select>
+                
+                <label class="add-btn" for="add-customer-show">+ Add New Customer</label>
+                <div class="show">
+                    <input type="checkbox" name="" id="add-customer-show" class="add-customer-show" hidden>
+                    <label for="add-customer-show" class="overlay-addCustomer"></label>
+                    <div class="add-customer">
+                        <h2>Add New Customer</h2>
+
+                        <!-- Customer Name -->
+                        <div class="add-customer__form-group">
+                            <label for="customer-name">Customer Name:</label>
+                            <input type="text" name="customer-name" id="customer-name" placeholder="Enter customer name"
+                                required>
+                        </div>
+
+                        <!-- Customer Email -->
+                        <div class="add-customer__form-group">
+                            <label for="customer-email">Email:</label>
+                            <input type="email" name="customer-email" id="customer-email"
+                                placeholder="Enter email address" required>
+                        </div>
+
+                        <!-- Customer Phone -->
+                        <div class="add-customer__form-group">
+                            <label for="customer-phone">Phone Number:</label>
+                            <input type="tel" name="customer-phone" id="customer-phone" placeholder="Enter phone number"
+                                required>
+                        </div>
+
+                        <!-- Customer Address -->
+                        <div class="add-customer__form-group">
+                            <label for="customer-address">Address:</label>
+                            <textarea name="customer-address" id="customer-address" placeholder="Enter address" rows="3"
+                                required></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="add-customer__form-group">
+                            <label for="add-customer-show" type="submit" class="add-customer__submit-btn">Add
+                                Customer</label>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <div class="header-detail">
