@@ -48,7 +48,7 @@ html *::-webkit-scrollbar-track {
     width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-/* 
+    /* 
     background-color: #FFDEE9;
     background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
 
@@ -203,153 +203,251 @@ html *::-webkit-scrollbar-track {
     background-image: linear-gradient(90deg, #FEE140 0%, #FA709A 100%); */
 
     /* background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%); */
-    
+
     /* background-image: linear-gradient(to top, #ff0844 0%, #ffb199 100%); */
 
     /* background-image: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%); */
 
-    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);    
+    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
 
-}
-
-.detail {
     display: flex;
-    justify-content: space-evenly;
-    margin-top: 1.5em;
-    margin-bottom: 2em;
-    gap: 1em;
+    justify-content: center;
 }
 
-.detail>.detail__items {
-    border-radius: 8px;
-}
+/* ------------- product----------- */
 
-.detail__items {
-    width: 15em;
-    height: auto;
-    display: grid;
-    grid-template-areas:
-        "img title title title title title"
-        "num num num updown num2 tmp2 "
-        "num num num vs vs vs";
-    background-color: #FFDEE9;
-    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
-
-    background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
-    
-    padding: 0.5em;
-}
-
-.grid-item-1 {
-    grid-area: img;
-    width: 1.5em;
-    justify-self: center;
-    align-self: flex-end;
-    margin: 0.5em;
-}
-
-.grid-item-2 {
-    grid-area: title;
-    font-size: 100%;
-    align-self: center;
-    text-wrap-mode: nowrap;
-}
-
-.grid-item-3 {
-    grid-area: num;
-    font-size: 1.5em;
-    justify-self: center;
-    align-self: center;
-    font-weight: bold;
-}
-
-.grid-item-4 {
-    grid-area: updown;
+.container-product {
     width: 100%;
-    justify-self: end;
-    align-self: flex-end;
-}
-
-.grid-item-5 {
-    grid-area: num2;
-    font-size: 1em;
-    justify-self: center;
-    align-self: center;
-}
-
-.grid-item-6 {
-    grid-area: vs;
-    font-size: 60%;
-    justify-self: center;
-    align-self: center;
-    text-wrap-mode: nowrap;
-}
-
-.chart {
-    margin: 4vh 5vh 5vh 5vh;
-    display: grid;
-    grid-template-areas:
-        "chart-1 chart-2"
-        "chart-3 chart-4";
-    /* cho 4 ô đều nhau */
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 0fr 1fr;
-    gap: 1vw;
-}
-
-.chart>* {
-    background-color: #F7F7F7;
+    height: auto;
+    /* background-color: #fff; */
+    background-color: #EFEDE7;
+    padding: 15px;
+    margin: 1em 1em;
+    /* Khoảng cách 4 hướng (chỉ trên và dưới) */
     border-radius: 8px;
-    padding: 10px
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
 }
 
-.chart .chart__items-4 p:nth-child(1) {
-    color: rgb(0, 0, 0);
-    font-weight: 700;
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.chart .chart__items-4 p:nth-child(2) {
-    font-size: 14px;
-    line-height: 17px;
-}
-
-.product {
+/* ----------- Toolbar Styles ----------- */
+.toolbar {
     display: flex;
     align-items: center;
+    gap: 15px;
+    background-color: #fff;
+    padding: 15px 20px;
     border-radius: 10px;
-    margin: 30px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap; /* Đảm bảo đẹp trên màn hình nhỏ */
 }
 
-.product img {
-    width: 150px;
-    margin-right: 15px;
+/* Date Filter */
+.date-filter label {
+    font-size: 14px;
+    color: #555;
+    margin-right: 5px;
 }
 
-.product .rankicon {
-    width: 100px;
+.date-filter input {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
 }
 
-.product figcaption {
-    font-size: 16px;
-    /* color: #333; */
+.date-filter input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
 }
 
-.rank1 {
-    background-color: #FAD961;
-    background-image: linear-gradient(90deg, #FAD961 0%, #F76B1C 100%);
-
+/* Search Bar */
+.search-bar {
+    flex-grow: 1;
+    padding: 10px 15px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease;
 }
 
-.rank2 {
-    background-color: #FAACA8;
-    background-image: linear-gradient(19deg, #FAACA8 0%, #DDD6F3 100%);
-
+.search-bar:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
 }
 
-.rank3 {
-    background-color: #F4D03F;
-    background-image: linear-gradient(132deg, #F4D03F 0%, #16A085 100%);
+/* Dropdown Filters */
+.filter-status,
+.sort-address {
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
 
+.filter-status:focus,
+.sort-address:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Filter Button */
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Link for View Details */
+.view-details-link {
+    color: #007bff;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.view-details-link:hover {
+    background-color: #e9f5ff;
+    color: #0056b3;
+    border-color: #007bff;
+}
+
+/* ----------- Responsive Design ----------- */
+@media (max-width: 768px) {
+    .toolbar {
+        flex-direction: column; /* Chuyển đổi thành cột trên màn hình nhỏ */
+        gap: 10px;
+    }
+
+    .date-filter,
+    .filter-status,
+    .sort-address,
+    .filter-btn,
+    .search-bar {
+        width: 100%; /* Chiếm toàn bộ chiều ngang */
+    }
+}
+
+
+/* ----------- Table ----------- */
+.container-table {
+    overflow: auto;
+    margin-top: 1em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 10px;
+    background-color: #f4f4f4;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #fff;
+}
+
+tbody td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+/* -----------Item Info----------- */
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* -----------Status----------- */
+.status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.pending {
+    background-color: #ffcc00;
+    color: #fff;
+}
+
+.status.confirmed {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.status.delivered {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.status.cancelled {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* -----------Action Buttons----------- */
+.action-btn {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.action-btn.view {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.action-btn.view:hover {
+    background-color: #0056b3;
+}
+
+.action-btn.delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.action-btn.delete:hover {
+    background-color: #b02a37;
 }

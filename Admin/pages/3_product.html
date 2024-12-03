@@ -219,17 +219,24 @@
                             <!-- Product Size -->
                             <div class="add-product__form-group">
                                 <label for="product-size">Size:</label>
-                                <select name="size" id="product-size" required>
-                                    <option value="" disabled selected>Select size</option>
-                                    <option value="36">36</option>
-                                    <option value="37">37</option>
-                                    <option value="38">38</option>
-                                    <option value="39">39</option>
-                                    <option value="40">40</option>
-                                    <option value="41">41</option>
-                                    <option value="42">42</option>
-                                </select>
+                                <input 
+                                    list="size-options" 
+                                    name="size" 
+                                    id="product-size" 
+                                    placeholder="Enter or select size" 
+                                    required 
+                                />
+                                <datalist id="size-options">
+                                    <option value="36"></option>
+                                    <option value="37"></option>
+                                    <option value="38"></option>
+                                    <option value="39"></option>
+                                    <option value="40"></option>
+                                    <option value="41"></option>
+                                    <option value="42"></option>
+                                </datalist>
                             </div>
+                            
 
                             <!-- Product Type -->
                             <div class="add-product__form-group">
@@ -245,7 +252,7 @@
 
                             <!-- Submit Button -->
                             <div class="add-product__form-group">
-                                <button type="submit" class="add-product__submit-btn">Add Product</button>
+                                <label for="add-show" type="submit" class="add-product__submit-btn">Add Product</label>
                             </div>
                         </div>
 
@@ -805,7 +812,7 @@
                         </label>
                         <label>
                             Price:
-                            <input type="number" value="120">
+                            <input type="number" value="120000">
                         </label>
                         <label>
                             Category:
@@ -813,7 +820,17 @@
                                 <option value="sneaker" selected>Sneaker</option>
                                 <option value="running">Running</option>
                                 <option value="casual">Casual</option>
+                                <!-- <option value="casual">New type</option> -->
                             </select>
+                        </label>
+                        <label>
+                            Stock:
+                            <input 
+                                type="number" 
+                                placeholder="Current stock: 1000" 
+                                min="0" 
+                                step="1"
+                            >
                         </label>
                         <!-- Buttons in the same row -->
                         <div class="modal-actions">
@@ -823,7 +840,6 @@
                     </form>
                 </div>
             </div>
-
             <!-- Confirmation Modal -->
             <input type="checkbox" id="confirm-delete" class="confirm-delete-toggle" hidden>
             <div class="confirm-delete-modal">
@@ -836,7 +852,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </body>
