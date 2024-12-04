@@ -11,6 +11,22 @@ body {
     font-size: 1.6rem;
 }
 
+/* =========scrollbar tiktok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
 /* =========container=========== */
 .Container {
     display: flex;
@@ -20,6 +36,8 @@ body {
 
 /* ==========side bar=========== */
 .container__sidebar {
+    position: fixed;
+    height: 100%;
     /* flex container */
     flex-grow: 1;
 
@@ -27,32 +45,41 @@ body {
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
-    max-width: 15%;
+    width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-
+    /* 
     background-color: #FFDEE9;
     background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
 
+    background-image: linear-gradient(-20deg, #00cdac 0%, #8ddad5 100%);
+
+    background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%); */
+
+    background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
 /* ----logo------ */
 .sidebar__logo {
-    flex-grow: 0;
+    margin-bottom: 10vh;
+}
+
+.sidebar__logo img {
+    width: 2.5em;
+}
+
+.sidebar__logo a {
+    all: unset;
     display: flex;
     align-items: center;
-    gap: 1.3vw;
-    margin-bottom: 80px;
+    justify-content: center;
+    gap: 1vw;
 }
 
-.sidebar__logo>img {
-    width: 2vw;
-}
-
-.sidebar__logo>p {
+.sidebar__logo p {
     display: inline-block;
-    white-space: nowrap;
-    font-size: 1vw;
+    /* white-space: nowrap; */
+    font-size: 1em;
 }
 
 /* -------option-------- */
@@ -93,7 +120,7 @@ body {
     flex-grow: 1;
     text-align: left;
     white-space: nowrap;
-    font-size: 2vh;
+    font-size: 1.2em;
 }
 
 .sidebar__option {
@@ -107,7 +134,6 @@ body {
     /* Đảm bảo item con chiếm toàn bộ chiều rộng */
 }
 
-
 /* -------account------- */
 .sidebar__account {
     flex-grow: 0;
@@ -115,29 +141,502 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-bottom: 3vh;
 }
 
-.sidebar__account>img {
-    width: 3vw;
+.account-menu {
+    position: relative;
 }
 
-.sidebar__account>p {
-    /* display: inline-block; */
-    white-space: nowrap;
-    font-size: 1vw;
-    text-align: center;
-    margin: 2vh 0;
+.account-menu img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4facfe;
+}
+
+.account-menu a {
+    color: black;
+    text-decoration: none;
+}
+
+.account-sub-menu {
+    position: absolute;
+    top: 0em;
+    left: 6em;
+    display: none;
+    padding: 0 1em 0 4em;
+    background-color: #FFDEE9;
+    background-image: linear-gradient(90deg, #FFDEE9 0%, #B5FFFC 100%);
+
+    border-radius: 10%;
+}
+
+.account-menu li:hover>.account-sub-menu {
+    display: block;
+}
+
+.account-sub-menu li {
+    margin: 1em 0;
+}
+
+.account-sub-menu li:hover {
+    padding: 3px;
+    border-radius: 20px;
+    text-wrap: nowrap;
+    background-color: #FF9A8B;
+    background-image: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
 }
 
 /* ==========content=========== */
 .container__content {
+    overflow: auto;
+    margin-left: 12%;
     flex-grow: 9;
-
     flex-basis: 0;
-    /* Đảm bảo Flexbox chia tỷ lệ chính xác */
-    background-color: #F7F7F7;
 
-    background: #C9CCD3;
-    background-image: linear-gradient(-180deg, rgba(255, 255, 255, 0.50) 0%, rgba(0, 0, 0, 0.50) 100%);
-    background-blend-mode: lighten;
+    /* background-color: #F7F7F7;
+    background-image: linear-gradient(to right, #ffefba, #ffffff);
+    background-image: linear-gradient(to right, #d3cce3, #e9e4f0);
+    background-color: #FEE140;
+    background-image: linear-gradient(90deg, #FEE140 0%, #FA709A 100%); */
+
+    /* background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%); */
+
+    /* background-image: linear-gradient(to top, #ff0844 0%, #ffb199 100%); */
+
+    /* background-image: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%); */
+
+    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
+
+    display: flex;
+    justify-content: center;
+}
+
+/* ------------- product----------- */
+
+.container-product {
+    width: 100%;
+    height: auto;
+    /* background-color: #fff; */
+    background-color: #EFEDE7;
+    padding: 15px;
+    margin: 1em 1em;
+    /* Khoảng cách 4 hướng (chỉ trên và dưới) */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* -------------tool bar ----------- */
+/* Toolbar container */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* View toggle buttons */
+.view-toggle button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.view-toggle button img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Search bar */
+.search-bar {
+    flex-grow: 1;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Dropdown filters */
+.filter-dropdown,
+.sort-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Filter button */
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #f8f9fa;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Add new product button */
+.add-btn {
+    /* background-color: #ff5722; */
+    background-image: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.overlay-addProduct{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.add-product {
+    position: fixed;
+    inset: 15%;
+    background-color: #fff;
+    border-radius: 4px;
+    display: none;
+    z-index: 3;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+}
+
+.add-show:checked~.overlay-addProduct{
+    opacity: 1;
+    visibility: visible;
+}
+
+.add-show:checked~.add-product{
+    display: block;
+}
+
+.add-product {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.add-product h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.add-product__form-group {
+    margin-bottom: 15px;
+}
+
+.add-product label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 1em;
+    font-size: 14px;
+    color: #555;
+}
+
+.add-product input, 
+.add-product select, 
+.add-product button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.add-product input:focus, 
+.add-product select:focus, 
+.add-product button:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+.add-product button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-product button:hover {
+    background-color: #0056b3;
+}
+
+/* Label styled as button */
+.add-product__submit-btn {
+    display: inline-block; /* Ensure the label behaves like a button */
+    text-align: center;    /* Center text inside the label */
+    background-image: linear-graditent(120deg, #89f7fe 0%, #66a6ff 100%);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-product__submit-btn:hover {
+    background-image: linear-gradient(120deg, #66a6ff 0%, #89f7fe 100%);
+    transform: scale(1.05); /* Add slight zoom effect on hover */
+}
+
+.add-product__submit-btn:active {
+    transform: scale(0.95); /* Add "pressed" effect */
+}
+
+
+
+/* -----------table product-------- */
+.cotainer-product__items {
+    overflow: auto;
+}
+
+table {
+    margin-top: 1em;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 10px;
+    background-color: #f4f4f4;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1; /* Đảm bảo tiêu đề không bị ẩn khi cuộn */
+}
+
+
+tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #fff;
+}
+
+tbody td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.product-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.status-bar {
+    position: relative;
+    width: 100px;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.status-bar .progress {
+    height: 100%;
+    background-color: #4caf50;
+    border-radius: 5px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #4caf50;
+}
+
+input:checked+.slider:before {
+    transform: translateX(14px);
+}
+
+/* General Modal Styles */
+.product-edit-modal,
+.confirm-delete-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: left;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.product-edit-toggle:checked ~ .product-edit-modal,
+.confirm-delete-toggle:checked ~ .confirm-delete-modal {
+    display: block;
+}
+
+/* Form Elements */
+form label {
+    display: block;
+    /* margin-bottom: 10px; */
+}
+
+form input,
+form select {
+    width: calc(100% - 20px);
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Actions Row */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.save-btn, .delete-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Button Styles */
+.save-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #ff5f5f;
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #45a049;
+}
+
+.delete-btn:hover {
+    background-color: #ff4c4c;
+}
+
+/* Confirmation Modal */
+.confirm-delete-modal .actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.cancel-btn, .confirm-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.confirm-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #ccc;
+}
+
+.confirm-btn:hover {
+    background-color: #45a049;
 }
