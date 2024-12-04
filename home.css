@@ -1,26 +1,31 @@
 body {
     font-family: 'JetBrains Mono', monospace;
 }
+
 .box_top {
-        width: 100vw;
-        height: 2.78vw;
-        background-color: #EBEBEB;
-        position: absolute;
-        top: 0vw;
-        left: 0vw;
-        display: flex;
-        align-items: center; /* Căn giữa theo trục dọc */
-        justify-content: center; /* Căn giữa theo trục ngang */
-        text-align: center; /* Căn giữa văn bản */
-        color: #7b7b7b;
-        
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
 }
 
 .box_top h1 {
-    font-size: 1.11vw; font-weight: normal
+    font-size: 1.11vw;
+    font-weight: normal
 }
 
-.logo_position{
+.logo_position {
     display: flex;
     width: 9.1667vw;
     height: auto;
@@ -29,50 +34,59 @@ body {
     left: 5.2083vw;
 }
 
-.arrange_textbox { /*bo tri va tao o text */
+.arrange_textbox {
+    /*bo tri va tao o text */
     position: absolute;
     top: 2.46vw;
     left: 32.01389vw;
     display: flex;
-    gap: 2.778vw; /* khoang cach cac o text*/
+    gap: 2.778vw;
+    /* khoang cach cac o text*/
     padding: 0.41667vw 0.06944vw;
     font-size: 1.25vw;
 }
 
+.searchbox_wrapper {
+    position: relative;
+    top: 3.1vw;
+    left: 25.1vw;
+    width: 13.19444vw;
+    margin: 0 auto;
+}
+
 .searchbox {
-    width: 13.1944vw;
-    height: 2.222vw;
+    width: 100%;
+    height: 2.5vw;
     border: none;
     border-radius: 2.0833vw;
     background-color: #EBEBEB;
-    padding-left: 2.43056vw;
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
     box-sizing: border-box;
-    position: absolute;
-    top: 3.75vw;
-    left: 68.402778vw;
-    font-size: 0.902778vw;
+    font-size: 1vw;
 }
+
 .searchbox:focus {
     border: 0.13889vw solid #7ebd78;
     outline: none;
 }
 
-.search-icon_position{
-    display: flex;
-    width: 1.7361vw;
-    height: auto;
+.search-icon {
     position: absolute;
-    top: 4.0278vw;
-    right: 29.4vw;
-    z-index: 2;
+    top: 50%;
+    left: 0.55vw;
+    transform: translateY(-50%);
+    width: 1.73611vw;
+    height: auto;
+    pointer-events: none;
 }
 
-.bag_position{
+.bag_position {
     display: flex;
     width: 2.15vw;
     height: auto;
     position: absolute;
-    top: 3.81944vw; 
+    top: 3.81944vw;
     right: 15.2083vw;
 }
 
@@ -82,7 +96,7 @@ body {
     background-color: #EBEBEB;
     border-radius: 1.389vw;
     display: flex;
-    
+
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -94,6 +108,7 @@ body {
     top: 2.9vw;
     right: 6.25vw;
 }
+
 .user_name {
     display: flex;
     align-items: center;
@@ -116,13 +131,13 @@ body {
     right: 3.40278vw;
 }
 
-.option-mobile_position{
+.option-mobile_position {
     display: none;
     width: 5vw;
     height: auto;
     position: absolute;
     top: 9.24vw;
-    right:6vw;
+    right: 6vw;
 }
 
 .box_top2 {
@@ -133,9 +148,12 @@ body {
     top: 6.944vw;
     left: 0vw;
     display: flex;
-    align-items: center; /* Căn giữa theo trục dọc */
-    justify-content: center; /* Căn giữa theo trục ngang */
-    text-align: center; /* Căn giữa văn bản */
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
     font-size: 1.11vw;
     color: #000000;
 }
@@ -158,6 +176,7 @@ body {
     top: 66vw;
     left: 50vw;
 }
+
 .cms_img1 {
     width: 39.2361vw;
     height: 27.778vw;
@@ -165,6 +184,7 @@ body {
     top: 71.5278vw;
     right: 50vw;
 }
+
 .cms_img2 {
     width: 39.2361vw;
     height: 27.778vw;
@@ -172,13 +192,14 @@ body {
     top: 71.5278vw;
     left: 50vw;
 }
+
 .cms_box {
     display: flex;
     width: 35.4167vw;
     height: 5.5556vw;
     background-color: #00000060;
     backdrop-filter: blur(0.3472vw);
-    border-radius: 1.04167vw;   
+    border-radius: 1.04167vw;
     z-index: 1;
     text-align: center;
     align-items: center;
@@ -212,6 +233,7 @@ body {
     top: 104.0278vw;
     left: 0vw;
 }
+
 .each_box {
     display: flex;
     column-gap: 2.0833vw;
@@ -221,7 +243,8 @@ body {
     left: 0vw;
     top: 107.5vw;
 }
-.each_box a{
+
+.each_box a {
     text-decoration: none;
     color: #000;
 }
@@ -230,7 +253,8 @@ body {
     margin: 0vw 0vw 2.63889vw 0vw;
     border: 0.13888vw solid transparent;
 }
-.each_box figure:focus{
+
+.each_box figure:focus {
     border: 0.13888vw solid #000;
 }
 
@@ -280,7 +304,8 @@ body {
     font-size: 1.3889vw;
     line-height: 2.63889vw;
 }
-.signup_table .title{
+
+.signup_table .title {
     font-size: 2.222vw;
 }
 
@@ -302,26 +327,30 @@ body {
     top: 9.7222vw;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 1.111vw;    
+    font-size: 1.111vw;
     padding-left: 2.0833vw;
 }
 
 .in1 {
     top: 9.7222vw;
 }
+
 .in2 {
     top: 15.9722vw;
 }
+
 .in3 {
     top: 22.222vw;
 }
 
 .infor_box:focus {
-    border: 0.13889vw solid #7ebd78; /* Màu viền khi người dùng nhập vào */
-    outline: none; /* Loại bỏ đường viền mặc định của trình duyệt */
+    border: 0.13889vw solid #7ebd78;
+    /* Màu viền khi người dùng nhập vào */
+    outline: none;
+    /* Loại bỏ đường viền mặc định của trình duyệt */
 }
 
-.signup_button{
+.signup_button {
     width: 10.41667vw;
     height: 2.778vw;
     background-color: #D9D9D9;
@@ -394,7 +423,8 @@ body {
     left: 0vw;
 }
 
-.text_bottom { /*bo tri va tao o text */
+.text_bottom {
+    /*bo tri va tao o text */
     white-space: nowrap;
     /* gap: 2.778vw; */
     font-size: 0.97222vw;
@@ -415,14 +445,17 @@ body {
     position: absolute;
     left: 23.3333vw;
 }
+
 .text2 {
     position: absolute;
     left: 36.1111vw;
 }
+
 .text3 {
     position: absolute;
     left: 51.041667vw;
 }
+
 .text4 {
     position: absolute;
     left: 62.361111vw;
@@ -451,10 +484,10 @@ body {
 /* Ẩn checkbox */
 .hidden-checkbox {
     display: none;
-  }
-  
-  /* Overlay phủ toàn màn hình */
-  .overlay {
+}
+
+/* Overlay phủ toàn màn hình */
+.overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -462,21 +495,21 @@ body {
     height: 100%;
     cursor: pointer;
     z-index: 10;
-  }
-  
-  /* Popup ban đầu bị ẩn */
-  .popup {
+}
+
+/* Popup ban đầu bị ẩn */
+.popup {
     width: 100vw;
     height: 100vh;
     display: none;
     position: fixed;
     top: 0vw;
-    left: 0vw;  
+    left: 0vw;
     background-color: rgba(0, 0, 0, 0.50);
     z-index: 20;
     align-items: center;
     justify-content: center;
-  }
+}
 
 
 
@@ -491,13 +524,14 @@ body {
     position: absolute;
     left: 50vw;
     top: 50vh;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     justify-content: center;
     text-align: center;
     font-size: 1.3889vw;
     line-height: 2.63889vw;
 }
-.signup_table_after .title_after{
+
+.signup_table_after .title_after {
     font-size: 2.222vw;
 }
 
@@ -519,26 +553,30 @@ body {
     top: 9.7222vw;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 1.111vw;    
+    font-size: 1.111vw;
     padding-left: 2.0833vw;
 }
 
 .in1_after {
     top: 9.7222vw;
 }
+
 .in2_after {
     top: 15.9722vw;
 }
+
 .in3_after {
     top: 22.222vw;
 }
 
 .infor_box_after:focus {
-    border: 0.13889vw solid #7ebd78; /* Màu viền khi người dùng nhập vào */
-    outline: none; /* Loại bỏ đường viền mặc định của trình duyệt */
+    border: 0.13889vw solid #7ebd78;
+    /* Màu viền khi người dùng nhập vào */
+    outline: none;
+    /* Loại bỏ đường viền mặc định của trình duyệt */
 }
 
-.signup_button_after{
+.signup_button_after {
     width: 10.41667vw;
     height: 2.778vw;
     background-color: #D9D9D9;
@@ -553,11 +591,8 @@ body {
     box-shadow: 0.20833vw 0.2778vw 0.2778vw 0vw rgba(0, 0, 0, 0.25);
 }
 
-  
-  /* Hiển thị popup khi checkbox được chọn */
-  .hidden-checkbox:checked ~ .popup {
-    display: block;
-  }
-  
 
-  
+/* Hiển thị popup khi checkbox được chọn */
+.hidden-checkbox:checked~.popup {
+    display: block;
+}

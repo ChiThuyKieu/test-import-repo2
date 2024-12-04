@@ -2,7 +2,7 @@
 
 /* Mobile & Tablet: width <= 1024 */
 @media only screen and (max-width: 64em) {
-    .box_top{
+    .box_top {
         width: 100vw;
         height: 5vw;
         background-color: #EBEBEB;
@@ -10,12 +10,16 @@
         top: 0vw;
         left: 0vw;
         display: flex;
-        align-items: center; /* Căn giữa theo trục dọc */
-        justify-content: center; /* Căn giữa theo trục ngang */
-        text-align: center; /* Căn giữa văn bản */
+        align-items: center;
+        /* Căn giữa theo trục dọc */
+        justify-content: center;
+        /* Căn giữa theo trục ngang */
+        text-align: center;
+        /* Căn giữa văn bản */
         color: #000000;
     }
-    .box_top h1{
+
+    .box_top h1 {
         font-size: 2.5vw;
         position: absolute;
         margin: 2vw 0vw;
@@ -26,17 +30,19 @@
         display: none;
     }
 
-    
 
-    .searchbox:focus{
+
+    .searchbox:focus {
         border: 0.2vw solid #7ebd78;
     }
-    .signin_button{
+
+    .signin_button {
         display: none;
     }
-    .user_name{
+
+    .user_name {
         display: none;
-       }
+    }
 
     .box_top2 p {
         visibility: hidden;
@@ -60,16 +66,21 @@
         height: auto;
     }
 
+    .searchbox_wrapper {
+        top: 10.2vw;
+        left: 14.5vw;
+        width: 6.6vw;
+    }
+
     .searchbox {
         display: none;
     }
 
-    .search-icon_position{
-        width: 6.5vw;
-        top: 8.5vw;
-        right: 32vw;
+    .search-icon {
+        width: 100%;
+        height: auto;
     }
-    
+
     .bag_position {
         width: 6.5vw;
         top: 8.6vw;
@@ -82,7 +93,7 @@
         right: 15vw;
     }
 
-    .option-mobile_position{
+    .option-mobile_position {
         display: flex;
     }
 
@@ -96,21 +107,25 @@
         height: 8vw;
         top: 18vw;
     }
-    .title{
+
+    .title {
         top: 42vw;
         font-size: 6vw;
     }
+
     .orderhistory_table {
         width: 100vw;
         top: 60vw;
-        overflow-x: auto; 
+        overflow-x: auto;
     }
+
     thead th {
         font-size: 4vw;
         white-space: nowrap;
         padding: 2vw;
         border: 0.4vw solid #cacaca;
     }
+
     tbody td {
         white-space: nowrap;
         padding: 5vw;
@@ -129,10 +144,11 @@
 
 
 
-    .option_bottom{
+    .option_bottom {
         height: 30vw;
         top: 223vw
     }
+
     .text_bottom {
         font-size: 2.5vw;
         line-height: 1.8vw;
@@ -140,32 +156,35 @@
         position: absolute;
         top: 3vw;
     }
-    
+
     .text_bottom span {
         font-size: 2.5vw;
         color: #000;
         font-weight: bold;
     }
-    
+
     .text1 {
         position: absolute;
         left: 10vw;
     }
+
     .text2 {
         position: absolute;
         left: 31vw;
     }
+
     .text3 {
         position: absolute;
         left: 54vw;
     }
+
     .text4 {
         position: absolute;
         left: 74vw;
     }
 
 
-    .copyright{
+    .copyright {
         height: 5vw;
         top: 253vw;
         font-size: 3vw;
@@ -175,7 +194,7 @@
 
 }
 
-    
+
 
 
 
@@ -193,22 +212,30 @@
         height: auto;
     }
 
-    .searchbox {
-        top: 8.95vw;
-        left: 49vw;
-        width: 25vw;
-        height: 4.03vw;
-        padding-left: 5vw;
-        border-radius: 30vw;
-        font-size: 2vw;
+    .searchbox_wrapper {
+        top: 8.1vw;
+        left: 15vw;
+        width: 18vw;
     }
 
-    .search-icon_position{
-        width: 3.5vw;
-        top: 9.15vw;
-        right: 46.5vw;
+    .searchbox {
+        width: 100%;
+        height: 4vw;
+        border: none;
+        border-radius: 2.0833vw;
+        background-color: #EBEBEB;
+        padding-left: 4vw;
+        padding-right: 1.5vw;
+        box-sizing: border-box;
+        font-size: 1.5vw;
     }
-    
+
+    .search-icon {
+        width: 15%;
+        left: 1vw;
+        height: auto;
+    }
+
     .bag_position {
         width: 5vw;
         top: 8.65vw;
@@ -222,7 +249,7 @@
     }
 
 
-    .option-mobile_position{
+    .option-mobile_position {
         display: flex;
         width: 4vw;
         top: 9vw;
@@ -237,23 +264,28 @@
         height: 12vw;
         top: 18vw;
     }
-    .title{
+
+    .title {
         top: 40vw;
         font-size: 5vw;
     }
+
     .orderhistory_table {
         width: 94vw;
         top: 50vw;
     }
+
     .orderhistory_table h2 {
         margin-bottom: 4vw;
         font-size: 4vw;
     }
+
     thead th {
         font-size: 2vw;
         padding: 1vw;
         border: 0.2vw solid #cacaca;
     }
+
     tbody td {
         padding: 0.8vw 1.3889vw;
         border: 0.2vw solid #cacaca;
@@ -274,13 +306,14 @@
 
 
 
-    
 
 
-    .option_bottom{
+
+    .option_bottom {
         height: 27vw;
         top: 121vw
     }
+
     .text_bottom {
         font-size: 2vw;
         line-height: 1.8vw;
@@ -288,36 +321,38 @@
         position: absolute;
         top: 3vw;
     }
-    
+
     .text_bottom span {
         font-size: 2.2vw;
         color: #000;
         font-weight: bold;
     }
-    
+
     .text1 {
         position: absolute;
         left: 10vw;
     }
+
     .text2 {
         position: absolute;
         left: 31vw;
     }
+
     .text3 {
         position: absolute;
         left: 54vw;
     }
+
     .text4 {
         position: absolute;
         left: 74vw;
     }
 
 
-    .copyright{
+    .copyright {
         height: 3vw;
         top: 148vw;
         font-size: 2vw;
     }
 
 }
-

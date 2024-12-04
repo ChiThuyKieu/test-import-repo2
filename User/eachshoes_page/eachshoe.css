@@ -1,26 +1,31 @@
 body {
     font-family: 'JetBrains Mono', monospace;
 }
+
 .box_top {
-        width: 100vw;
-        height: 2.78vw;
-        background-color: #EBEBEB;
-        position: absolute;
-        top: 0vw;
-        left: 0vw;
-        display: flex;
-        align-items: center; /* Căn giữa theo trục dọc */
-        justify-content: center; /* Căn giữa theo trục ngang */
-        text-align: center; /* Căn giữa văn bản */
-        color: #7b7b7b;
-        
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
 }
 
 .box_top h1 {
-    font-size: 1.11vw; font-weight: normal
+    font-size: 1.11vw;
+    font-weight: normal
 }
 
-.logo_position{
+.logo_position {
     display: flex;
     width: 9.1667vw;
     height: auto;
@@ -29,50 +34,59 @@ body {
     left: 5.2083vw;
 }
 
-.arrange_textbox { /*bo tri va tao o text */
+.arrange_textbox {
+    /*bo tri va tao o text */
     position: absolute;
     top: 2.46vw;
     left: 32.01389vw;
     display: flex;
-    gap: 2.778vw; /* khoang cach cac o text*/
+    gap: 2.778vw;
+    /* khoang cach cac o text*/
     padding: 0.41667vw 0.06944vw;
     font-size: 1.25vw;
 }
 
+.searchbox_wrapper {
+    position: relative;
+    top: 3.1vw;
+    left: 25.1vw;
+    width: 13.19444vw;
+    margin: 0 auto;
+}
+
 .searchbox {
-    width: 13.1944vw;
-    height: 2.222vw;
+    width: 100%;
+    height: 2.5vw;
     border: none;
     border-radius: 2.0833vw;
     background-color: #EBEBEB;
-    padding-left: 2.43056vw;
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
     box-sizing: border-box;
-    position: absolute;
-    top: 3.75vw;
-    left: 68.402778vw;
-    font-size: 0.902778vw;
+    font-size: 1vw;
 }
+
 .searchbox:focus {
     border: 0.13889vw solid #7ebd78;
     outline: none;
 }
 
-.search-icon_position{
-    display: flex;
-    width: 1.7361vw;
-    height: auto;
+.search-icon {
     position: absolute;
-    top: 4.0278vw;
-    right: 29.4vw;
-    z-index: 2;
+    top: 50%;
+    left: 0.55vw;
+    transform: translateY(-50%);
+    width: 1.73611vw;
+    height: auto;
+    pointer-events: none;
 }
 
-.bag_position{
+.bag_position {
     display: flex;
     width: 2.15vw;
     height: auto;
     position: absolute;
-    top: 3.81944vw; 
+    top: 3.81944vw;
     right: 15.2083vw;
 }
 
@@ -82,7 +96,7 @@ body {
     background-color: #EBEBEB;
     border-radius: 1.389vw;
     display: flex;
-    
+
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -94,6 +108,7 @@ body {
     top: 2.9vw;
     right: 6.25vw;
 }
+
 .user_name {
     display: flex;
     align-items: center;
@@ -117,13 +132,13 @@ body {
 }
 
 
-.option-mobile_position{
+.option-mobile_position {
     display: none;
     width: 5vw;
     height: auto;
     position: absolute;
     top: 9.24vw;
-    right:6vw;
+    right: 6vw;
 }
 
 .box_top2 {
@@ -134,9 +149,12 @@ body {
     top: 6.944vw;
     left: 0vw;
     display: flex;
-    align-items: center; /* Căn giữa theo trục dọc */
-    justify-content: center; /* Căn giữa theo trục ngang */
-    text-align: center; /* Căn giữa văn bản */
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
     font-size: 1.11vw;
     color: #000000;
 }
@@ -145,7 +163,7 @@ body {
 
 
 
-.eachshoe_table{
+.eachshoe_table {
     width: 89.58333vw;
     height: 39.7222186vw;
     background-color: #EBEBEB;
@@ -153,11 +171,12 @@ body {
     top: 13.19444vw;
     left: 50vw;
     transform: translateX(-50%);
-    padding: 2.08333vw ;
+    padding: 2.08333vw;
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
 }
+
 .eachshoe_image {
     display: flex;
 }
@@ -191,24 +210,24 @@ body {
     object-fit: cover;
 }
 
-#shoe1:checked ~ .main_image img {
+#shoe1:checked~.main_image img {
     content: url("../IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762.jpg");
 }
 
-#shoe2:checked ~ .main_image img {
+#shoe2:checked~.main_image img {
     content: url("../IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762-3.jpg");
 }
 
-#shoe3:checked ~ .main_image img {
+#shoe3:checked~.main_image img {
     content: url("../IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762-2.jpg");
 }
 
-#shoe4:checked ~ .main_image img {
+#shoe4:checked~.main_image img {
     content: url("../IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762-4.jpg");
 }
 
 
-.eachshoe_infor{
+.eachshoe_infor {
     max-width: 36.111114vw;
     display: flex;
     flex-direction: column;
@@ -216,37 +235,43 @@ body {
     margin-left: 5.55556vw;
 
 }
-.eachshoe_infor p{
+
+.eachshoe_infor p {
     margin: 0;
 }
 
-.name{
+.name {
     font-size: 2.08333vw;
     font-weight: 700;
     font-style: normal;
 }
-.price{
+
+.price {
     font-size: 1.52778vw;
     color: #CB0000;
     font-weight: 400;
 }
-.line1{
+
+.line1 {
     border-top: 0.07vw solid black;
     width: 100%;
     margin: 0.7638889vw 0 2.083333vw 0;
 }
+
 .size {
     font-size: 1.597222vw;
     font-weight: 700;
 }
-.option_size{
+
+.option_size {
     display: flex;
     margin: 0.69444vw 0 2.083333vw 0;
     column-gap: 2.08333vw;
     row-gap: 0.69444vw;
     flex-wrap: wrap;
 }
-.box_size{
+
+.box_size {
     width: 5.555556vw;
     height: 2.777778vw;
     border-radius: 0.69444vw;
@@ -258,18 +283,20 @@ body {
     font-weight: 700;
 }
 
-.option_button{
+.option_button {
     display: flex;
     font-size: 1.38889vw;
     font-weight: 700;
     align-items: center;
 }
-.option_button p{
+
+.option_button p {
     font-size: 0.8333vw;
     font-weight: 400;
     white-space: nowrap;
 }
-.buy_button{
+
+.buy_button {
     width: 9.7222vw;
     height: 3.472222vw;
     background-color: #000;
@@ -280,7 +307,8 @@ body {
     margin-right: 2.083333vw;
     color: #FFF;
 }
-.add_button{
+
+.add_button {
     width: 13.194444vw;
     height: 3.472222vw;
     border-radius: 3.472222vw;
@@ -291,7 +319,7 @@ body {
     margin-right: 1.597222vw;
 }
 
-.title{
+.title {
     position: absolute;
     top: 56vw;
     left: 50vw;
@@ -300,7 +328,8 @@ body {
     font-weight: 700;
     margin: 0;
 }
-.infor_other{
+
+.infor_other {
     width: 74.305556vw;
     height: fit-content;
     display: flex;
@@ -310,13 +339,13 @@ body {
     margin-left: 12.847222vw;
 }
 
-.onfeet{
+.onfeet {
     width: 100%;
     height: fit-content;
 
 }
 
-.onfeet img{
+.onfeet img {
     width: 100%;
     height: 41.66667vw;
     object-fit: cover;
@@ -344,7 +373,8 @@ body {
     line-height: normal;
     margin-bottom: 3.189444vw;
 }
-.warranty_box{
+
+.warranty_box {
     width: 22.9166667vw;
     height: 4.861111vw;
     border: 0.138889vw solid #000;
@@ -355,29 +385,34 @@ body {
     align-items: center;
     box-sizing: border-box;
 }
-.warranty_box p{
+
+.warranty_box p {
     margin: 0;
     font-size: 1.66667vw;
     font-weight: 700;
     white-space: nowrap;
 }
-.line2{
+
+.line2 {
     width: 0.138889vw;
     height: 100%;
     background-color: #000;
     margin-left: 0.4166667vw;
     margin-right: 0.69444vw;
 }
-.warranty_logo{
+
+.warranty_logo {
     width: 5.4166667vw;
     height: 5.4166667vw;
 }
-.warranty_logo img{
+
+.warranty_logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.rate{
+
+.rate {
     font-size: 1.6667vw;
     font-weight: 700;
     margin: 0;
@@ -385,14 +420,15 @@ body {
     margin-bottom: 1.319444vw;
 }
 
-.fivestar{
+.fivestar {
     width: 6.94444vw;
     height: 6.94444vw;
     display: flex;
     flex-direction: row;
     gap: 0.694444vw;
 }
-.fivestar img{
+
+.fivestar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -410,7 +446,8 @@ body {
     left: 0vw;
 }
 
-.text_bottom { /*bo tri va tao o text */
+.text_bottom {
+    /*bo tri va tao o text */
     white-space: nowrap;
     /* gap: 2.778vw; */
     font-size: 0.97222vw;
@@ -431,14 +468,17 @@ body {
     position: absolute;
     left: 23.3333vw;
 }
+
 .text2 {
     position: absolute;
     left: 36.1111vw;
 }
+
 .text3 {
     position: absolute;
     left: 51.041667vw;
 }
+
 .text4 {
     position: absolute;
     left: 62.361111vw;
@@ -459,6 +499,3 @@ body {
     left: 0vw;
     color: #FFF;
 }
-
-
-
