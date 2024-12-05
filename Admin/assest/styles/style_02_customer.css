@@ -205,8 +205,8 @@ html *::-webkit-scrollbar-track {
 .detail {
     display: flex;
     justify-content: space-evenly;
-    margin-top: 1em;
-    margin-bottom: 1em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
     gap: 1em;
 }
 
@@ -275,6 +275,7 @@ html *::-webkit-scrollbar-track {
     align-self: center;
     text-wrap-mode: nowrap;
 }
+
 /* -------------Add Customer -------------- */
 .add-btn {
     background-image: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
@@ -304,7 +305,7 @@ html *::-webkit-scrollbar-track {
     background-color: #fff;
     border-radius: 8px;
     display: none;
-    z-index: 3;
+    z-index: 1000;
     padding: 20px;
     max-width: 500px;
     margin: auto;
@@ -322,6 +323,7 @@ html *::-webkit-scrollbar-track {
 .add-customer-show:checked~.add-customer {
     display: block;
 }
+
 
 /* Form Styling */
 .add-customer h2 {
@@ -342,8 +344,8 @@ html *::-webkit-scrollbar-track {
     color: #555;
 }
 
-.add-customer input, 
-.add-customer textarea, 
+.add-customer input,
+.add-customer textarea,
 .add-customer button {
     width: 100%;
     padding: 10px;
@@ -353,8 +355,8 @@ html *::-webkit-scrollbar-track {
     box-sizing: border-box;
 }
 
-.add-customer input:focus, 
-.add-customer textarea:focus, 
+.add-customer input:focus,
+.add-customer textarea:focus,
 .add-customer button:focus {
     border-color: #28a745;
     box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
@@ -378,7 +380,8 @@ html *::-webkit-scrollbar-track {
     display: block;
     width: 100%;
     padding: 12px;
-    background-color: #007bff; /* Màu xanh dương */
+    background-color: #007bff;
+    /* Màu xanh dương */
     color: white;
     font-size: 16px;
     font-weight: bold;
@@ -390,13 +393,17 @@ html *::-webkit-scrollbar-track {
 }
 
 .add-customer__submit-btn:hover {
-    background-color: #0056b3; /* Màu đậm hơn khi hover */
-    transform: translateY(-2px); /* Hiệu ứng nhấn nổi */
+    background-color: #0056b3;
+    /* Màu đậm hơn khi hover */
+    transform: translateY(-2px);
+    /* Hiệu ứng nhấn nổi */
 }
 
 .add-customer__submit-btn:active {
-    background-color: #003f7f; /* Màu đậm hơn khi click */
-    transform: translateY(1px); /* Hiệu ứng nhấn chìm */
+    background-color: #003f7f;
+    /* Màu đậm hơn khi click */
+    transform: translateY(1px);
+    /* Hiệu ứng nhấn chìm */
 }
 
 /* ===========LIST============ */
@@ -404,20 +411,21 @@ html *::-webkit-scrollbar-track {
 
 .header-detail {
     display: grid;
-    grid-template-columns: 0fr 3fr 3fr 3fr 3fr 1fr;
+    grid-template-columns: 1fr 3fr 3fr 3fr 3fr 1fr;
     justify-items: start;
     align-items: center;
     padding: 1px;
-    margin: 0 3em 0.5em 3.5em;
-    border-radius: 10px;
-    background-color: #f4f4f4;
+    /* margin: 0 2em 0.5em 2.5em; */
+    border-radius: 4px;
+    background-color: #f1f7f7;
     font-weight: bold;
-    border-bottom: 2px solid #ccc;
+
+    position: sticky;
+    top: 63px;
 }
-
-
 .header-detail .header-item:nth-child(1) {
     margin-left: 1em;
+    justify-self: center;
 }
 
 .header-detail .header-item:nth-child(2) {
@@ -441,15 +449,16 @@ html *::-webkit-scrollbar-track {
     padding: 0.2em;
     background-color: #fff;
     border-radius: 4px;
+    border-bottom: 0.5px solid #d8ebee;
 }
 
 /* .items:nth-child(odd) .items__detail {
     background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 } */
 
-.items:nth-child(2n) .items__detail {
-    background-color: #D6D6D6;
-}
+/* .items:nth-child(2n) .items__detail {
+    background-color: #e7e7e7;
+} */
 
 .items__detail :nth-child(1) {
     grid-area: check;
@@ -490,30 +499,34 @@ html *::-webkit-scrollbar-track {
 }
 
 .online-status {
-    background-color: #85FFBD;
-    background-image: linear-gradient(to right, #43e97b 0%, #38f9d7 100%);
-    background-image: linear-gradient(to right, #43e97b 0%, #38f9d7 100%);
+    /* background-image: linear-gradient(to right, #1D976C 0%, #93F9B9  51%, #1D976C  100%) */
+    background-color: #50f877;
 }
 
 .blocked-status {
-    background-color: #FFE53B;
-    background-image: linear-gradient(147deg, #FFE53B 0%, #FF2525 74%);
+    /* background-image: linear-gradient(to right, #EB3349 0%, #F45C43 51%, #EB3349 100%) */
+    background-color: #ff6363;
 }
 
 .offline-status {
-    background-color: #ccc;
+    background-color: #b7b7b7;
 }
+
 /* ---------------tool bar -------------------- */
 /* Toolbar container */
 .toolbar {
     display: flex;
     align-items: center;
-    margin: 0 1em 0.5em;
+    margin: 0 1em 0.3em;
     gap: 10px;
     background-color: #ffffff;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 0 20px;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+
+    position: sticky;
+    top: 0;
 }
 
 /* View toggle buttons */
@@ -541,6 +554,7 @@ html *::-webkit-scrollbar-track {
 /* Dropdown filters */
 .filter-dropdown,
 .sort-dropdown {
+    flex-grow: 1;
     padding: 8px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -564,18 +578,31 @@ html *::-webkit-scrollbar-track {
 
 /* Add new product button */
 .add-btn {
-    /* background-color: #ff5722; */
-    background-image: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+    background-image: linear-gradient(to right, #136a8a 0%, #267871 51%, #136a8a 100%)
+}
+
+.add-btn {
+    flex-grow: 1;
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
     color: white;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    cursor: pointer;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+}
+
+.add-btn:hover {
+    background-position: right center;
+    /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
 }
 
 /* -----------detail each items --------------- */
-
 .overlay-customer {
     position: fixed;
     inset: 0;
@@ -585,15 +612,12 @@ html *::-webkit-scrollbar-track {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
-    /* Làm mờ nhanh hơn */
 }
 
-.header-detail {
-    position: sticky;
-    top: 0;
-}
+
 
 .list-customer {
+    font-size: 0.9em;
     background-color: #fff;
     border-radius: 4px;
     margin: 0 1em;
@@ -688,6 +712,7 @@ html *::-webkit-scrollbar-track {
     cursor: pointer;
     text-align: center;
     text-decoration: none;
+    margin: 5px;
 }
 
 .reset-password-btn {
@@ -792,7 +817,7 @@ html *::-webkit-scrollbar-track {
     z-index: 10;
 }
 
-.message-notify-toggle:checked ~ .message-notify-modal {
+.message-notify-toggle:checked~.message-notify-modal {
     display: block;
 }
 
@@ -924,12 +949,12 @@ html *::-webkit-scrollbar-track {
 }
 
 .block-button {
-    background-color: #ffc107;
+    background-color: #ff0707;
     color: white;
 }
 
 .block-button:hover {
-    background-color: #d39e00;
+    background-color: #b80606;
 }
 
 .delete-button {

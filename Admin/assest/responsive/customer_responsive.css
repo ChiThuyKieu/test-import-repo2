@@ -187,6 +187,10 @@
     .detail {
         gap: 0;
     }
+
+    .list-customer {
+        font-size: 0.8em;
+    }
 }
 
 /* Mobile */
