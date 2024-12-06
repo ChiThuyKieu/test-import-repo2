@@ -87,6 +87,11 @@ html *::-webkit-scrollbar-track {
     margin-bottom: 25px;
 }
 
+
+.sidebar__option .itemTab:nth-child(4) .button-16 {
+    background-image: linear-gradient(to right, #457fca 0%, #5691c8  51%, #457fca  100%);
+}
+
 .button-16 {
     display: flex;
     align-items: center;
