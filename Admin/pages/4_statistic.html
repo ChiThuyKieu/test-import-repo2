@@ -87,15 +87,15 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
-                </div>
-                <div class="itemTab">
                     <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
+                    </button>
+                </div>
+                <div class="itemTab">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <p>Statistic</p>
                     </button>
                 </div>
             </div>
@@ -142,15 +142,15 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
-                </div>
-                <div class="itemTab">
                     <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
+                    </button>
+                </div>
+                <div class="itemTab">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <p>Statistic</p>
                     </button>
                 </div>
             </div>
@@ -181,6 +181,7 @@
                         <input type="date" id="start-date" value="2024-01-01">
                         <label for="end-date">To:</label>
                         <input type="date" id="end-date" value="2024-12-31">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
                     </div>
                 </div>
                 <div class="MH-detail">
@@ -190,8 +191,8 @@
                             <h3>Sales Summary</h3>
                             <div class="summary-details">
                                 <p><strong>Total Revenue:</strong> $13,000.00</p>
-                                <p><strong>Best Seller:</strong> Nike Air Max</p>
-                                <p><strong>Worst Seller:</strong> Puma RS-X</p>
+                                <p><strong>Best Seller:</strong> Nike Air Max (only 5 product in this month)</p>
+                                <p><strong>Worst Seller:</strong> Puma RS-X (437 product in this month)</p>
                             </div>
                         </div>
                         <div class="sale-detail">
@@ -199,7 +200,6 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Top</th>
                                         <th>Product</th>
                                         <th>Quantity Sold</th>
                                         <th>Total Revenue</th>
@@ -207,62 +207,110 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Nike Air Max</td>
+                                        <td>
+                                            <label for="modal" class="product-link">Nike Air Max</label>
+                                        </td>
                                         <td>50</td>
                                         <td>$6,000.00</td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Adidas Superstar</td>
+                                        <td>
+                                            <label for="modal" class="product-link">Adidas Superstar</label>
+                                        </td>
                                         <td>30</td>
                                         <td>$3,600.00</td>
                                     </tr>
                                     <tr>
-                                        <td>3</td>
-                                        <td>Puma RS-X</td>
+                                        <td><label for="modal" class="product-link">Puma RS-X</label></td>
                                         <td>20</td>
                                         <td>$2,000.00</td>
                                     </tr>
                                     <tr>
-                                        <td>4</td>
-                                        <td>Converse Chuck Taylor</td>
+                                        <td><label for="modal" class="product-link">Converse Chuck Taylor</label></td>
                                         <td>40</td>
                                         <td>$2,400.00</td>
                                     </tr>
                                     <tr>
-                                        <td>5</td>
-                                        <td>Vans Old Skool</td>
+                                        <td><label for="modal" class="product-link">Vans Old Skool</label></td>
                                         <td>25</td>
                                         <td>$2,250.00</td>
                                     </tr>
                                     <tr>
-                                        <td>6</td>
-                                        <td>Reebok Classic Leather</td>
+                                        <td><label for="modal" class="product-link">Reebok Classic Leather</label></td>
                                         <td>15</td>
                                         <td>$1,500.00</td>
                                     </tr>
                                     <tr>
-                                        <td>7</td>
-                                        <td>Nike Air Force 1</td>
+                                        <td><label for="modal" class="product-link">Nike Air Force 1</label></td>
                                         <td>45</td>
                                         <td>$4,500.00</td>
                                     </tr>
                                     <tr>
-                                        <td>8</td>
-                                        <td>Adidas Ultra Boost</td>
+                                        <td><label for="modal" class="product-link">Adidas Ultra Boost</label></td>
                                         <td>35</td>
                                         <td>$4,200.00</td>
                                     </tr>
                                     <tr>
-                                        <td>9</td>
-                                        <td>Puma Clyde</td>
+                                        <td><label for="modal" class="product-link">Puma Clyde</label></td>
                                         <td>30</td>
                                         <td>$3,000.00</td>
                                     </tr>
                                     <tr>
-                                        <td>10</td>
-                                        <td>New Balance 574</td>
+                                        <td><label for="modal" class="product-link">New Balance 574</label></td>
+                                        <td>20</td>
+                                        <td>$2,200.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label for="modal" class="product-link">Nike Air Max</label>
+                                        </td>
+                                        <td>50</td>
+                                        <td>$6,000.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label for="modal" class="product-link">Adidas Superstar</label>
+                                        </td>
+                                        <td>30</td>
+                                        <td>$3,600.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Puma RS-X</label></td>
+                                        <td>20</td>
+                                        <td>$2,000.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Converse Chuck Taylor</label></td>
+                                        <td>40</td>
+                                        <td>$2,400.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Vans Old Skool</label></td>
+                                        <td>25</td>
+                                        <td>$2,250.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Reebok Classic Leather</label></td>
+                                        <td>15</td>
+                                        <td>$1,500.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Nike Air Force 1</label></td>
+                                        <td>45</td>
+                                        <td>$4,500.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Adidas Ultra Boost</label></td>
+                                        <td>35</td>
+                                        <td>$4,200.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">Puma Clyde</label></td>
+                                        <td>30</td>
+                                        <td>$3,000.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label for="modal" class="product-link">New Balance 574</label></td>
                                         <td>20</td>
                                         <td>$2,200.00</td>
                                     </tr>
@@ -270,6 +318,85 @@
                             </table>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- -----------modal-------------- -->
+            <!-- Modal for Nike Air Max -->
+            <input type="checkbox" id="modal" class="modal-checkbox" hidden>
+            <label for="modal" class="overlay"></label>
+            <div class="modal-detail">
+                <div class="modal-detail-content">
+                    <h3>Nike Air Max - Purchase Details</h3>
+                    <div class="purchase-details">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Buyer Name</th>
+                                    <th>Quantity</th>
+                                    <th>Purchase Date</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>2</td>
+                                    <td>12/01/2024</td>
+                                    <td>$240.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>3</td>
+                                    <td>12/03/2024</td>
+                                    <td>$360.00</td>
+                                </tr>
+                                <tr>
+                                    <td>David Lee</td>
+                                    <td>5</td>
+                                    <td>12/05/2024</td>
+                                    <td>$600.00</td>
+                                </tr>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>2</td>
+                                    <td>12/01/2024</td>
+                                    <td>$240.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>3</td>
+                                    <td>12/03/2024</td>
+                                    <td>$360.00</td>
+                                </tr>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>2</td>
+                                    <td>12/01/2024</td>
+                                    <td>$240.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>3</td>
+                                    <td>12/03/2024</td>
+                                    <td>$360.00</td>
+                                </tr>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>2</td>
+                                    <td>12/01/2024</td>
+                                    <td>$240.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>3</td>
+                                    <td>12/03/2024</td>
+                                    <td>$360.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <label for="modal" class="close-modal-btn">Close</label>
                 </div>
             </div>
         </div>

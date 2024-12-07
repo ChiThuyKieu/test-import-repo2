@@ -86,18 +86,18 @@
                         <p>Product</p>
                     </button>
                 </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
-                </div>
+            </div>
+            <div class="itemTab">
+                <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <p>Order</p>
+                </button>
+            </div>
+            <div class="itemTab">
+                <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <p>Statistic</p>
+                </button>
             </div>
             <div class="sidebar__account">
                 <ul class="account-menu">
@@ -142,15 +142,15 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
-                </div>
-                <div class="itemTab">
                     <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
+                    </button>
+                </div>
+                <div class="itemTab">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <p>Statistic</p>
                     </button>
                 </div>
             </div>
@@ -185,77 +185,10 @@
                         <option>Sort by: Price</option>
                         <option>Sort by: Name</option>
                     </select>
-                    <label class="add-btn" for="add-show">+ Add new product</label>
-                    <div class="show">
-                        <input type="checkbox" name="" id="add-show" class="add-show" hidden>
-                        <label for="add-show" class="overlay-addProduct"></label>
-                        <div class="add-product">
-                            <h2>Add New Product</h2>
-
-                            <!-- Product Image -->
-                            <div class="add-product__form-group">
-                                <label for="upload-img">Product Image:</label>
-                                <input type="file" name="img" id="upload-img" accept="image/*">
-                            </div>
-
-                            <!-- Product Name -->
-                            <div class="add-product__form-group">
-                                <label for="product-name">Product Name:</label>
-                                <input type="text" name="name" id="product-name" placeholder="Enter product name"
-                                    required>
-                            </div>
-
-                            <!-- Product Price -->
-                            <div class="add-product__form-group">
-                                <label for="product-price">Price (USD):</label>
-                                <input type="number" name="price" id="product-price" placeholder="Enter product price"
-                                    required>
-                            </div>
-
-                            <!-- Product Size -->
-                            <div class="add-product__form-group">
-                                <label for="product-size">Size:</label>
-                                <input 
-                                    list="size-options" 
-                                    name="size" 
-                                    id="product-size" 
-                                    placeholder="Enter or select size" 
-                                    required 
-                                />
-                                <datalist id="size-options">
-                                    <option value="36"></option>
-                                    <option value="37"></option>
-                                    <option value="38"></option>
-                                    <option value="39"></option>
-                                    <option value="40"></option>
-                                    <option value="41"></option>
-                                    <option value="42"></option>
-                                </datalist>
-                            </div>
-                            
-
-                            <!-- Product Type -->
-                            <div class="add-product__form-group">
-                                <label for="product-type">Product Type:</label>
-                                <select name="type" id="product-type" required>
-                                    <option value="" disabled selected>Select product type</option>
-                                    <option value="sneaker">Sneaker</option>
-                                    <option value="formal">Formal Shoes</option>
-                                    <option value="sandals">Sandals</option>
-                                    <option value="boots">Boots</option>
-                                </select>
-                            </div>
-
-                            <!-- Submit Button -->
-                            <div class="add-product__form-group">
-                                <label for="add-show" type="submit" class="add-product__submit-btn">Add Product</label>
-                            </div>
-                        </div>
-
-                    </div>
+                    <label class="add-btn" for="add-show">Add new product</label>
                 </div>
 
-                <div class="cotainer-product__items">
+                <div class="container-product__items">
                     <table>
                         <thead>
                             <tr>
@@ -795,6 +728,68 @@
                     </table>
                 </div>
             </div>
+
+            <!-- add Product Modal -->
+            <div class="show">
+                <input type="checkbox" name="" id="add-show" class="add-show" hidden>
+                <label for="add-show" class="overlay-addProduct"></label>
+                <div class="add-product">
+                    <h2>Add New Product</h2>
+
+                    <!-- Product Image -->
+                    <div class="add-product__form-group">
+                        <label for="upload-img">Product Image:</label>
+                        <input type="file" name="img" id="upload-img" accept="image/*">
+                    </div>
+
+                    <!-- Product Name -->
+                    <div class="add-product__form-group">
+                        <label for="product-name">Product Name:</label>
+                        <input type="text" name="name" id="product-name" placeholder="Enter product name" required>
+                    </div>
+
+                    <!-- Product Type -->
+                    <div class="add-product__form-group">
+                        <label for="product-type">Product Type:</label>
+                        <select name="type" id="product-type" required>
+                            <option value="" disabled selected>Select product type</option>
+                            <option value="sneaker">Sneaker</option>
+                            <option value="formal">Formal Shoes</option>
+                            <option value="sandals">Sandals</option>
+                            <option value="boots">Boots</option>
+                        </select>
+                    </div>
+
+                    <!-- Product Price -->
+                    <div class="add-product__form-group">
+                        <label for="product-price">Price (USD):</label>
+                        <input type="number" name="price" id="product-price" placeholder="Enter product price" required>
+                    </div>
+
+                    <!-- Product Size -->
+                    <div class="add-product__form-group">
+                        <label for="product-size">Size:</label>
+                        <input list="size-options" name="size" id="product-size" placeholder="Enter or select size"
+                            required />
+                        <datalist id="size-options">
+                            <option value="36"></option>
+                            <option value="37"></option>
+                            <option value="38"></option>
+                            <option value="39"></option>
+                            <option value="40"></option>
+                            <option value="41"></option>
+                            <option value="42"></option>
+                        </datalist>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="add-product__form-group">
+                        <label for="add-show" type="submit" class="add-product__submit-btn">Add Product</label>
+                    </div>
+                </div>
+
+            </div>
+
             <!-- Edit Product Modal -->
             <input type="checkbox" id="product-001" class="product-edit-toggle" hidden>
             <div class="product-edit-modal">
@@ -821,14 +816,14 @@
                         </label>
                         <label>
                             Stock:
-                            <input 
-                                type="number" 
-                                placeholder="Current stock: 1000" 
-                                min="0" 
-                                step="1"
-                            >
+                            <input type="number" placeholder="Current stock: 1000" min="0" step="1">
                         </label>
-                        <!-- Buttons in the same row -->
+                        <label class="switch">
+                            Active
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                        <!-- Buttons -->
                         <div class="modal-actions">
                             <button type="submit" class="save-btn">Save</button>
                             <label for="confirm-delete" class="delete-btn">Delete</label>

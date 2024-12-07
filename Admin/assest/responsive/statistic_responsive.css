@@ -106,7 +106,7 @@
     }
 
     .nav-small .sidebar__logo img {
-        width: 2.5em;
+        width: 1.5em;
         border-radius: 100%;
         margin: 0.5em;
     }
@@ -132,41 +132,39 @@
         margin: 1em 0 0.5em;
     }
 
-    /* ===========content_4 block========= */
-    .detail {
+    /*---------- table -----------*/
+
+    .container-statistic{
+        margin: 5px 0;
+        padding: 5px;
+    }
+    
+    .sales-statistics{
         margin: 0;
-        flex-wrap: wrap;
+        padding: 0;
     }
 
-    .detail>.detail__items {
-        flex: 0 0 calc(50% - 10px);
+    .purchase-details table th, .purchase-details table td {
+        font-size: 0.7em;
     }
 
-    .detail__items {
-        margin: 1vh 0;
+    /* modal */
+    .modal-detail {
+        top: 10%;
+        width: 90%; 
+        max-width: 500px;
+        padding: 15px;
+        border-radius: 6px;
     }
 
-    .detail__items .grid-item-1 {
-        width: clamp(16px, 50%, 26px);
+    .modal-detail-content h3 {
+        font-size: 1.4rem;
     }
 
-    .detail__items .grid-item-4 {
-        width: clamp(16px, 50%, 26px);
-    }
-
-    /* ===========Chart=========== */
-    .chart {
-        margin: 1em 0.5em 0 0.5em;
-        display: grid;
-        grid-template-areas:
-            "chart-1"
-            "chart-2"
-            "chart-3"
-            "chart-4";
-        /* cho 4 ô đều nhau */
-        grid-template-columns: 1fr;
-        grid-template-rows: 0fr repeat(3, 0fr);
-        gap: 1vw;
+    .close-modal-btn {
+        margin: 20px 35% 0;
+        font-size: 1.1rem;
+        padding: 10px 20px;
     }
 }
 

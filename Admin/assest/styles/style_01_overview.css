@@ -84,7 +84,8 @@ html *::-webkit-scrollbar-track {
 }
 
 .sidebar__option .itemTab:nth-child(1) .button-16 {
-    background-image: linear-gradient(to right, #457fca 0%, #5691c8  51%, #457fca  100%);
+    background-color: #26415E;
+    color: #fff;
 }
 
 .itemTab {
@@ -211,8 +212,7 @@ html *::-webkit-scrollbar-track {
 .detail {
     display: flex;
     justify-content: space-evenly;
-    margin-top: 1.5em;
-    margin-bottom: 2em;
+    margin-top: 0.5em;
     gap: 1em;
 }
 

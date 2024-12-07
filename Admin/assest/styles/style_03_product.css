@@ -96,7 +96,8 @@ html *::-webkit-scrollbar-track {
 }
 
 .sidebar__option .itemTab:nth-child(3) .button-16 {
-    background-image: linear-gradient(to right, #457fca 0%, #5691c8 51%, #457fca 100%);
+    background-color: #26415E;
+    color: #fff;
 }
 
 .button-16 {
@@ -223,28 +224,27 @@ html *::-webkit-scrollbar-track {
 .container-product {
     width: 100%;
     height: auto;
-    /* background-color: #fff; */
     background-color: #EFEDE7;
-    padding: 15px;
-    margin: 1em 1em;
-    /* Khoảng cách 4 hướng (chỉ trên và dưới) */
+    padding: 6px;
+    margin: 0.5em 0.5em;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
     display: flex;
     flex-direction: column;
 }
 
 /* -------------tool bar ----------- */
-/* Toolbar container */
 .toolbar {
     display: flex;
     align-items: center;
-    gap: 10px;
     background-color: #ffffff;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 10px;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar>* {
+    margin: 6px;
 }
 
 /* View toggle buttons */
@@ -272,6 +272,7 @@ html *::-webkit-scrollbar-track {
 /* Dropdown filters */
 .filter-dropdown,
 .sort-dropdown {
+    flex-grow: 1;
     padding: 8px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -300,7 +301,6 @@ html *::-webkit-scrollbar-track {
 
 .add-btn {
     flex-grow: 1;
-    margin: 10px;
     padding: 8px 12px;
     text-align: center;
     text-transform: uppercase;
@@ -354,19 +354,21 @@ html *::-webkit-scrollbar-track {
 
 .add-product h2 {
     text-align: center;
+    font-weight: 1000;
     margin-bottom: 20px;
-    color: #333;
+    color: #555;
+    padding: 8px;
+    border-radius: 4px;
 }
 
 .add-product__form-group {
-    margin-bottom: 15px;
+    margin-bottom: 8px;
 }
 
 .add-product label {
     display: block;
-    margin-bottom: 5px;
-    margin-top: 1em;
-    font-size: 14px;
+    margin: 0.2em 0;
+    font-size: 0.8em;
     color: #555;
 }
 
@@ -390,7 +392,7 @@ html *::-webkit-scrollbar-track {
 }
 
 .add-product button {
-    background-color: #007bff;
+    background-color: #3ceb0b;
     color: white;
     border: none;
     cursor: pointer;
@@ -398,27 +400,24 @@ html *::-webkit-scrollbar-track {
 }
 
 .add-product button:hover {
-    background-color: #0056b3;
+    background-color: #26415E;
 }
 
 /* Label styled as button */
 .add-product__submit-btn {
     display: inline-block;
-    /* Ensure the label behaves like a button */
     text-align: center;
-    /* Center text inside the label */
-    background-image: linear-graditent(120deg, #89f7fe 0%, #66a6ff 100%);
-    color: white;
+    background-color: #26415E;
+    color: #fff;
     padding: 8px 15px;
     border: none;
     border-radius: 6px;
-    font-size: 14px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .add-product__submit-btn:hover {
-    background-image: linear-gradient(120deg, #66a6ff 0%, #89f7fe 100%);
+    background-color: #0C1C33;
     transform: scale(1.05);
     /* Add slight zoom effect on hover */
 }
@@ -429,14 +428,13 @@ html *::-webkit-scrollbar-track {
 }
 
 
-
 /* -----------table product-------- */
-.cotainer-product__items {
+.container-product__items {
+    margin-top: 0.4em;
     overflow: auto;
 }
 
 table {
-    margin-top: 1em;
     width: 100%;
     border-collapse: collapse;
 }
@@ -444,12 +442,9 @@ table {
 thead th {
     text-align: left;
     padding: 10px;
-    background-color: #f4f4f4;
-    font-weight: bold;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    /* Đảm bảo tiêu đề không bị ẩn khi cuộn */
+    background-color: #fff;
+    color: #555;
+    border-bottom: 1px solid #e0e0e0;
 }
 
 
@@ -487,7 +482,7 @@ tbody td {
 
 .status-bar .progress {
     height: 100%;
-    background-color: #4caf50;
+    background-color: #438d7b;
     border-radius: 5px;
 }
 
@@ -529,7 +524,7 @@ tbody td {
 }
 
 input:checked+.slider {
-    background-color: #4caf50;
+    background-color: #6ddcc2;
 }
 
 input:checked+.slider:before {

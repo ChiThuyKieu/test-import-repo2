@@ -1,0 +1,14 @@
+.tab a:nth-child(1) {
+    background-color: #fff;
+    color: #000;
+}
+
+.tab a:nth-child(2) {
+    background-color: #26415E;
+    color: #fff;
+}
+
+tr td:nth-child(3) {
+    color: #032F30;
+    font-weight: bold;
+}

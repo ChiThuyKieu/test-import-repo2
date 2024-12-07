@@ -113,7 +113,7 @@
     }
 
     .nav-small .sidebar__logo img {
-        width: 2.5em;
+        width: 1.5em;
         border-radius: 100%;
         margin: 0.5em;
     }
@@ -246,17 +246,22 @@
         width: clamp(15px, 70%, 25px);
     }
 
+    /* --------------tool bar-------------- */
+    .toolbar {
+        position: static;
+        margin: 0 0 0 5px;
+    }
 
     /* ---------------header--------------- */
     .header-detail {
         grid-template-columns: 0fr 1fr 1fr;
         align-items: center;
         padding: 1px;
-        border-radius: 10px;
-        background-color: #f4f4f4;
+        border-radius: 4px;
+        background-color: #26415E;
+        color: #fff;
         font-weight: bold;
         border-bottom: 2px solid #ccc;
-        margin: 0.5em;
     }
 
     .header-detail .header-item:nth-child(3),
@@ -266,6 +271,10 @@
     }
 
     /* --------------List----------------- */
+    .list-customer {
+        margin: 0 0 0 5px;
+    }
+
     .items__detail {
         grid-template-areas:
             "check name phone";
@@ -321,6 +330,11 @@
     .action-button {
         flex: 1 1 100%;
         /* Chiếm toàn bộ chiều rộng trên thiết bị nhỏ */
+    }
+
+    /* ------------- modal add customer --------------*/
+    .add-customer {
+        inset: 7%;
     }
 
 }

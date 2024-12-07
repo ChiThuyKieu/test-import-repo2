@@ -11,7 +11,7 @@ body {
     font-size: 1.6rem;
 }
 
-/* =========scrollbar tiktok======= */
+/* ================== scrollbar tiktok ================ */
 html *::-webkit-scrollbar {
     border-radius: 0;
     width: 8px;
@@ -27,14 +27,14 @@ html *::-webkit-scrollbar-track {
     background-color: rgba(0, 0, 0, 0);
 }
 
-/* =========container=========== */
+/* ================== container left right==================== */
 .Container {
     display: flex;
     height: 100vh;
     width: 100vw;
 }
 
-/* ==========side bar=========== */
+/* =================== side bar ==================== */
 .container__sidebar {
     position: fixed;
     height: 100%;
@@ -51,7 +51,7 @@ html *::-webkit-scrollbar-track {
     background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
-/* ----logo------ */
+/* ---- side bar__logo------ */
 .sidebar__logo {
     margin-bottom: 10vh;
 }
@@ -70,11 +70,10 @@ html *::-webkit-scrollbar-track {
 
 .sidebar__logo p {
     display: inline-block;
-    /* white-space: nowrap; */
     font-size: 1em;
 }
 
-/* -------option-------- */
+/* ------- side-bar__option-------- */
 .sidebar__option {
     flex-grow: 1;
     text-align: center;
@@ -88,9 +87,7 @@ html *::-webkit-scrollbar-track {
 }
 
 
-.sidebar__option .itemTab:nth-child(4) .button-16 {
-    background-image: linear-gradient(to right, #457fca 0%, #5691c8  51%, #457fca  100%);
-}
+/* --------side-bar--button--------*/
 
 .button-16 {
     display: flex;
@@ -130,7 +127,13 @@ html *::-webkit-scrollbar-track {
     width: 95%;
 }
 
-/* -------account------- */
+/* sellect statistic */
+.sidebar__option .itemTab:nth-child(5) .button-16 {
+    background-color: #26415E;
+    color: #fff;
+}
+
+/* --------side-bar__account------- */
 .sidebar__account {
     flex-grow: 0;
     text-align: center;
@@ -157,6 +160,7 @@ html *::-webkit-scrollbar-track {
     text-decoration: none;
 }
 
+/* side-bar--profile */
 .account-sub-menu {
     position: absolute;
     top: 0em;
@@ -185,20 +189,19 @@ html *::-webkit-scrollbar-track {
     background-image: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
 }
 
-/* ==========content=========== */
+/* ==========content (right)=========== */
 .container__content {
     overflow: auto;
     margin-left: 12%;
     flex-grow: 9;
     flex-basis: 0;
     background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
-
 }
 
 /*======================statistic==================== */
 
 .container-statistic {
-    width: 100%;
+    width: auto;
     height: auto;
     background-color: #EFEDE7;
     padding: 15px;
@@ -238,11 +241,16 @@ html *::-webkit-scrollbar-track {
     transition: background-color 0.3s, transform 0.2s;
 }
 
-.tab>*:hover {
-    background-color: #4caf50;
-    color: white;
-    transform: scale(1.05);
+.tab>a:nth-child(1) {
+    background-color: #26415E;
+    color: #fff;
 }
+
+/* .tab>*:hover {
+    background-color: #26415E;
+    color: white;
+    transform: scale(1.01);
+} */
 
 .date-filter {
     display: flex;
@@ -252,6 +260,7 @@ html *::-webkit-scrollbar-track {
     padding: 10px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
 }
 
 .date-filter label {
@@ -267,7 +276,7 @@ html *::-webkit-scrollbar-track {
 }
 
 .date-filter input:focus {
-    border-color: #4caf50;
+    border-color: #37415C;
     outline: none;
 }
 
@@ -278,7 +287,7 @@ html *::-webkit-scrollbar-track {
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     margin: 20px 0;
-    border-left: 5px solid #4caf50;
+    border-left: 5px solid #37415C;
 }
 
 .sales-summary h3 {
@@ -300,17 +309,17 @@ html *::-webkit-scrollbar-track {
 }
 
 .summary-details strong {
-    color: #4caf50;
+    color: #37415C;
 }
 
 .sales-summary:hover {
     background-color: #f1f1f1;
-    border-color: #45a049;
+    border-color: #37415C;
     cursor: pointer;
 }
 
 .sales-summary:hover h3 {
-    color: #4caf50;
+    color: #37415C;
 }
 
 .sales-statistics {
@@ -328,14 +337,14 @@ html *::-webkit-scrollbar-track {
     text-align: center;
     padding: 15px 0;
     margin-bottom: 20px;
-    border-bottom: 3px solid #4caf50;
+    border-bottom: 3px solid #000;
     background-color: #f4f4f4;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     text-transform: uppercase;
 }
 
 .sales-statistics h2:hover {
-    color: #4caf50;
+    color: #37415C;
     cursor: pointer;
 }
 
@@ -353,7 +362,7 @@ table td {
 }
 
 table th {
-    background-color: #4caf50;
+    background-color: #19305C;
     color: white;
     font-size: 16px;
 }
@@ -367,9 +376,13 @@ table td {
     color: #555;
 }
 
+table td:nth-child(1) {
+    color: #4facfe;
+}
+
 table td:nth-child(4) {
     font-weight: bold;
-    color: #007bff;
+    color: #032F30;
 }
 
 /* ---------------KH------------ */
@@ -404,7 +417,7 @@ table td {
 }
 
 table th {
-    background-color: #4caf50;
+    background-color: #19305C;
     color: white;
     font-size: 16px;
 }
@@ -419,7 +432,7 @@ table td {
 }
 
 button.view-invoice {
-    background-color: #4caf50;
+    background-color: #37415C;
     color: white;
     border: none;
     padding: 8px 16px;
@@ -472,7 +485,7 @@ button.view-invoice:hover {
     background-color: #e53935;
 }
 
-/* --------------Modal----------------*/
+/* --------------Modal KH----------------*/
 
 .modal-detail {
     position: fixed;
@@ -526,7 +539,7 @@ button.view-invoice:hover {
     height: 100px;
     object-fit: fill;
     border-radius: 50%;
-    border: 2px solid #4caf50;
+    border: 2px solid #37415C;
 }
 
 .profile-info h2 {
@@ -559,9 +572,9 @@ button.view-invoice:hover {
 }
 
 .purchase-history {
-    max-height: 200px; /* Chiều cao tối đa để có thể cuộn */
-    overflow-y: auto; /* thanh cuộn dọc */
-    padding-right: 10px; /* Tạo khoảng trống để tránh che chữ */
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 10px;
     border: 1px solid #ddd;
     border-radius: 5px;
     background: #f9f9f9;
@@ -605,4 +618,77 @@ button.view-invoice:hover {
 
 .close-modal-btn:hover {
     background-color: #d81b60;
+}
+
+
+
+
+/* -----------modal MH------------ */
+.modal-detail {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background-color: #fff;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10000;
+    padding: 20px;
+    display: none;
+    overflow: hidden;
+}
+
+.modal-detail-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Scrollable Section for Purchase Details */
+.purchase-details {
+    max-height: 272px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.close-modal-btn {
+    display: inline-block;
+    margin: 20px 40% 0;
+    background-color: #e91e63;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+
+.close-modal-btn:hover {
+    background-color: #d81b60;
+}
+
+/* Overlay Styling */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 2;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Checkbox Trigger for Modal */
+.modal-checkbox:checked~.overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-checkbox:checked~.modal-detail {
+    display: block;
 }

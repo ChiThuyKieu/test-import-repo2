@@ -106,7 +106,7 @@
     }
 
     .nav-small .sidebar__logo img {
-        width: 2.5em;
+        width: 1.5em;
         border-radius: 100%;
         margin: 0.5em;
     }
@@ -132,41 +132,18 @@
         margin: 1em 0 0.5em;
     }
 
-    /* ===========content_4 block========= */
-    .detail {
-        margin: 0;
+    .toolbar{
         flex-wrap: wrap;
     }
 
-    .detail>.detail__items {
-        flex: 0 0 calc(50% - 10px);
+    /* unpin tool bar */
+    .toolbar {
+        position: static;
     }
 
-    .detail__items {
-        margin: 1vh 0;
-    }
-
-    .detail__items .grid-item-1 {
-        width: clamp(16px, 50%, 26px);
-    }
-
-    .detail__items .grid-item-4 {
-        width: clamp(16px, 50%, 26px);
-    }
-
-    /* ===========Chart=========== */
-    .chart {
-        margin: 1em 0.5em 0 0.5em;
-        display: grid;
-        grid-template-areas:
-            "chart-1"
-            "chart-2"
-            "chart-3"
-            "chart-4";
-        /* cho 4 ô đều nhau */
-        grid-template-columns: 1fr;
-        grid-template-rows: 0fr repeat(3, 0fr);
-        gap: 1vw;
+    /* hidden collum */
+    tr th:nth-child(3), th:nth-child(4), th:nth-child(5), td:nth-child(3), td:nth-child(4), td:nth-child(5){
+        display: none;
     }
 }
 
@@ -200,66 +177,5 @@
     }
     .account-sub-menu{
         left: 10em;
-    }
-
-    /* ===========content_4 block========= */
-    .detail {
-        margin: 0;
-        gap: 0.5em;
-    }
-
-    .detail__items {
-        flex: 1;
-        margin: 1vh 0;
-        padding: 0;
-    }
-
-    .detail__items .grid-item-1 {
-        width: clamp(20px, 45%, 35px);
-    }
-
-    .detail__items .grid-item-2 {
-        font-size: 0.7em;
-    }
-
-    .detail__items .grid-item-3 {
-        font-size: 16px;
-    }
-
-    .detail__items .grid-item-5 {
-        font-size: 0.8em;
-    }
-
-    .detail__items .grid-item-4 {
-        width: clamp(15px, 70%, 25px);
-    }
-
-    /* ===========content_chart=========== */
-    .chart {
-        margin: 1em 0.5em 0 0.5em;
-        display: grid;
-        grid-template-areas:
-            "chart-1"
-            "chart-2"
-            "chart-3"
-            "chart-4";
-        /* cho 4 ô đều nhau */
-        grid-template-columns: 1fr;
-        grid-template-rows: 0fr repeat(3, 0fr);
-        gap: 2vh;
-    }
-
-    .chart>* {
-        padding: 10px;
-    }
-
-    .product img {
-        /* margin-left: 50px; */
-        width: 30%;
-        margin-right: 15px;
-    }
-
-    .product .rankicon {
-        width: 20%;
     }
 }
