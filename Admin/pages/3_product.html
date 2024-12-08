@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_03_product.css">
+    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
     <link rel="stylesheet" href="/Admin/assest/responsive/product_responsive.css">
 </head>
 
@@ -88,13 +89,13 @@
                 </div>
             </div>
             <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                     <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                     <p>Order</p>
                 </button>
             </div>
             <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                     <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                     <p>Statistic</p>
                 </button>
@@ -142,13 +143,13 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -182,8 +183,13 @@
                     </select>
                     <select class="sort-dropdown">
                         <option>Sort by: Default</option>
-                        <option>Sort by: Price</option>
-                        <option>Sort by: Name</option>
+                        <option>Sort by: Price (Low to High)</option>
+                        <option>Sort by: Price (High to Low)</option>
+                        <option>Sort by: Name (A to Z)</option>
+                        <option>Sort by: Name (Z to A)</option>
+                        <option>Sort by: Newest</option>
+                        <option>Sort by: Oldest</option>
+
                     </select>
                     <label class="add-btn" for="add-show">Add new product</label>
                 </div>
@@ -202,7 +208,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <label for="product-001" class="product-row">
+                                    <label for="product-modal" class="product-row">
                                         <div class="product-info">
                                             <img src="/Admin/assest/images/Shoes/nike-air-force-1-low-coral-chalk-laser-orange-dv7762-100.jpg"
                                                 alt="Nike Air Max">
@@ -230,7 +236,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <label for="product-001" class="product-row">
+                                    <label for="product-modal" class="product-row">
                                         <div class="product-info">
                                             <img src="/Admin/assest/images/Shoes/nike-air-force-1-low-white-315115-112-2.jpg"
                                                 alt="Adidas Ultraboost">
@@ -734,6 +740,7 @@
                 <input type="checkbox" name="" id="add-show" class="add-show" hidden>
                 <label for="add-show" class="overlay-addProduct"></label>
                 <div class="add-product">
+                    <label for="add-show" class="close-btn">X</label>
                     <h2>Add New Product</h2>
 
                     <!-- Product Image -->
@@ -763,7 +770,7 @@
                     <!-- Product Price -->
                     <div class="add-product__form-group">
                         <label for="product-price">Price (USD):</label>
-                        <input type="number" name="price" id="product-price" placeholder="Enter product price" required>
+                        <input type="number" min="0" name="price" id="product-price" placeholder="Enter product price" required>
                     </div>
 
                     <!-- Product Size -->
@@ -782,6 +789,11 @@
                         </datalist>
                     </div>
 
+                    <div class="add-product__form-group">
+                        <label for="product-stock">Stock:</label>
+                        <input type="number" min="0" name="stock" id="product-stock" placeholder="Enter stock product" required>
+                    </div>
+
                     <!-- Submit Button -->
                     <div class="add-product__form-group">
                         <label for="add-show" type="submit" class="add-product__submit-btn">Add Product</label>
@@ -791,10 +803,11 @@
             </div>
 
             <!-- Edit Product Modal -->
-            <input type="checkbox" id="product-001" class="product-edit-toggle" hidden>
+            <input type="checkbox" id="product-modal" class="product-edit-toggle" hidden>
             <div class="product-edit-modal">
-                <label for="product-001" class="overlay"></label>
+                <label for="product-modal" class="overlay"></label>
                 <div class="modal-content">
+                    <label for="product-modal" class="close-btn">X</label>
                     <h3>Edit Product: Nike Air Max</h3>
                     <form>
                         <label>
@@ -803,7 +816,7 @@
                         </label>
                         <label>
                             Price:
-                            <input type="number" value="120000">
+                            <input type="number" min="0" value="120000">
                         </label>
                         <label>
                             Category:
@@ -818,11 +831,11 @@
                             Stock:
                             <input type="number" placeholder="Current stock: 1000" min="0" step="1">
                         </label>
-                        <label class="switch">
+                        <!-- <label class="switch">
                             Active
                             <input type="checkbox">
                             <span class="slider"></span>
-                        </label>
+                        </label> -->
                         <!-- Buttons -->
                         <div class="modal-actions">
                             <button type="submit" class="save-btn">Save</button>

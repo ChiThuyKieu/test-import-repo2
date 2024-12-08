@@ -31,10 +31,11 @@
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_02_customer.css">
+    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
     <link rel="stylesheet" href="/Admin/assest/responsive/customer_responsive.css">
 </head>
 
-<body>
+<body>   
     <!-- Header Tablet & Mobile -->
     <div class="nav-small">
         <label for="menu-checkbox" class="toggle-menu">
@@ -87,13 +88,13 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -142,13 +143,13 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -586,6 +587,7 @@
                 <input type="checkbox" name="" id="add-customer-show" class="add-customer-show" hidden>
                 <label for="add-customer-show" class="overlay-addCustomer"></label>
                 <div class="add-customer">
+                    <label for="add-customer-show" class="close-btn-modal">X</label>
                     <h2>Add New Customer</h2>
                     <!-- Customer Avt -->
                     <div class="add-customer__form-group">
@@ -628,11 +630,12 @@
                     </div>
                 </div>
             </div>
-
+            <!-- show infor -->
             <div class="show">
                 <input class="select-items" type="checkbox" name="" id="select-items" hidden>
                 <label for="select-items" class="overlay-customer"></label>
                 <div class="detail-customer">
+                    <label for="select-items" class="close-btn-modal">X</label>
                     <h2>Customer Details</h2>
                     <div class="customer-info">
                         <p><strong>Name:</strong> Naruto Uzumaki</p>
@@ -672,7 +675,7 @@
                     <p>Are you sure you want to block this customer?</p>
                     <div class="modal-actions">
                         <label for="warning-block-modal" class="action-button cancel-btn">Cancel</label>
-                        <button class="action-button confirm-block-btn">Confirm</button>
+                        <label for="warning-block-modal" class="action-button confirm-block-btn">Confirm</label>
                     </div>
                 </div>
             </div>

@@ -204,9 +204,9 @@ html *::-webkit-scrollbar-track {
     width: auto;
     height: auto;
     background-color: #EFEDE7;
-    padding: 15px;
-    margin: 1em 1em;
-    border-radius: 8px;
+    padding: 6px;
+    margin: 0.5em;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
@@ -216,21 +216,20 @@ html *::-webkit-scrollbar-track {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
     background-color: #fff;
-    padding: 15px 20px;
-    border-radius: 10px;
+    padding: 10px;
+    border-radius: 4px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     flex-wrap: wrap;
-    margin-bottom: 20px;
 }
 
-.tab>* {
+.tab>a {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-grow: 1;
     padding: 10px 15px;
+    margin: 6px;
     background-color: #f5f5f5;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
@@ -246,39 +245,40 @@ html *::-webkit-scrollbar-track {
     color: #fff;
 }
 
-/* .tab>*:hover {
-    background-color: #26415E;
-    color: white;
-    transform: scale(1.01);
-} */
-
 .date-filter {
     display: flex;
-    gap: 10px;
+    justify-content: center;
     align-items: center;
-    background-color: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    gap: 5px;
+    margin: 6px;
     flex-wrap: wrap;
+}
+
+.date-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
 .date-filter label {
     font-size: 14px;
-    color: #666;
+    color: #555;
 }
 
 .date-filter input {
-    padding: 5px 10px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
+    padding: 8px 12px;
     font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
 }
 
 .date-filter input:focus {
-    border-color: #37415C;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
     outline: none;
 }
+
 
 /* ------------MH---------- */
 .sales-summary {
@@ -309,7 +309,7 @@ html *::-webkit-scrollbar-track {
 }
 
 .summary-details strong {
-    color: #37415C;
+    color: #000;
 }
 
 .sales-summary:hover {
@@ -323,8 +323,6 @@ html *::-webkit-scrollbar-track {
 }
 
 .sales-statistics {
-    margin: 20px;
-    padding: 20px;
     background-color: #f9f9f9;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -337,7 +335,7 @@ html *::-webkit-scrollbar-track {
     text-align: center;
     padding: 15px 0;
     margin-bottom: 20px;
-    border-bottom: 3px solid #000;
+    border-top: 2px solid #000;
     background-color: #f4f4f4;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     text-transform: uppercase;
@@ -372,256 +370,25 @@ table tr:nth-child(even) {
 }
 
 table td {
+    vertical-align: middle;
     font-size: 14px;
     color: #555;
 }
 
-table td:nth-child(1) {
+table img {
+    width: 40px;
+}
+
+table td:nth-child(2),
+table label {
     color: #4facfe;
+    cursor: pointer;
 }
 
 table td:nth-child(4) {
     font-weight: bold;
     color: #032F30;
 }
-
-/* ---------------KH------------ */
-.KH-detail {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
-}
-
-.KH-detail h2 {
-    font-size: 24px;
-    color: #333;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-table th,
-table td {
-    padding: 12px;
-    text-align: center;
-    border: 1px solid #ddd;
-}
-
-table th {
-    background-color: #19305C;
-    color: white;
-    font-size: 16px;
-}
-
-table tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-table td {
-    font-size: 14px;
-    color: #555;
-}
-
-button.view-invoice {
-    background-color: #37415C;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button.view-invoice:hover {
-    background-color: #45a049;
-}
-
-.invoice-popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-}
-
-.invoice-content {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    width: 400px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.invoice-content h3 {
-    text-align: center;
-    color: #333;
-}
-
-.invoice-content button {
-    margin-top: 15px;
-    background-color: #f44336;
-    color: white;
-    border: none;
-    padding: 10px;
-    width: 100%;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-.invoice-content button:hover {
-    background-color: #e53935;
-}
-
-/* --------------Modal KH----------------*/
-
-.modal-detail {
-    position: fixed;
-    inset: 15%;
-    background-color: #fff;
-    border-radius: 8px;
-    display: none;
-    z-index: 3;
-    padding: 20px;
-    max-width: 500px;
-    margin: auto;
-    border: 1px solid #ccc;
-    background-color: #f9f9f9;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    z-index: 2;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal:checked~.overlay {
-    opacity: 1;
-    visibility: visible;
-}
-
-.modal:checked~.modal-detail {
-    display: inline-block;
-}
-
-/* detail modal */
-.customer-profile {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.profile-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    justify-content: center;
-}
-
-.profile-avatar {
-    width: 100px;
-    height: 100px;
-    object-fit: fill;
-    border-radius: 50%;
-    border: 2px solid #37415C;
-}
-
-.profile-info h2 {
-    font-size: 2rem;
-    color: #333;
-    margin: 0;
-}
-
-.profile-info .profile-vip {
-    font-size: 1.1rem;
-    color: #ff9800;
-    font-weight: bold;
-    margin: 8px;
-}
-
-.profile-info .profile-email {
-    font-size: 1.2rem;
-    color: #777;
-}
-
-.profile-stats {
-    font-size: 1.5rem;
-    color: #555;
-    text-align: center;
-    margin-top: 15px;
-}
-
-.purchase-history-container {
-    margin-top: 20px;
-}
-
-.purchase-history {
-    max-height: 200px;
-    overflow-y: auto;
-    padding-right: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background: #f9f9f9;
-}
-
-.purchase-history h3 {
-    font-size: 2rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.purchase-history ul {
-    list-style: none;
-    padding: 10px;
-    margin: 0;
-}
-
-.purchase-history .item {
-    margin-bottom: 15px;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 10px;
-}
-
-.purchase-history .item p {
-    font-size: 1.5rem;
-    margin: 5px 0;
-    color: #555;
-}
-
-.close-modal-btn {
-    display: block;
-    margin: 20px auto;
-    background-color: #e91e63;
-    color: #fff;
-    padding: 14px 30px;
-    border: none;
-    border-radius: 5px;
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-.close-modal-btn:hover {
-    background-color: #d81b60;
-}
-
-
-
 
 /* -----------modal MH------------ */
 .modal-detail {
@@ -646,6 +413,39 @@ button.view-invoice:hover {
     text-align: center;
 }
 
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.close-btn:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+}
+
 /* Scrollable Section for Purchase Details */
 .purchase-details {
     max-height: 272px;
@@ -654,23 +454,39 @@ button.view-invoice:hover {
     padding-right: 10px;
 }
 
-.close-modal-btn {
-    display: inline-block;
-    margin: 20px 40% 0;
-    background-color: #e91e63;
-    color: #fff;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 5px;
-    font-size: 1.2rem;
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em;
+    font-weight: 500;
     cursor: pointer;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
 }
 
-
-.close-modal-btn:hover {
-    background-color: #d81b60;
+.close-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
 }
+
+.close-btn:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+}
+
 
 /* Overlay Styling */
 .overlay {

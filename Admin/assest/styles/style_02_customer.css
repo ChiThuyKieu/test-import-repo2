@@ -282,6 +282,41 @@ html *::-webkit-scrollbar-track {
 }
 
 /* -------------Add Customer -------------- */
+
+/* --------close btn------------ */
+.close-btn-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em !important;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.close-btn-modal:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.close-btn-modal:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+}
+
 /* Overlay for Add Customer Modal */
 .overlay-addCustomer {
     position: fixed;
@@ -837,7 +872,6 @@ html *::-webkit-scrollbar-track {
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    width: 400px;
     text-align: center;
 }
 

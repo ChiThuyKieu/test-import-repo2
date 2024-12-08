@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_05_order.css">
+    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
     <link rel="stylesheet" href="/Admin/assest/responsive/order_responsive.css">
 </head>
 
@@ -87,7 +88,7 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
@@ -142,13 +143,13 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -168,16 +169,11 @@
             </div>
         </nav>
         <div class="container__content">
-            <div class="container-product">
+            <div class="container-order">
                 <div class="toolbar">
-                    <!-- Lọc đơn hàng theo khoảng thời gian -->
-                    <div class="date-filter">
-                        <label for="start-date">From:</label>
-                        <input type="date" id="start-date" value="2024-01-01">
-                        <label for="end-date">To:</label>
-                        <input type="date" id="end-date" value="2024-12-31">
-                    </div>
-                    
+                    <!-- Tìm kiếm đơn hàng -->
+                    <input type="text" class="search-bar" placeholder="Search orders...">
+
                     <!-- Lọc đơn hàng theo tình trạng -->
                     <select class="filter-status">
                         <option value="all">All Status</option>
@@ -194,13 +190,22 @@
                         <option value="desc">Sort by: District (Z-A, 9-0)</option>
                     </select>
 
+                    <!-- Lọc đơn hàng theo khoảng thời gian -->
+                    <div class="date-filter">
+                        <div class="date-group">
+                            <label for="start-date">From:</label>
+                            <input type="date" id="start-date" value="2024-01-01">
+                        </div>
+                        <div class="date-group">
+                            <label for="end-date">To:</label>
+                            <input type="date" id="end-date" value="2024-12-31">
+                        </div>
+                    </div>
+
                     <!-- Nút lọc -->
                     <button class="filter-btn">
                         <i class="fa-solid fa-filter"></i> Filter
                     </button>
-
-                    <!-- Tìm kiếm đơn hàng -->
-                    <input type="text" class="search-bar" placeholder="Search orders...">
                 </div>
                 <div class="container-order__items">
                     <table>
@@ -208,9 +213,9 @@
                             <tr>
                                 <th>Info</th>
                                 <th>Price</th>
-                                <th>Status</th>
                                 <th>Date</th>
                                 <th>Address</th>
+                                <th>Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -224,9 +229,9 @@
                                     </label>
                                 </td>
                                 <td>$65.00</td>
-                                <td><span class="status pending">Pending</span></td>
                                 <td>2024-12-01</td>
                                 <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
+                                <td><span class="status pending">Pending</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -236,9 +241,9 @@
                                     </div>
                                 </td>
                                 <td>$120.00</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
                                 <td>2024-12-02</td>
                                 <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -248,9 +253,9 @@
                                     </div>
                                 </td>
                                 <td>$90.00</td>
-                                <td><span class="status delivered">Delivered</span></td>
                                 <td>2024-12-03</td>
                                 <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
+                                <td><span class="status delivered">Delivered</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -260,9 +265,9 @@
                                     </div>
                                 </td>
                                 <td>$75.00</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
                                 <td>2024-12-04</td>
                                 <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -274,9 +279,9 @@
                                     </label>
                                 </td>
                                 <td>$65.00</td>
-                                <td><span class="status pending">Pending</span></td>
                                 <td>2024-12-01</td>
                                 <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
+                                <td><span class="status pending">Pending</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -286,9 +291,9 @@
                                     </div>
                                 </td>
                                 <td>$120.00</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
                                 <td>2024-12-02</td>
                                 <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -298,9 +303,9 @@
                                     </div>
                                 </td>
                                 <td>$90.00</td>
-                                <td><span class="status delivered">Delivered</span></td>
                                 <td>2024-12-03</td>
                                 <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
+                                <td><span class="status delivered">Delivered</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -310,9 +315,9 @@
                                     </div>
                                 </td>
                                 <td>$75.00</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
                                 <td>2024-12-04</td>
                                 <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -324,9 +329,9 @@
                                     </label>
                                 </td>
                                 <td>$65.00</td>
-                                <td><span class="status pending">Pending</span></td>
                                 <td>2024-12-01</td>
                                 <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
+                                <td><span class="status pending">Pending</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -336,9 +341,9 @@
                                     </div>
                                 </td>
                                 <td>$120.00</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
                                 <td>2024-12-02</td>
                                 <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -348,9 +353,9 @@
                                     </div>
                                 </td>
                                 <td>$90.00</td>
-                                <td><span class="status delivered">Delivered</span></td>
                                 <td>2024-12-03</td>
                                 <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
+                                <td><span class="status delivered">Delivered</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -360,9 +365,9 @@
                                     </div>
                                 </td>
                                 <td>$75.00</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
                                 <td>2024-12-04</td>
                                 <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -374,9 +379,9 @@
                                     </label>
                                 </td>
                                 <td>$65.00</td>
-                                <td><span class="status pending">Pending</span></td>
                                 <td>2024-12-01</td>
                                 <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
+                                <td><span class="status pending">Pending</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -386,9 +391,9 @@
                                     </div>
                                 </td>
                                 <td>$120.00</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
                                 <td>2024-12-02</td>
                                 <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -398,9 +403,9 @@
                                     </div>
                                 </td>
                                 <td>$90.00</td>
-                                <td><span class="status delivered">Delivered</span></td>
                                 <td>2024-12-03</td>
                                 <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
+                                <td><span class="status delivered">Delivered</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -410,12 +415,12 @@
                                     </div>
                                 </td>
                                 <td>$75.00</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
                                 <td>2024-12-04</td>
                                 <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
                             </tr>
                         </tbody>
-                    </table>                    
+                    </table>
                 </div>
             </div>
             <!-- datail order modal -->
@@ -425,15 +430,15 @@
                 <label for="detail-modal" class="overlay"></label>
                 <!-- Nội dung chi tiết đơn -->
                 <div class="modal-content">
+                    <label for="detail-modal" class="close-btn">X</label>
                     <h2>Order Details</h2>
                     <p><strong>Order ID:</strong> 001</p>
                     <p><strong>Customer:</strong> John Doe</p>
                     <p><strong>Address:</strong> 123 Main Street, New York</p>
                     <p><strong>Order Date:</strong> 2024-12-03</p>
                     <p><strong>Status:</strong> <span class="status-pending">Pending</span></p>
+                    <p><strong>Quantity: </strong>5</p>
                     <p><strong>Total:</strong> $265.00</p>
-                
-                    <h3>Items:</h3>
                     <div class="product-list">
                         <div class="product-item">
                             <p><strong>Product 1:</strong> Nike Shoes</p>
@@ -441,29 +446,29 @@
                             <p><strong>Quantity:</strong> 2</p>
                         </div>
                         <div class="product-item">
-                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Product 2:</strong> Nike Shoes</p>
                             <p><strong>Price:</strong> $25.00</p>
                             <p><strong>Quantity:</strong> 3</p>
                         </div>
                         <div class="product-item">
-                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Product 3:</strong> Nike Shoes</p>
                             <p><strong>Price:</strong> $25.00</p>
                             <p><strong>Quantity:</strong> 3</p>
                         </div>
                         <div class="product-item">
-                            <p><strong>Product 2:</strong> T-shirt</p>
+                            <p><strong>Product 4:</strong> Nike Shoes</p>
                             <p><strong>Price:</strong> $25.00</p>
                             <p><strong>Quantity:</strong> 3</p>
                         </div>
                         <div class="product-item">
-                            <p><strong>Product 3:</strong> Running Shoes</p>
+                            <p><strong>Product 5:</strong> Running Shoes</p>
                             <p><strong>Price:</strong> $100.00</p>
                             <p><strong>Quantity:</strong> 1</p>
                         </div>
                         <!-- Thêm nhiều sản phẩm khác tại đây -->
                     </div>
-                
-                    <label for="detail-modal" class="close-btn">Close</label>
+
+                    <div class="center-btn"><label for="detail-modal" class="close-btn-modal">Close</label></div>
                 </div>
             </div>
         </div>

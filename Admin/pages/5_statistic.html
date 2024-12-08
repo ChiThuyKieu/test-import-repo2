@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_04_statistic.css">
+    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
     <link rel="stylesheet" href="/Admin/assest/responsive/statistic_responsive.css">
 </head>
 
@@ -93,7 +94,7 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -142,13 +143,13 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
                         <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
                         <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
@@ -177,15 +178,17 @@
                         <div class="KH">CUSTOMER</div>
                     </a>
                     <div class="date-filter">
-                        <label for="start-date">From:</label>
-                        <input type="date" id="start-date" value="2024-01-01">
-                        <label for="end-date">To:</label>
-                        <input type="date" id="end-date" value="2024-12-31">
-                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <div class="date-group">
+                            <label for="start-date">From:</label>
+                            <input type="date" id="start-date" value="2024-01-01">
+                        </div>
+                        <div class="date-group">
+                            <label for="end-date">To:</label>
+                            <input type="date" id="end-date" value="2024-12-31">
+                        </div>
                     </div>
                 </div>
                 <div class="MH-detail">
-
                     <div class="sales-statistics">
                         <div class="sales-summary">
                             <h3>Sales Summary</h3>
@@ -200,13 +203,17 @@
                             <table>
                                 <thead>
                                     <tr>
+                                        <th>Image</th>
                                         <th>Product</th>
-                                        <th>Quantity Sold</th>
-                                        <th>Total Revenue</th>
+                                        <th>Sold</th>
+                                        <th>Revenue</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/nike-air-force-1-low-coral-chalk-laser-orange-dv7762-100.jpg"
+                                                alt="Adidas Ultraboost">
+                                        </td>
                                         <td>
                                             <label for="modal" class="product-link">Nike Air Max</label>
                                         </td>
@@ -214,53 +221,71 @@
                                         <td>$6,000.00</td>
                                     </tr>
                                     <tr>
-                                        <td>
-                                            <label for="modal" class="product-link">Adidas Superstar</label>
-                                        </td>
+                                        <td><img src="/Admin/assest/images/Shoes/yeezy-350-v2-slate-hp7870.jpg"
+                                                alt="Adidas Ultraboost"></td>
+                                        <td><label for="modal" class="product-link">Adidas Superstar</label></td>
                                         <td>30</td>
                                         <td>$3,600.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/nike-by-you-custom-gucci-ct7865-994-1.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Puma RS-X</label></td>
                                         <td>20</td>
                                         <td>$2,000.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/nike-court-vision-low-white-red-gold-dh3158-106-4.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Converse Chuck Taylor</label></td>
                                         <td>40</td>
                                         <td>$2,400.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-acer-ni-sp-classics-bandana-chili-pepper-vn0a4uwy8ck.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Vans Old Skool</label></td>
                                         <td>25</td>
                                         <td>$2,250.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-authentic-black-vn000ee3blk.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Reebok Classic Leather</label></td>
                                         <td>15</td>
                                         <td>$1,500.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-authentic-national-geographic-vn0a2z5i002.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Nike Air Force 1</label></td>
                                         <td>45</td>
                                         <td>$4,500.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-comfycush-era-lx-gold-black-vn0a45jyvwv1-1.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Adidas Ultra Boost</label></td>
                                         <td>35</td>
                                         <td>$4,200.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/yeezy-350-v2-blue-tint-b37571-2.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Puma Clyde</label></td>
                                         <td>30</td>
                                         <td>$3,000.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-comfycush-era-lx-gold-black-vn0a45jyvwv1-1.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">New Balance 574</label></td>
                                         <td>20</td>
                                         <td>$2,200.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/yeezy-350-v2-slate-hp7870.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td>
                                             <label for="modal" class="product-link">Nike Air Max</label>
                                         </td>
@@ -268,6 +293,8 @@
                                         <td>$6,000.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/yeezy-350-v2-slate-hp7870.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td>
                                             <label for="modal" class="product-link">Adidas Superstar</label>
                                         </td>
@@ -275,41 +302,58 @@
                                         <td>$3,600.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/nike-air-force-1-low-white-315115-112-2.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Puma RS-X</label></td>
                                         <td>20</td>
                                         <td>$2,000.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-acer-ni-sp-classics-bandana-chili-pepper-vn0a4uwy8ck.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Converse Chuck Taylor</label></td>
                                         <td>40</td>
                                         <td>$2,400.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/nike-court-vision-low-white-red-gold-dh3158-106-4.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Vans Old Skool</label></td>
                                         <td>25</td>
                                         <td>$2,250.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/yeezy-350-v2-slate-hp7870.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Reebok Classic Leather</label></td>
                                         <td>15</td>
                                         <td>$1,500.00</td>
                                     </tr>
                                     <tr>
+
+                                        <td><img src="/Admin/assest/images/Shoes/nike-air-force-1-low-coral-chalk-laser-orange-dv7762-100.jpg"
+                                                alt="Adidas Ultraboost">
                                         <td><label for="modal" class="product-link">Nike Air Force 1</label></td>
                                         <td>45</td>
                                         <td>$4,500.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-comfycush-era-lx-gold-black-vn0a45jyvwv1-1.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Adidas Ultra Boost</label></td>
                                         <td>35</td>
                                         <td>$4,200.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-comfycush-era-lx-gold-black-vn0a45jyvwv1-1.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">Puma Clyde</label></td>
                                         <td>30</td>
                                         <td>$3,000.00</td>
                                     </tr>
                                     <tr>
+                                        <td><img src="/Admin/assest/images/Shoes/vans-acer-ni-sp-classics-bandana-chili-pepper-vn0a4uwy8ck.jpg"
+                                                alt="Adidas Ultraboost"></td>
                                         <td><label for="modal" class="product-link">New Balance 574</label></td>
                                         <td>20</td>
                                         <td>$2,200.00</td>
@@ -327,7 +371,9 @@
             <label for="modal" class="overlay"></label>
             <div class="modal-detail">
                 <div class="modal-detail-content">
+                    <label for="modal" class="close-btn">X</label>
                     <h3>Nike Air Max - Purchase Details</h3>
+                    <h3>Sold: 1575</h3>
                     <div class="purchase-details">
                         <table>
                             <thead>

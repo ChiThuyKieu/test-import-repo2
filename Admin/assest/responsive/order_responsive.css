@@ -1,211 +1,23 @@
-/* PC */
-@media screen and (min-width: 992px) {
-    .nav-small {
-        display: none;
-    }
-
-    .mobile-header {
-        display: none;
-    }
-}
-
 /* Tablet & Mobile */
-@media screen and (max-width: 991px) {
-    .container__sidebar {
-        display: none;
-        position: fixed;
-        top: 0;
-        width: 100%;
-        background: #FFF;
-    }
-
-    .container__content {
-        margin: 0;
-        padding: 0;
-    }
-
-    /* BUTONNNNNNNNNNNNNNNNNNN */
-    .menu-overlay {
-        position: fixed;
-        inset: 0;
-        background-color: rgba(0, 0, 0, 0.3);
-        z-index: 1;
-        opacity: 0;
-        visibility: hidden;
-        transition: 0.5s ease;
-    }
-
-    .menu-drawer {
-        position: fixed;
-        inset: 0 40% 0 0;
-        background: #fff;
-        z-index: 2;
-        transform: translateX(-100%);
-        transition: 0.5s ease;
-        background-color: #FFDEE9;
-        /* background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%); */
-
-        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
-    }
-
-    .menu-checkbox:checked~.menu-overlay {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .menu-checkbox:checked~.menu-drawer {
-        transform: translateX(0%);
-    }
-
-    .mobile-header .sidebar__logo a {
-        margin-top: 1em;
-    }
-
-    .mobile-header .sidebar__logo p {
-        margin-left: 1.5em;
-    }
-
-    .button-16 p {
-        text-align: center;
-        flex-grow: 0;
-    }
-
-    .mobile-header .sidebar__account {
-        margin-top: 8em;
-    }
-
-    /* ===========navbar small========= */
-    .nav-small {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 0.5em;
-        background-color: #FFDEE9;
-        background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
-
-        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
-
-    }
-
-    /* -------toggle------ */
-    .nav-small .toggle-menu {
-        align-self: center;
-    }
-
-    .nav-small svg {
-        width: 24px;
-        color: #666;
-    }
-
-    /* -----logo HSH----- */
-    .nav-small .sidebar__logo {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 0;
-    }
-
-    .nav-small .sidebar__logo img {
-        width: 1.5em;
-        border-radius: 100%;
-        margin: 0.5em;
-    }
-
-    .nav-small .sidebar__logo p {
-        font-size: 16px;
-    }
-
-    /* ------account------ */
-    .nav-small .sidebar__account {
-        flex-direction: column;
-    }
-
-    .sidebar__account img {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 3px solid #4facfe;
-    }
-
-    .sidebar__account p {
-        margin: 1em 0 0.5em;
-    }
-
-    /* ===========content_4 block========= */
-    .detail {
-        margin: 0;
-        flex-wrap: wrap;
-    }
-
-    .detail>.detail__items {
-        flex: 0 0 calc(50% - 10px);
-    }
-
-    .detail__items {
-        margin: 1vh 0;
-    }
-
-    .detail__items .grid-item-1 {
-        width: clamp(16px, 50%, 26px);
-    }
-
-    .detail__items .grid-item-4 {
-        width: clamp(16px, 50%, 26px);
-    }
-
-    /* ===========Chart=========== */
-    .chart {
-        margin: 1em 0.5em 0 0.5em;
-        display: grid;
-        grid-template-areas:
-            "chart-1"
-            "chart-2"
-            "chart-3"
-            "chart-4";
-        /* cho 4 ô đều nhau */
-        grid-template-columns: 1fr;
-        grid-template-rows: 0fr repeat(3, 0fr);
-        gap: 1vw;
-    }
-}
+@media screen and (max-width: 991px) {}
 
 /* Tablet */
 @media screen and (min-width: 768px) and (max-width: 991px) {
-    .sidebar__account {
-        margin: 0;
-    }
 
-    /* -----------------Detail----------- */
-    .detail {
-        gap: 0;
+    tr th:nth-child(2),
+    th:nth-child(3),
+    td:nth-child(2),
+    td:nth-child(3) {
+        display: none;
     }
 }
 
 /* Mobile */
 @media screen and (max-width: 767px) {
 
-    /* -----logo HSH----- */
-    .nav-small .sidebar__logo p {
-        font-size: 16px;
-    }
-
-    /* ------account------ */
-    .nav-small .sidebar__account {
-        margin: 0;
-    }
-
-    .nav-small .sidebar__account p {
-        font-size: 0.6em;
-    }
-    .account-sub-menu{
-        left: 10em;
-    }
-
     /* tool bar */
     .toolbar {
         flex-direction: column;
-        /* Chuyển đổi thành cột trên màn hình nhỏ */
         gap: 10px;
     }
 
@@ -215,6 +27,14 @@
     .filter-btn,
     .search-bar {
         width: 100%;
-        /* Chiếm toàn bộ chiều ngang */
+    }
+
+    tr th:nth-child(2),
+    th:nth-child(3),
+    th:nth-child(4),
+    td:nth-child(2),
+    td:nth-child(3),
+    td:nth-child(4) {
+        display: none;
     }
 }

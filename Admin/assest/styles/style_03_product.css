@@ -48,14 +48,6 @@ html *::-webkit-scrollbar-track {
     width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-    /* 
-    background-color: #FFDEE9;
-    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
-
-    background-image: linear-gradient(-20deg, #00cdac 0%, #8ddad5 100%);
-
-    background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%); */
-
     background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
@@ -227,7 +219,7 @@ html *::-webkit-scrollbar-track {
     background-color: #EFEDE7;
     padding: 6px;
     margin: 0.5em 0.5em;
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
@@ -325,7 +317,7 @@ html *::-webkit-scrollbar-track {
 
 .add-product {
     position: fixed;
-    inset: 15%;
+    inset: 10%;
     background-color: #fff;
     border-radius: 4px;
     display: none;
@@ -345,6 +337,7 @@ html *::-webkit-scrollbar-track {
 
 .add-product {
     max-width: 500px;
+    height: auto;
     margin: 20px auto;
     padding: 20px;
     border: 1px solid #ccc;
@@ -404,11 +397,11 @@ html *::-webkit-scrollbar-track {
 }
 
 /* Label styled as button */
-.add-product__submit-btn {
+.add-product__submit-btn{
     display: inline-block;
     text-align: center;
     background-color: #26415E;
-    color: #fff;
+    color: #fff !important;
     padding: 8px 15px;
     border: none;
     border-radius: 6px;
@@ -464,6 +457,11 @@ tbody td {
     gap: 10px;
 }
 
+.product-info > div{
+    color: rgb(21, 21, 255);
+    cursor: pointer;
+}
+
 .product-info img {
     width: 40px;
     height: 40px;
@@ -482,7 +480,7 @@ tbody td {
 
 .status-bar .progress {
     height: 100%;
-    background-color: #438d7b;
+    background-color: #6ddcc2;
     border-radius: 5px;
 }
 
@@ -653,4 +651,38 @@ form select {
 
 .confirm-btn:hover {
     background-color: #45a049;
+}
+
+/* --------close btn------------ */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em !important;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.close-btn:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
 }

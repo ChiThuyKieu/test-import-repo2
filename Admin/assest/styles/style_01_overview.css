@@ -282,7 +282,7 @@ html *::-webkit-scrollbar-track {
 }
 
 .chart {
-    margin: 4vh 5vh 5vh 5vh;
+    margin: 15px 10px;
     display: grid;
     grid-template-areas:
         "chart-1 chart-2"
