@@ -1,0 +1,593 @@
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.box_top {
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
+}
+
+.box_top h1 {
+    font-size: 1.11vw;
+    font-weight: normal
+}
+
+.logo_position {
+    display: flex;
+    width: 9.1667vw;
+    height: auto;
+    position: absolute;
+    top: 0.278vw;
+    left: 5.2083vw;
+}
+
+.arrange_textbox {
+    /*bo tri va tao o text */
+    position: absolute;
+    top: 2.46vw;
+    left: 32.01389vw;
+    display: flex;
+    gap: 2.778vw;
+    /* khoang cach cac o text*/
+    padding: 0.41667vw 0.06944vw;
+    font-size: 1.25vw;
+}
+
+.searchbox_wrapper {
+    position: relative;
+    top: 3.1vw;
+    left: 25.1vw;
+    width: 13.19444vw;
+    margin: 0 auto;
+}
+
+.searchbox {
+    width: 100%;
+    height: 2.5vw;
+    border: none;
+    border-radius: 2.0833vw;
+    background-color: #EBEBEB;
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
+    box-sizing: border-box;
+    font-size: 1vw;
+}
+
+.searchbox:focus {
+    border: 0.13889vw solid #7ebd78;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.55vw;
+    transform: translateY(-50%);
+    width: 1.73611vw;
+    height: auto;
+    pointer-events: none;
+}
+
+
+.bag_position {
+    display: flex;
+    width: 2.15vw;
+    height: auto;
+    position: absolute;
+    top: 3.81944vw;
+    right: 15.2083vw;
+}
+
+.signin_button {
+    width: 5.8461vw;
+    height: 1.875vw;
+    background-color: #EBEBEB;
+    border-radius: 1.389vw;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 2.9vw;
+    right: 6.25vw;
+}
+
+
+.user_name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 3.5vw;
+    right: 5.8vw;
+}
+
+.user_position {
+    display: flex;
+    width: 1.8056vw;
+    height: auto;
+    position: absolute;
+    top: 3.9583vw;
+    right: 3.40278vw;
+}
+
+
+.option-mobile_position {
+    display: none;
+    width: 5vw;
+    height: auto;
+    position: absolute;
+    top: 9.24vw;
+    right: 6vw;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 6.944vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.11vw;
+    color: #000000;
+}
+
+
+
+
+.title {
+    margin-top: 0;
+    position: absolute;
+    top: 15.27778vw;
+    left: 50vw;
+    transform: translateX(-50%);
+    font-size: 2.083333vw;
+    font-weight: 700;
+}
+
+.orderhistory_table {
+    text-align: center;
+    width: 89.58333vw;
+    position: absolute;
+    top: 18.75vw;
+    left: 50vw;
+    transform: translateX(-50%);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #d9d9d9;
+    font-weight: 700;
+    font-size: 1.3889vw;
+    padding: 0.486111vw;
+    border: 0.07vw solid #cccccc;
+}
+
+tbody td {
+    background-color: #ebebeb;
+    text-align: center;
+    padding: 0.8vw 1.3889vw;
+    border: 0.07vw solid #cccccc;
+    font-size: 1.3889vw;
+}
+
+tbody td:nth-child(5) {
+    text-align: left;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 59.72222vw;
+    left: 0vw;
+}
+
+.text_bottom {
+    /*bo tri va tao o text */
+    white-space: nowrap;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
+}
+
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
+}
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 73.95833vw;
+    left: 0vw;
+    color: #FFF;
+}
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.box_top {
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
+}
+
+.box_top h1 {
+    font-size: 1.11vw;
+    font-weight: normal
+}
+
+.logo_position {
+    display: flex;
+    width: 9.1667vw;
+    height: auto;
+    position: absolute;
+    top: 0.278vw;
+    left: 5.2083vw;
+}
+
+.arrange_textbox {
+    /*bo tri va tao o text */
+    position: absolute;
+    top: 2.46vw;
+    left: 32.01389vw;
+    display: flex;
+    gap: 2.778vw;
+    /* khoang cach cac o text*/
+    padding: 0.41667vw 0.06944vw;
+    font-size: 1.25vw;
+}
+
+.searchbox_wrapper {
+    position: relative;
+    top: 3.1vw;
+    left: 25.1vw;
+    width: 13.19444vw;
+    margin: 0 auto;
+}
+
+.searchbox {
+    width: 100%;
+    height: 2.5vw;
+    border: none;
+    border-radius: 2.0833vw;
+    background-color: #EBEBEB;
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
+    box-sizing: border-box;
+    font-size: 1vw;
+}
+
+.searchbox:focus {
+    border: 0.13889vw solid #7ebd78;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.55vw;
+    transform: translateY(-50%);
+    width: 1.73611vw;
+    height: auto;
+    pointer-events: none;
+}
+
+
+.bag_position {
+    display: flex;
+    width: 2.15vw;
+    height: auto;
+    position: absolute;
+    top: 3.81944vw;
+    right: 15.2083vw;
+}
+
+.signin_button {
+    width: 5.8461vw;
+    height: 1.875vw;
+    background-color: #EBEBEB;
+    border-radius: 1.389vw;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 2.9vw;
+    right: 6.25vw;
+}
+
+
+.user_name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 3.5vw;
+    right: 5.8vw;
+}
+
+.user_position {
+    display: flex;
+    width: 1.8056vw;
+    height: auto;
+    position: absolute;
+    top: 3.9583vw;
+    right: 3.40278vw;
+}
+
+
+.option-mobile_position {
+    display: none;
+    width: 5vw;
+    height: auto;
+    position: absolute;
+    top: 9.24vw;
+    right: 6vw;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 6.944vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.11vw;
+    color: #000000;
+}
+
+
+
+
+.title {
+    margin-top: 0;
+    position: absolute;
+    top: 15.27778vw;
+    left: 50vw;
+    transform: translateX(-50%);
+    font-size: 2.083333vw;
+    font-weight: 700;
+}
+
+.orderhistory_table {
+    text-align: center;
+    width: 89.58333vw;
+    position: absolute;
+    top: 18.75vw;
+    left: 50vw;
+    transform: translateX(-50%);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #d9d9d9;
+    font-weight: 700;
+    font-size: 1.3889vw;
+    padding: 0.486111vw;
+    border: 0.07vw solid #cccccc;
+}
+
+tbody td {
+    background-color: #ebebeb;
+    text-align: center;
+    padding: 0.8vw 1.3889vw;
+    border: 0.07vw solid #cccccc;
+    font-size: 1.3889vw;
+}
+
+tbody td:nth-child(5) {
+    text-align: left;
+}
+
+.back_button {
+    width: 12.5vw;
+    height: 3.47222vw;
+    font-size: 1.38889vw;
+    font-weight: 700;
+    background-color: #FFF;
+    color: #000;
+    border: 0.11vw solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2.7778vw;
+    border-radius: 4vw;
+    position: absolute;
+    top: 50vw;
+    left: 5.2vw;
+    cursor: pointer;
+}
+
+.back_button:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 59.72222vw;
+    left: 0vw;
+}
+
+.text_bottom {
+    /*bo tri va tao o text */
+    white-space: nowrap;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
+}
+
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
+}
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 73.95833vw;
+    left: 0vw;
+    color: #FFF;
+}
