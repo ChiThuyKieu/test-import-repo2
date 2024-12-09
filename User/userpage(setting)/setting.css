@@ -1,0 +1,324 @@
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.box_top {
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
+}
+
+.box_top h1 {
+    font-size: 1.11vw;
+    font-weight: normal
+}
+
+
+.container {
+    width: 100%;
+    height: 57.5vw;
+    display: flex;
+    position: absolute;
+    top: 2.78vw;
+    left: 0vw;
+}
+
+.container p {
+    font-weight: normal;
+    padding: 0;
+}
+
+.menu {
+    width: 25%;
+    height: 100%;
+    padding: 1.38889vw 0 0 0;
+    background-color: #dcdcdc;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5.7638889vw;
+
+}
+
+.logo img {
+    width: 5.416667vw;
+    height: auto;
+}
+
+.logo p {
+    font-size: 1.9444vw;
+    font-weight: 700;
+    margin-left: 1.25vw;
+}
+
+.button_container {
+    width: 17.36111vw;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.button_container :nth-child(4) {
+    box-shadow: inset 0 0 0 0.2vw black;
+    border: #000;
+}
+
+.button {
+    width: 100%;
+    height: 4.16667vw;
+    background-color: #EFEFEF;
+    border-radius: 10vw;
+    border: 0.11vw solid #FFF;
+    box-shadow: 0.2777vw 0.2777vw 0.7638889vw 0 rgb(0, 0, 0, 0.25);
+    margin-bottom: 3.47222vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.527778vw;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #000;
+    color: #FFF;
+    border: solid #000;
+}
+
+.button_logout {
+    width: 75%;
+    height: 4.16667vw;
+    background-color: #000;
+    border-radius: 5vw;
+    border: 0.11vw solid #FFF;
+    box-shadow: 0.2777vw 0.2777vw 0.7638889vw 0 rgb(0, 0, 0, 0.25);
+    color: #FFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.527778vw;
+    cursor: pointer;
+}
+
+.button_logout:hover {
+    background-color: #ca1f1f;
+    font-size: 1.65vw;
+    font-weight: 700;
+}
+
+
+
+
+.details {
+    width: 75%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #f2f2f2FF;
+    padding: 2.4305556vw 5.9027778vw 0 5.9027778vw;
+    box-sizing: border-box;
+}
+
+.details p {
+    margin: 0;
+}
+
+.details h2 {
+    margin: 0;
+    font-size: 2.2222vw;
+    font-weight: 700;
+}
+
+.content_and_edit {
+    margin-top: 5.5556vw;
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content_and_edit p {
+    font-size: 1.388889vw;
+    font-weight: normal;
+}
+
+.content {
+    width: 95%;
+    height: 100%;
+    line-height: 4vw;
+
+}
+
+
+.language {
+    display: flex;
+    font-size: 1.388889vw;
+    align-items: center;
+    gap: 3vw;
+
+}
+
+select {
+    width: 9.02788vw;
+    padding: 0.5556vw;
+    box-sizing: border-box;
+    font-size: 1.1111vw;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+}
+
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0.347222vw rgba(0, 123, 255, 0.5);
+}
+
+.email,
+.password,
+.pincode,
+.device {
+    display: flex;
+    gap: 3vw;
+    align-items: center;
+}
+
+.email input,
+.password input,
+.pincode input,
+.device input {
+    width: 20vw;
+    font-size: 1.2vw;
+    font-weight: normal;
+    background-color: #f2f2f2;
+    border: 0;
+    outline: none;
+}
+
+.deletd_account {
+    margin-top: 4vw;
+    width: 18.75vw;
+    height: 4.16667vw;
+    background-color: #000;
+    border-radius: 6vw;
+    color: #FFF;
+    font-size: 1.527778vw;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.deletd_account:hover {
+    background-color: #ca1f1f;
+}
+
+
+
+.edit_container {
+    width: 5%;
+    height: 100%;
+    display: flex;
+    justify-content: right;
+}
+
+.custom-edit {
+    width: fit-content;
+    height: fit-content;
+    font-size: 2vw;
+    color: #909090;
+    cursor: pointer;
+}
+
+.custom-edit:hover {
+    color: #000;
+}
+
+
+
+
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 62vw;
+    left: 0vw;
+}
+
+.text_bottom {
+    /*bo tri va tao o text */
+    white-space: nowrap;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
+}
+
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
+}
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 76.23611vw;
+    left: 0vw;
+    color: #FFF;
+}
