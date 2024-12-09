@@ -100,7 +100,7 @@ html *::-webkit-scrollbar-track {
     height: 5vh;
     background-color: #f8f9fa;
     border: 1px solid #f8f9fa;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 0 10px;
     box-sizing: border-box;
     cursor: pointer;
@@ -397,7 +397,7 @@ html *::-webkit-scrollbar-track {
 }
 
 /* Label styled as button */
-.add-product__submit-btn{
+.add-product__submit-btn {
     display: inline-block;
     text-align: center;
     background-color: #26415E;
@@ -423,8 +423,9 @@ html *::-webkit-scrollbar-track {
 
 /* -----------table product-------- */
 .container-product__items {
-    margin-top: 0.4em;
+    margin: 0.4em 0;
     overflow: auto;
+    border-radius: 4px
 }
 
 table {
@@ -457,7 +458,7 @@ tbody td {
     gap: 10px;
 }
 
-.product-info > div{
+.product-info>div {
     color: rgb(21, 21, 255);
     cursor: pointer;
 }

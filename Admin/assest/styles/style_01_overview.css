@@ -100,7 +100,7 @@ html *::-webkit-scrollbar-track {
     height: 5vh;
     /* background-color: #f8f9fa; */
     border: 1px solid #f8f9fa;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 0 10px;
     box-sizing: border-box;
     cursor: pointer;

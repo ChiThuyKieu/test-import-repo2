@@ -31,7 +31,6 @@
 	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet"> -->
 	<!-- jetbrains font local -->
 	<link rel="preload" href="assest/fonts/stylesheet.css" as="font" type="font/woff2" crossorigin>
-
 	<link rel="stylesheet" href="assest/styles/reset.css">
 	<link rel="stylesheet" href="assest/styles/style_00_login.css">
 </head>
@@ -59,6 +58,15 @@
                         <input id="password" class="form__input" type="password" required />
                         <span class="form__label">Password</span>
                     </div>
+					<div class="remember-forgot">
+						<div class="remember">
+							<input type="checkbox" name="remember" id="remember">
+							<label for="remember">Remember me</label>
+						</div>
+						<div class="forgot">
+							<a href="#!">Forgot password</a>
+						</div>
+					</div>
                     <div class="form__input-box">
                         <input class="form__button" type="submit" value="Log in" />
                     </div>

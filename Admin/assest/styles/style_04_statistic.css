@@ -97,7 +97,7 @@ html *::-webkit-scrollbar-track {
     height: 5vh;
     background-color: #f8f9fa;
     border: 1px solid #f8f9fa;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 0 10px;
     box-sizing: border-box;
     cursor: pointer;
@@ -231,7 +231,7 @@ html *::-webkit-scrollbar-track {
     padding: 10px 15px;
     margin: 6px;
     background-color: #f5f5f5;
-    border-radius: 8px;
+    border-radius: 4px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
     text-decoration: none;
     color: #333;
