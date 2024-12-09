@@ -46,6 +46,62 @@ body {
     font-size: 1.25vw;
 }
 
+/* ----------notification badge (by Minh Sang)-------- */
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    padding: 0;
+    margin: 0 5px;
+}
+
+.menu>li {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #000;
+}
+
+.menu>li:hover .sub-menu {
+    display: block;
+}
+
+.sub-menu {
+    position: absolute;
+    display: none;
+    top: 32px;
+    left: -12px;
+    width: 140px;
+    border-radius: 4px;
+    background-color: #ccc;
+    z-index: 1;
+}
+
+.sub-menu li {
+    border-radius: 6px;
+
+}
+
+.sub-menu li:hover {
+    background-color: #b2b2b2;
+}
+
+.sub-menu a {
+    display: block;
+    padding: 8px 16px;
+    border-bottom: 1px solid #fff;
+}
+
+/* --------------END notification badge--------------- */
+
+
 .searchbox_wrapper {
     position: relative;
     top: 3.1vw;

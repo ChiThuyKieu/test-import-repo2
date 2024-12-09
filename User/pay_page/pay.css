@@ -46,6 +46,64 @@ body {
     font-size: 1.25vw;
 }
 
+
+/* ----------notification badge (by Minh Sang)-------- */
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    padding: 0;
+    margin: 0 5px;
+}
+
+.menu>li {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #000;
+}
+
+.menu>li:hover .sub-menu {
+    display: block;
+}
+
+.sub-menu {
+    position: absolute;
+    display: none;
+    top: 32px;
+    left: -12px;
+    width: 140px;
+    border-radius: 4px;
+    background-color: #ccc;
+    z-index: 1;
+}
+
+.sub-menu li {
+    border-radius: 6px;
+
+}
+
+.sub-menu li:hover {
+    background-color: #b2b2b2;
+}
+
+.sub-menu a {
+    display: block;
+    padding: 8px 16px;
+    border-bottom: 1px solid #fff;
+}
+
+/* --------------END notification badge--------------- */
+
+
+
 .searchbox_wrapper {
     position: relative;
     top: 3.1vw;
@@ -576,41 +634,28 @@ body {
 
 
 .payment-method_text {
-    margin: 2.08333vw 0 1.0416667vw 0;
+    margin: 2.08333vw 20vw 1.0416667vw 0;
     font-size: 1.319444vw;
     font-weight: 700;
 }
 
-.payment-method_box {
+.payment-method_select select {
     width: 17.36111vw;
-    height: 2.7778vw;
-    margin: 0 5vw 2.083333vw 0;
-    border: 0.1vw solid #000;
+    height: auto;
     padding: 0.69444vw;
     box-sizing: border-box;
-    font-size: 1.0416667vw;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-}
-
-.payment-method_box p {
-    margin: 0;
+    font-size: 1.041667vw;
     font-weight: 700;
-}
-
-.payment-method_box img {
-    width: 1.11111vw;
-    height: auto;
-    object-fit: cover;
+    margin-bottom: 3vw;
+    border: 0.2vw solid #000;
+    outline: none;
 }
 
 .complete_button {
     width: 17.36111vw;
     height: 4vw;
     margin: 0;
-    background-color: #000;
+    background-color: #4e4e4e;
     box-shadow: 0.278vw 0.278vw 0.7vw 0 rgba(0, 0, 0, 0.35);
     border-radius: 0.4vw;
     font-size: 1.7vw;
@@ -619,6 +664,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.complete_button:hover {
+    background-color: #000000;
 }
 
 

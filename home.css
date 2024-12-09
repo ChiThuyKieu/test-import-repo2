@@ -90,7 +90,7 @@ body {
 }
 
 .sub-menu li:hover {
-    background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+    background-color: #b2b2b2;
 }
 
 .sub-menu a {
