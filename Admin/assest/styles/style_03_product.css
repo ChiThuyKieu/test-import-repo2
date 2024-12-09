@@ -48,14 +48,6 @@ html *::-webkit-scrollbar-track {
     width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-    /* 
-    background-color: #FFDEE9;
-    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
-
-    background-image: linear-gradient(-20deg, #00cdac 0%, #8ddad5 100%);
-
-    background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%); */
-
     background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
 }
 
@@ -95,6 +87,11 @@ html *::-webkit-scrollbar-track {
     margin-bottom: 25px;
 }
 
+.sidebar__option .itemTab:nth-child(3) .button-16 {
+    background-color: #26415E;
+    color: #fff;
+}
+
 .button-16 {
     display: flex;
     align-items: center;
@@ -103,7 +100,7 @@ html *::-webkit-scrollbar-track {
     height: 5vh;
     background-color: #f8f9fa;
     border: 1px solid #f8f9fa;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 0 10px;
     box-sizing: border-box;
     cursor: pointer;
@@ -219,28 +216,27 @@ html *::-webkit-scrollbar-track {
 .container-product {
     width: 100%;
     height: auto;
-    /* background-color: #fff; */
     background-color: #EFEDE7;
-    padding: 15px;
-    margin: 1em 1em;
-    /* Khoảng cách 4 hướng (chỉ trên và dưới) */
-    border-radius: 8px;
+    padding: 6px;
+    margin: 0.5em 0.5em;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
     display: flex;
     flex-direction: column;
 }
 
 /* -------------tool bar ----------- */
-/* Toolbar container */
 .toolbar {
     display: flex;
     align-items: center;
-    gap: 10px;
     background-color: #ffffff;
-    padding: 10px 20px;
-    border-radius: 8px;
+    padding: 10px;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar>* {
+    margin: 6px;
 }
 
 /* View toggle buttons */
@@ -268,6 +264,7 @@ html *::-webkit-scrollbar-track {
 /* Dropdown filters */
 .filter-dropdown,
 .sort-dropdown {
+    flex-grow: 1;
     padding: 8px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -291,17 +288,24 @@ html *::-webkit-scrollbar-track {
 
 /* Add new product button */
 .add-btn {
-    /* background-color: #ff5722; */
-    background-image: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+    background-color: #26415E;
+}
+
+.add-btn {
+    flex-grow: 1;
+    padding: 8px 12px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
     color: white;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
     cursor: pointer;
 }
 
-.overlay-addProduct{
+.overlay-addProduct {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.5);
@@ -313,7 +317,7 @@ html *::-webkit-scrollbar-track {
 
 .add-product {
     position: fixed;
-    inset: 15%;
+    inset: 10%;
     background-color: #fff;
     border-radius: 4px;
     display: none;
@@ -322,17 +326,18 @@ html *::-webkit-scrollbar-track {
 
 }
 
-.add-show:checked~.overlay-addProduct{
+.add-show:checked~.overlay-addProduct {
     opacity: 1;
     visibility: visible;
 }
 
-.add-show:checked~.add-product{
+.add-show:checked~.add-product {
     display: block;
 }
 
 .add-product {
     max-width: 500px;
+    height: auto;
     margin: 20px auto;
     padding: 20px;
     border: 1px solid #ccc;
@@ -342,24 +347,26 @@ html *::-webkit-scrollbar-track {
 
 .add-product h2 {
     text-align: center;
+    font-weight: 1000;
     margin-bottom: 20px;
-    color: #333;
+    color: #555;
+    padding: 8px;
+    border-radius: 4px;
 }
 
 .add-product__form-group {
-    margin-bottom: 15px;
+    margin-bottom: 8px;
 }
 
 .add-product label {
     display: block;
-    margin-bottom: 5px;
-    margin-top: 1em;
-    font-size: 14px;
+    margin: 0.2em 0;
+    font-size: 0.8em;
     color: #555;
 }
 
-.add-product input, 
-.add-product select, 
+.add-product input,
+.add-product select,
 .add-product button {
     width: 100%;
     padding: 10px;
@@ -369,8 +376,8 @@ html *::-webkit-scrollbar-track {
     box-sizing: border-box;
 }
 
-.add-product input:focus, 
-.add-product select:focus, 
+.add-product input:focus,
+.add-product select:focus,
 .add-product button:focus {
     border-color: #007bff;
     box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
@@ -378,7 +385,7 @@ html *::-webkit-scrollbar-track {
 }
 
 .add-product button {
-    background-color: #007bff;
+    background-color: #3ceb0b;
     color: white;
     border: none;
     cursor: pointer;
@@ -386,41 +393,42 @@ html *::-webkit-scrollbar-track {
 }
 
 .add-product button:hover {
-    background-color: #0056b3;
+    background-color: #26415E;
 }
 
 /* Label styled as button */
 .add-product__submit-btn {
-    display: inline-block; /* Ensure the label behaves like a button */
-    text-align: center;    /* Center text inside the label */
-    background-image: linear-graditent(120deg, #89f7fe 0%, #66a6ff 100%);
-    color: white;
+    display: inline-block;
+    text-align: center;
+    background-color: #26415E;
+    color: #fff !important;
     padding: 8px 15px;
     border: none;
     border-radius: 6px;
-    font-size: 14px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .add-product__submit-btn:hover {
-    background-image: linear-gradient(120deg, #66a6ff 0%, #89f7fe 100%);
-    transform: scale(1.05); /* Add slight zoom effect on hover */
+    background-color: #0C1C33;
+    transform: scale(1.05);
+    /* Add slight zoom effect on hover */
 }
 
 .add-product__submit-btn:active {
-    transform: scale(0.95); /* Add "pressed" effect */
+    transform: scale(0.95);
+    /* Add "pressed" effect */
 }
-
 
 
 /* -----------table product-------- */
-.cotainer-product__items {
+.container-product__items {
+    margin: 0.4em 0;
     overflow: auto;
+    border-radius: 4px
 }
 
 table {
-    margin-top: 1em;
     width: 100%;
     border-collapse: collapse;
 }
@@ -428,11 +436,9 @@ table {
 thead th {
     text-align: left;
     padding: 10px;
-    background-color: #f4f4f4;
-    font-weight: bold;
-    position: sticky;
-    top: 0;
-    z-index: 1; /* Đảm bảo tiêu đề không bị ẩn khi cuộn */
+    background-color: #fff;
+    color: #555;
+    border-bottom: 1px solid #e0e0e0;
 }
 
 
@@ -450,6 +456,11 @@ tbody td {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.product-info>div {
+    color: rgb(21, 21, 255);
+    cursor: pointer;
 }
 
 .product-info img {
@@ -470,7 +481,7 @@ tbody td {
 
 .status-bar .progress {
     height: 100%;
-    background-color: #4caf50;
+    background-color: #6ddcc2;
     border-radius: 5px;
 }
 
@@ -512,7 +523,7 @@ tbody td {
 }
 
 input:checked+.slider {
-    background-color: #4caf50;
+    background-color: #6ddcc2;
 }
 
 input:checked+.slider:before {
@@ -549,8 +560,8 @@ input:checked+.slider:before {
     cursor: pointer;
 }
 
-.product-edit-toggle:checked ~ .product-edit-modal,
-.confirm-delete-toggle:checked ~ .confirm-delete-modal {
+.product-edit-toggle:checked~.product-edit-modal,
+.confirm-delete-toggle:checked~.confirm-delete-modal {
     display: block;
 }
 
@@ -577,7 +588,8 @@ form select {
     margin-top: 20px;
 }
 
-.save-btn, .delete-btn {
+.save-btn,
+.delete-btn {
     display: inline-block;
     padding: 10px 20px;
     font-size: 14px;
@@ -614,7 +626,8 @@ form select {
     margin-top: 20px;
 }
 
-.cancel-btn, .confirm-btn {
+.cancel-btn,
+.confirm-btn {
     display: inline-block;
     padding: 10px 20px;
     border: none;
@@ -639,4 +652,38 @@ form select {
 
 .confirm-btn:hover {
     background-color: #45a049;
+}
+
+/* --------close btn------------ */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em !important;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.close-btn:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
 }

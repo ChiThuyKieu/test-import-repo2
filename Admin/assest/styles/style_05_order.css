@@ -95,6 +95,11 @@ html *::-webkit-scrollbar-track {
     margin-bottom: 25px;
 }
 
+.sidebar__option .itemTab:nth-child(4) .button-16 {
+    background-color: #26415E;
+    color: #fff;
+}
+
 .button-16 {
     display: flex;
     align-items: center;
@@ -103,7 +108,7 @@ html *::-webkit-scrollbar-track {
     height: 5vh;
     background-color: #f8f9fa;
     border: 1px solid #f8f9fa;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 0 10px;
     box-sizing: border-box;
     cursor: pointer;
@@ -216,34 +221,50 @@ html *::-webkit-scrollbar-track {
 
 /* ------------- product----------- */
 
-.container-product {
+.container-order {
+    overflow: auto;
     width: 100%;
     height: auto;
-    /* background-color: #fff; */
     background-color: #EFEDE7;
-    padding: 15px;
-    margin: 1em 1em;
-    /* Khoảng cách 4 hướng (chỉ trên và dưới) */
-    border-radius: 8px;
+    padding: 6px;
+    margin: 0.5em;
+    border-radius: 4px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
     display: flex;
     flex-direction: column;
 }
 
-/* ----------- Toolbar Styles ----------- */
+/* ----------- toolbar Styles ----------- */
 .toolbar {
     display: flex;
     align-items: center;
-    gap: 15px;
     background-color: #fff;
-    padding: 15px 20px;
-    border-radius: 10px;
+    padding: 10px;
+    border-radius: 4px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    flex-wrap: wrap; /* Đảm bảo đẹp trên màn hình nhỏ */
+    flex-wrap: wrap;
+}
+
+.toolbar>* {
+    flex-grow: 1;
+    margin: 6px;
 }
 
 /* Date Filter */
+.date-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.date-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .date-filter label {
     font-size: 14px;
     color: #555;
@@ -303,8 +324,9 @@ html *::-webkit-scrollbar-track {
 .filter-btn {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    background-color: #007bff;
+    background-color: #26415E;
     color: white;
     padding: 10px 15px;
     border: none;
@@ -337,24 +359,11 @@ html *::-webkit-scrollbar-track {
     border-color: #007bff;
 }
 
-/* ----------- Responsive Design ----------- */
-@media (max-width: 768px) {
-    .toolbar {
-        flex-direction: column; /* Chuyển đổi thành cột trên màn hình nhỏ */
-        gap: 10px;
-    }
-
-    .date-filter,
-    .filter-status,
-    .sort-address,
-    .filter-btn,
-    .search-bar {
-        width: 100%; /* Chiếm toàn bộ chiều ngang */
-    }
+/* ----------- Table ----------- */
+.container-order__items {
+    margin: 0.5em 0;
 }
 
-
-/* ----------- Table ----------- */
 .container-table {
     overflow: auto;
     margin-top: 1em;
@@ -368,10 +377,9 @@ table {
 thead th {
     text-align: left;
     padding: 10px;
-    background-color: #f4f4f4;
+    background-color: #fff;
+    color: #555;
     font-weight: bold;
-    position: sticky;
-    top: 0;
 }
 
 tbody tr {
@@ -400,9 +408,8 @@ tbody td {
 
 /* -----------Status----------- */
 .status {
-    padding: 5px 10px;
+    padding: 3px 8px;
     border-radius: 4px;
-    font-weight: bold;
     text-transform: capitalize;
 }
 
@@ -462,8 +469,13 @@ tbody td {
     z-index: 10;
 }
 
-#detail-modal:checked ~ .detail-order {
+#detail-modal:checked~.detail-order {
     display: block;
+}
+
+.order-info {
+    color: #007bff;
+    cursor: pointer;
 }
 
 .modal-content {
@@ -484,6 +496,41 @@ tbody td {
     inset: 0;
     cursor: pointer;
 }
+
+/* --------close btn------------ */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.close-btn:active {
+    background-color: #ff4d4d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.95);
+}
+
 .modal-content h2 {
     font-size: 24px;
     margin-bottom: 20px;
@@ -504,6 +551,7 @@ tbody td {
     font-weight: 600;
     color: #555;
 }
+
 /* Tổng quan modal */
 .modal-content {
     font-family: Arial, sans-serif;
@@ -520,8 +568,10 @@ tbody td {
 
 /* Danh sách sản phẩm */
 .product-list {
-    max-height: 200px; /* Chiều cao tối đa */
-    overflow-y: auto; /* Thêm thanh cuộn nếu vượt quá chiều cao */
+    max-height: 200px;
+    /* Chiều cao tối đa */
+    overflow-y: auto;
+    /* Thêm thanh cuộn nếu vượt quá chiều cao */
     margin-top: 15px;
     padding: 10px;
     background-color: #fff;
@@ -557,7 +607,14 @@ tbody td {
 }
 
 /* Nút Close */
-.close-btn {
+
+.center-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-btn-modal {
     display: inline-block;
     margin-top: 20px;
     padding: 10px 15px;
@@ -573,6 +630,6 @@ tbody td {
     text-transform: uppercase;
 }
 
-.close-btn:hover {
+.close-btn-modal:hover {
     background-color: #d32f2f;
 }

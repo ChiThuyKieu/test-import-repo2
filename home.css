@@ -55,7 +55,7 @@ body {
 
 .menu li {
     padding: 0;
-    margin: 0;
+    margin: 0 5px;
 }
 
 .menu>li {

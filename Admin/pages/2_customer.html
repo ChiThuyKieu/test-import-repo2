@@ -31,10 +31,11 @@
     <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
     <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
     <link rel="stylesheet" href="/Admin/assest/styles/style_02_customer.css">
+    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
     <link rel="stylesheet" href="/Admin/assest/responsive/customer_responsive.css">
 </head>
 
-<body>
+<body>   
     <!-- Header Tablet & Mobile -->
     <div class="nav-small">
         <label for="menu-checkbox" class="toggle-menu">
@@ -87,15 +88,15 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
+                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                        <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
+                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <p>Statistic</p>
                     </button>
                 </div>
             </div>
@@ -142,15 +143,15 @@
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.html'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.html'">
+                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                        <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_order.html'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
+                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.html'">
+                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <p>Statistic</p>
                     </button>
                 </div>
             </div>
@@ -213,55 +214,11 @@
                     <option value="name-desc">Sort by: Name (Z-A)</option>
                     <option value="recent-orders">Sort by: Recent Orders</option>
                     <option value="total-orders">Sort by: Total Orders</option>
-                    <option value="registration-date">Sort by: Registration Date</option>
                 </select>
-                
+
                 <label class="add-btn" for="add-customer-show">New Customer</label>
-                <div class="show">
-                    <input type="checkbox" name="" id="add-customer-show" class="add-customer-show" hidden>
-                    <label for="add-customer-show" class="overlay-addCustomer"></label>
-                    <div class="add-customer">
-                        <h2>Add New Customer</h2>
-
-                        <!-- Customer Name -->
-                        <div class="add-customer__form-group">
-                            <label for="customer-name">Customer Name:</label>
-                            <input type="text" name="customer-name" id="customer-name" placeholder="Enter customer name"
-                                required>
-                        </div>
-
-                        <!-- Customer Email -->
-                        <div class="add-customer__form-group">
-                            <label for="customer-email">Email:</label>
-                            <input type="email" name="customer-email" id="customer-email"
-                                placeholder="Enter email address" required>
-                        </div>
-
-                        <!-- Customer Phone -->
-                        <div class="add-customer__form-group">
-                            <label for="customer-phone">Phone Number:</label>
-                            <input type="tel" name="customer-phone" id="customer-phone" placeholder="Enter phone number"
-                                required>
-                        </div>
-
-                        <!-- Customer Address -->
-                        <div class="add-customer__form-group">
-                            <label for="customer-address">Address:</label>
-                            <textarea name="customer-address" id="customer-address" placeholder="Enter address" rows="3"
-                                required></textarea>
-                        </div>
-
-                        <!-- Submit Button -->
-                        <div class="add-customer__form-group">
-                            <label for="add-customer-show" type="submit" class="add-customer__submit-btn">Add
-                                Customer</label>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
-            
             <div class="list-customer">
                 <div class="header-detail">
                     <input type="checkbox" class="header-item"></input>
@@ -612,11 +569,73 @@
                     </li>
                 </ul>
             </div>
+            <!-- pagination -->
+            <!-- <div class="center-pagination">
+                <div class="pagination">
+                    <a href="2_customer.html">&lt;</a>
+                    <a href="2_customer.html" class="active-page">1</a>
+                    <a href="sub_pages/page2_cus.html">2</a>
+                    <a href="sub_pages/page3_cus.html">3</a>
+                    <a href="sub_pages/page4_cus.html">4</a>
+                    <a href="sub_pages/page5_cus.html">5</a>
+                    <a href="sub_pages/page2_cus.html">></a>
+                </div>
+            </div> -->
+<!--------------------------------------------MODAL----------------------------------------------------------------->
+            <!-- add customer modal -->
+            <div class="show">
+                <input type="checkbox" name="" id="add-customer-show" class="add-customer-show" hidden>
+                <label for="add-customer-show" class="overlay-addCustomer"></label>
+                <div class="add-customer">
+                    <label for="add-customer-show" class="close-btn-modal">X</label>
+                    <h2>Add New Customer</h2>
+                    <!-- Customer Avt -->
+                    <div class="add-customer__form-group">
+                        <label for="upload-img">Customer avatar:</label>
+                        <input type="file" name="img" id="upload-img" accept="image/*">
+                    </div>
 
+                    <!-- Customer Name -->
+                    <div class="add-customer__form-group">
+                        <label for="customer-name">Customer Name:</label>
+                        <input type="text" name="customer-name" id="customer-name" placeholder="Enter customer name"
+                               required>
+                    </div>
+
+                    <!-- Customer Email -->
+                    <div class="add-customer__form-group">
+                        <label for="customer-email">Email:</label>
+                        <input type="email" name="customer-email" id="customer-email"
+                               placeholder="Enter email address" required>
+                    </div>
+
+                    <!-- Customer Phone -->
+                    <div class="add-customer__form-group">
+                        <label for="customer-phone">Phone Number:</label>
+                        <input type="tel" name="customer-phone" id="customer-phone" placeholder="Enter phone number"
+                               required>
+                    </div>
+
+                    <!-- Customer Address -->
+                    <div class="add-customer__form-group">
+                        <label for="customer-address">Address:</label>
+                        <textarea name="customer-address" id="customer-address" placeholder="Enter address" rows="3"
+                                  required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="add-customer__form-group">
+                        <label for="add-customer-show" type="submit" class="add-customer__submit-btn">Add
+                            Customer</label>
+                    </div>
+                </div>
+            </div>
+            <!-- show infor -->
             <div class="show">
                 <input class="select-items" type="checkbox" name="" id="select-items" hidden>
                 <label for="select-items" class="overlay-customer"></label>
                 <div class="detail-customer">
+                    <label for="select-items" class="close-btn-modal">X</label>
                     <h2>Customer Details</h2>
                     <div class="customer-info">
                         <p><strong>Name:</strong> Naruto Uzumaki</p>
@@ -634,6 +653,7 @@
                     </div>
                 </div>
             </div>
+
             <!-- Edit Modal -->
             <input class="edit-modal-toggle" type="checkbox" id="edit-modal" hidden>
             <div class="edit-modal">
@@ -646,18 +666,6 @@
                 </div>
             </div>
 
-            <!-- reomove pagination -->
-            <!-- <div class="center-pagination">
-                <div class="pagination">
-                    <a href="2_customer.html">&lt;</a>
-                    <a href="2_customer.html" class="active-page">1</a>
-                    <a href="sub_pages/page2_cus.html">2</a>
-                    <a href="sub_pages/page3_cus.html">3</a>
-                    <a href="sub_pages/page4_cus.html">4</a>
-                    <a href="sub_pages/page5_cus.html">5</a>
-                    <a href="sub_pages/page2_cus.html">></a>
-                </div>
-            </div> -->
             <!-- Warning Block Modal -->
             <input class="warning-block-toggle" type="checkbox" id="warning-block-modal" hidden>
             <div class="warning-block-modal">
@@ -667,10 +675,11 @@
                     <p>Are you sure you want to block this customer?</p>
                     <div class="modal-actions">
                         <label for="warning-block-modal" class="action-button cancel-btn">Cancel</label>
-                        <button class="action-button confirm-block-btn">Confirm</button>
+                        <label for="warning-block-modal" class="action-button confirm-block-btn">Confirm</label>
                     </div>
                 </div>
             </div>
+
             <!-- Notify Customer Modal -->
             <input class="message-notify-toggle" type="checkbox" id="message-notify" hidden>
             <div class="message-notify-modal">

@@ -1,0 +1,34 @@
+body {
+    background: #1e1e2f; /* Màu nền tùy chỉnh */
+    overflow: hidden; /* Ẩn mọi thứ vượt ngoài màn hình */
+    margin: 0; /* Loại bỏ viền mặc định */
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    /* color: white; */
+    color: #add8e6;
+    font-size: 1em;
+    animation: fall linear infinite, sway ease-in-out infinite;
+}
+
+/* Rơi xuống */
+@keyframes fall {
+    0% {
+        top: -10px;
+    }
+    100% {
+        top: 100vh; /* Xuống hết màn hình */
+    }
+}
+
+/* Lắc lư qua lại */
+@keyframes sway {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(20px); /* Lắc qua lại */
+    }
+}
