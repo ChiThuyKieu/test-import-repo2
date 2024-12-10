@@ -2,6 +2,33 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
+/* THEM CSS */
+body a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.bag_position:hover {
+    transform: scale(1.2);
+}
+
+.signin_button:hover {
+    transform: scale(1.2);
+}
+
+.user_position:hover {
+    transform: scale(1.2);
+}
+
+.each_box img:hover {
+    box-shadow: 0.5vw 0.5vw 0.5vw 0 rgba(0, 0, 0, 0.25);
+}
+
+.text_bottom p:hover {
+    text-decoration: underline;
+}
+
+/* KET THUC THEM CSS */
 .box_top {
     width: 100vw;
     height: 2.78vw;
@@ -320,25 +347,45 @@ body {
     font-weight: 700;
 }
 
+
+
 .option_size {
     display: flex;
-    margin: 0.69444vw 0 2.083333vw 0;
-    column-gap: 2.08333vw;
-    row-gap: 0.69444vw;
     flex-wrap: wrap;
+    gap: 0.69444vw;
+    margin-bottom: 2vw;
 }
 
 .box_size {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 5.555556vw;
     height: 2.777778vw;
     border-radius: 0.69444vw;
     box-shadow: inset 0 0 0 0.10416667vw #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-size: 1.1111vw;
     font-weight: 700;
+    background-color: white;
+    /* Màu nền mặc định */
+    color: black;
+    /* Màu chữ mặc định */
+    cursor: pointer;
+    transition: all 0.3s;
 }
+
+/* Khi radio button được chọn */
+.box_size input:checked+span {
+    background-color: black;
+    /* Nền khi được chọn */
+    color: white;
+    /* Màu chữ khi được chọn */
+    /* box-shadow: inset 0 0 0 0.10416667vw white; */
+    /* border-radius: 0.69444vw; */
+    /* padding: 0.2vw; */
+}
+
+
 
 .option_button {
     display: flex;
@@ -374,7 +421,27 @@ body {
     justify-content: center;
     align-items: center;
     margin-right: 1.597222vw;
+    cursor: pointer;
 }
+
+.added_button {
+    display: flex;
+    width: 13.194444vw;
+    height: 3.472222vw;
+    border-radius: 3.472222vw;
+    border: none;
+    background-color: #10c300;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1.597222vw;
+    cursor: pointer;
+    font-size: 1vw;
+}
+
+
+
 
 .title {
     position: absolute;
