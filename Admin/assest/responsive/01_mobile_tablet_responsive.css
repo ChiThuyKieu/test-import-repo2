@@ -9,6 +9,25 @@
     }
 }
 
+@media screen and (min-width: 992px) {
+    .button-16 img{
+        width: 1vw;
+        height: auto;
+    }
+
+    .button-16 p{
+        font-size: 1vw;
+    }
+
+    .grid-item-3{
+        font-size: 1.5vw;
+    }
+
+    .grid-item-4{
+        width: 50%;
+    }
+}
+
 /* Tablet & Mobile */
 @media screen and (max-width: 991px) {
     .container__sidebar {
