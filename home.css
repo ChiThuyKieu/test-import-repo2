@@ -2,6 +2,11 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
+body a {
+    text-decoration: none;
+    color: inherit;
+}
+
 .box_top {
     width: 100vw;
     height: 2.78vw;
@@ -145,6 +150,10 @@ body {
     right: 15.2083vw;
 }
 
+.bag_position:hover {
+    transform: scale(1.2);
+}
+
 .signin_button {
     width: 5.8461vw;
     height: 1.875vw;
@@ -162,6 +171,10 @@ body {
     position: absolute;
     top: 2.9vw;
     right: 6.25vw;
+}
+
+.signin_button:hover {
+    transform: scale(1.2);
 }
 
 .user_name {
@@ -184,6 +197,10 @@ body {
     position: absolute;
     top: 3.9583vw;
     right: 3.40278vw;
+}
+
+.user_position:hover {
+    transform: scale(1.2);
 }
 
 .option-mobile_position {
@@ -289,6 +306,7 @@ body {
     left: 0vw;
 }
 
+
 .each_box {
     display: flex;
     column-gap: 2.0833vw;
@@ -311,6 +329,10 @@ body {
 
 .each_box figure:focus {
     border: 0.13888vw solid #000;
+}
+
+.each_box img:hover {
+    box-shadow: 0.5vw 0.5vw 0.5vw 0 rgba(0, 0, 0, 0.25);
 }
 
 .each_box img {
@@ -448,6 +470,7 @@ body {
     align-items: center;
 }
 
+
 .box1 {
     top: 253.80556vw;
 }
@@ -466,6 +489,26 @@ body {
 
 .box5 {
     top: 278.68056vw;
+}
+
+.box1:hover {
+    background-color: rgba(163, 163, 163, 0.4);
+}
+
+.box2:hover {
+    background-color: rgba(163, 163, 163, 0.4);
+}
+
+.box3:hover {
+    background-color: rgba(163, 163, 163, 0.4);
+}
+
+.box4:hover {
+    background-color: rgba(163, 163, 163, 0.4);
+}
+
+.box5:hover {
+    background-color: rgba(163, 163, 163, 0.4);
 }
 
 
