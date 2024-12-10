@@ -1,7 +1,100 @@
 /* Reponsive */
+/* PC */
+@media screen and (min-width: 64.1em) {
+    .mobile-header {
+        display: none;
+    }
+}
 
 /* Mobile & Tablet: width <= 1024 */
 @media only screen and (max-width: 64em) {
+
+    /* -----------menu-drawer (by Minh Sang)------------- */
+    .menu-drawer {
+        position: fixed;
+        inset: 0 0 0 60%;
+        background: #fff;
+        z-index: 2;
+        transform: translateX(100%);
+        transition: 0.5s ease;
+        padding: 20px;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+        overflow-y: auto;
+    }
+
+    .menu-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s ease;
+    }
+
+    .menu-checkbox:checked~.menu-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-checkbox:checked~.menu-drawer {
+        transform: translateX(0%);
+    }
+
+    .menu-drawer img {
+        display: block;
+        max-width: 80%;
+        height: auto;
+        margin: 0 auto 20px;
+    }
+
+    .option {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .item {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .item a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease;
+    }
+
+    .item a:hover {
+        color: #007bff;
+    }
+
+    .item ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+    }
+
+    .item ul li {
+        font-size: 14px;
+        font-weight: normal;
+        padding: 5px 0;
+    }
+
+    .item ul li a {
+        text-decoration: none;
+        color: #555;
+        transition: color 0.3s ease;
+    }
+
+    .item ul li a:hover {
+        color: #007bff;
+    }
+
+    /* -----------------END menu-drawer-------------- */
     .box_top {
         width: 100vw;
         height: 5vw;
