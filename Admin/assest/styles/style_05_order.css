@@ -414,6 +414,13 @@ tbody td {
     background-color: #ffcc00;
     color: #fff;
 }
+.status-dropdown {
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
 
 .status.confirmed {
     background-color: #007bff;

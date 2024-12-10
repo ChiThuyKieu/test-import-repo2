@@ -208,7 +208,6 @@
                             <i class="fa-solid fa-filter"></i> Filter
                         </button>
                     </a>
-
                 </div>
                 <div class="container-order__items">
                     <table>
@@ -234,7 +233,57 @@
                                 <td>$65.00</td>
                                 <td>2024-12-01</td>
                                 <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
-                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <select class="status-dropdown">
+                                        <option value="pending" selected>Pending</option>
+                                        <option value="approved">Confirmed</option>
+                                        <option value="rejected">Delivered</option>
+                                        <option value="rejected">Cancelled</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="order-info">
+                                        <p><strong>Order #002</strong></p>
+                                        <small>Customer: Jane Smith</small>
+                                    </div>
+                                </td>
+                                <td>$120.00</td>
+                                <td>2024-12-02</td>
+                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
+                                <td>
+                                    <select class="status-dropdown">
+                                        <option value="pending" selected>Pending</option>
+                                        <option value="approved">Confirmed</option>
+                                        <option value="rejected">Delivered</option>
+                                        <option value="rejected">Cancelled</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="order-info">
+                                        <p><strong>Order #003</strong></p>
+                                        <small>Customer: Michael Brown</small>
+                                    </div>
+                                </td>
+                                <td>$90.00</td>
+                                <td>2024-12-03</td>
+                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
+                                <td><span class="status delivered">Delivered</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="order-info">
+                                        <p><strong>Order #004</strong></p>
+                                        <small>Customer: Sarah Lee</small>
+                                    </div>
+                                </td>
+                                <td>$75.00</td>
+                                <td>2024-12-04</td>
+                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
                             </tr>
                             <tr>
                                 <td>
@@ -274,20 +323,6 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <label for="detail-modal">
-                                        <div class="order-info">
-                                            <p><strong>Order #001</strong></p>
-                                            <small>Customer: John Doe</small>
-                                        </div>
-                                    </label>
-                                </td>
-                                <td>$65.00</td>
-                                <td>2024-12-01</td>
-                                <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>
                                     <div class="order-info">
                                         <p><strong>Order #002</strong></p>
                                         <small>Customer: Jane Smith</small>
@@ -321,70 +356,6 @@
                                 <td>2024-12-04</td>
                                 <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
                                 <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label for="detail-modal">
-                                        <div class="order-info">
-                                            <p><strong>Order #001</strong></p>
-                                            <small>Customer: John Doe</small>
-                                        </div>
-                                    </label>
-                                </td>
-                                <td>$65.00</td>
-                                <td>2024-12-01</td>
-                                <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #002</strong></p>
-                                        <small>Customer: Jane Smith</small>
-                                    </div>
-                                </td>
-                                <td>$120.00</td>
-                                <td>2024-12-02</td>
-                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #003</strong></p>
-                                        <small>Customer: Michael Brown</small>
-                                    </div>
-                                </td>
-                                <td>$90.00</td>
-                                <td>2024-12-03</td>
-                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
-                                <td><span class="status delivered">Delivered</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #004</strong></p>
-                                        <small>Customer: Sarah Lee</small>
-                                    </div>
-                                </td>
-                                <td>$75.00</td>
-                                <td>2024-12-04</td>
-                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label for="detail-modal">
-                                        <div class="order-info">
-                                            <p><strong>Order #001</strong></p>
-                                            <small>Customer: John Doe</small>
-                                        </div>
-                                    </label>
-                                </td>
-                                <td>$65.00</td>
-                                <td>2024-12-01</td>
-                                <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
-                                <td><span class="status pending">Pending</span></td>
                             </tr>
                             <tr>
                                 <td>
