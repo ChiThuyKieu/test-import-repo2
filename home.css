@@ -534,6 +534,10 @@ body a {
     top: 1.5vw;
 }
 
+.text_bottom p:hover {
+    text-decoration: underline;
+}
+
 .text_bottom span {
     font-size: 1.18056vw;
     color: #000;
