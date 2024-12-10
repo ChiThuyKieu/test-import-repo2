@@ -12,7 +12,6 @@
         rel="stylesheet">
 
 
-    //LINK ICON
     <script src="https://kit.fontawesome.com/644818b674.js" crossorigin="anonymous"></script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,11 +50,23 @@
                 <p>HSH STORE</p>
             </div>
             <div class="button_container">
-                <div class="button">PROFILE</div>
-                <div class="button">HISTORY ORDER</div>
-                <div class="button">PAYMENT METHOD</div>
-                <div class="button">ACCOUNT SETTING</div>
-                <div class="button_logout">LOG OUT</div>
+
+                <a href="../userpage(profile)/profile(NOEDIT).html">
+                    <div class="button">PROFILE</div>
+                </a>
+                <a href="../userpage(order-history)/order-history.html">
+                    <div class="button">HISTORY ORDER</div>
+                </a>
+                <a href="../userpage(payment-cards)/card1.html">
+                    <div class="button">PAYMENT METHOD</div>
+                </a>
+                <a href="../userpage(setting)/setting(NOEDIT).html">
+                    <div class="button">ACCOUNT SETTING</div>
+                </a>
+                <a href="/index.html">
+                    <div class="button_logout">LOG OUT</div>
+                </a>
+
             </div>
         </div>
 
@@ -64,38 +75,50 @@
         <div class="details">
             <div class="methods_container">
                 <div class="methods_table">
-                    <p>CARDS</p>
-                    <P>E-WALLETS</P>
-                    <P>BANK ACCOUNTS</P>
+                    <a href="../userpage(payment-cards)/card1.html">
+                        <p>CARDS</p>
+                    </a>
+                    <a href="../userpage(payment-wallets)/wallet1.html">
+                        <P>E-WALLETS</P>
+                    </a>
+                    <a href="../userpage(payment-banks)/bank1.html">
+                        <P>BANK ACCOUNTS</P>
+                    </a>
                 </div>
             </div>
             <div class="cards_and_infor">
                 <div class="cards">
-                    <div class="each_card">
-                        <div class="infor_card">
-                            <p>CURRENT BALANCE</p>
-                            <p>$ 5,000,000.9</p>
-                            <p>NGUYEN VAN A</p>
-                            <p>1234 4321 5678 8765</p>
+                    <a href="bank1.html">
+                        <div class="each_card">
+                            <div class="infor_card">
+                                <p>CURRENT BALANCE</p>
+                                <p>$ 5,000,000.9</p>
+                                <p>NGUYEN VAN A</p>
+                                <p>1234 4321 5678 8765</p>
+                            </div>
+                            <div class="logo_method">
+                                <img src="../IMG_VID/icon/bidv_logo.png" alt="icon">
+                            </div>
                         </div>
-                        <div class="logo_method">
-                            <img src="../IMG_VID/icon/bidv_logo.png" alt="icon">
-                        </div>
-                    </div>
+                    </a>
+
                     <!-- <div class="delete_card1">
                         <i class="fa-solid fa-trash"></i>
                     </div> -->
-                    <div class="each_card">
-                        <div class="infor_card">
-                            <p>CURRENT BALANCE</p>
-                            <p>$ 5,000,000.9</p>
-                            <p>NGUYEN VAN A</p>
-                            <p>1001 0123 4567 8910</p>
+                    <a href="bank2.html">
+                        <div class="each_card">
+                            <div class="infor_card">
+                                <p>CURRENT BALANCE</p>
+                                <p>$ 5,000,000.9</p>
+                                <p>NGUYEN VAN A</p>
+                                <p>1001 0123 4567 8910</p>
+                            </div>
+                            <div class="logo_method">
+                                <img src="../IMG_VID/icon/mbbank_logo.webp" alt="icon">
+                            </div>
                         </div>
-                        <div class="logo_method">
-                            <img src="../IMG_VID/icon/mbbank_logo.webp" alt="icon">
-                        </div>
-                    </div>
+                    </a>
+
                     <!-- <div class="delete_card2">
                         <i class="fa-solid fa-trash"></i>
                     </div> -->
@@ -105,12 +128,15 @@
                 </div>
                 <div class="infor">
                     <p>BANK NAME: </p>
-                    <input type="text" class="text_box" value="MP BANK" placeholder="back name">
+                    <input type="text" class="text_box" placeholder="back name">
                     <p>ACCOUNT NUMBER: </p>
-                    <input type="text" class="text_box" value="1001 0123 4567" placeholder="XXXX XXXX XXXX XXXX">
+                    <input type="text" class="text_box" placeholder="XXXX XXXX XXXX XXXX">
                     <p>NAME: </p>
-                    <input type="text" class="text_box" value="NGUYEN VAN A" placeholder="name">
-                    <div class="add_button">ADD NEW</div>
+                    <input type="text" class="text_box" placeholder="name">
+                    <a href="../userpage(verification)/verification.html">
+                        <div class="add_button">ADD NEW</div>
+                    </a>
+
                 </div>
             </div>
         </div>

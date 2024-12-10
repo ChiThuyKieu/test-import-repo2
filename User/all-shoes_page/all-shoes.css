@@ -2,6 +2,10 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
+body a {
+    text-decoration: none;
+    color: inherit;
+}
 .box_top {
     width: 100vw;
     height: 2.78vw;

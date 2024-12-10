@@ -2,6 +2,13 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
+
+/* THEM CSS */
+body a {
+    text-decoration: none;
+    color: inherit;
+}
+
 .box_top {
     width: 100vw;
     height: 2.78vw;
@@ -79,11 +86,11 @@ body {
     flex-direction: column;
     align-items: center;
 }
-
+/* 
 .button_container :nth-child(3) {
     box-shadow: inset 0 0 0 0.2vw black;
     border: #000;
-}
+} */
 
 .button {
     width: 100%;
@@ -99,6 +106,8 @@ body {
     font-size: 1.527778vw;
     font-weight: 700;
     cursor: pointer;
+    padding: 0 2vw;
+    box-sizing: border-box;
 }
 
 .button:hover {
@@ -120,6 +129,8 @@ body {
     align-items: center;
     font-size: 1.527778vw;
     cursor: pointer;
+    padding: 0 2vw;
+    box-sizing: border-box;
 }
 
 .button_logout:hover {
