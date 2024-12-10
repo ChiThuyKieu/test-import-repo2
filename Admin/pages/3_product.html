@@ -770,7 +770,8 @@
                     <!-- Product Price -->
                     <div class="add-product__form-group">
                         <label for="product-price">Price (USD):</label>
-                        <input type="number" min="0" name="price" id="product-price" placeholder="Enter product price" required>
+                        <input type="number" min="0" name="price" id="product-price" placeholder="Enter product price"
+                            required>
                     </div>
 
                     <!-- Product Size -->
@@ -791,7 +792,8 @@
 
                     <div class="add-product__form-group">
                         <label for="product-stock">Stock:</label>
-                        <input type="number" min="0" name="stock" id="product-stock" placeholder="Enter stock product" required>
+                        <input type="number" min="0" name="stock" id="product-stock" placeholder="Enter stock product"
+                            required>
                     </div>
 
                     <!-- Submit Button -->
@@ -810,6 +812,14 @@
                     <label for="product-modal" class="close-btn">X</label>
                     <h3>Edit Product: Nike Air Max</h3>
                     <form>
+                        <!-- Product Image -->
+                        <div class="add-product__form-group">
+                            <label for="upload-img"><div>
+                                <p style="display: inline-block;"> Product Image:</p>
+                                <button  class="delete-img-btn">Delete Image</button>
+                            </div></label>
+                            <input type="file" name="img" id="upload-img" accept="image/*">
+                        </div>
                         <label>
                             Product Name:
                             <input type="text" value="Nike Air Max">
