@@ -1,5 +1,5 @@
 <?php 
-session_start(); // để sử dụng $_SESSION
+session_start();
 include 'includes/connect.php';
 
 if (isset($_POST['login'])) {
@@ -15,17 +15,17 @@ if (isset($_POST['login'])) {
         $admin = $result->fetch_assoc();
 
         if ($admin['status'] === 'locked') {
-            echo "Admin bị khóa tài khoản rồi cưng ơi, bái bai!";
+            echo "<h1 style='font-size: 200px; color: red; text-align: center;'>Tài khoản admin này đã bị khóa!</h1>";
         } elseif (password_verify($password, $admin['password'])) {
             $_SESSION['admin_id'] = $admin['id'];
             $_SESSION['admin_name'] = $admin['name'];
-            header('Location: pages/1_overview.php');
+            header('Location: pages/2_customer.php');
             exit();
         } else {
-            echo "Sai password rồi bạn ơi!";
+            echo "<h1 style='font-size: 200px; color: red; text-align: center;'>SAI PASSWORD!!!</h1>";
         }
     } else {
-        echo "Tài khoản admin này không tồn tại trong cơ sở dữ liệu!";
+        echo "<h1 style='font-size: 200px; color: red; text-align: center;'>Tài khoản admin này không tồn tại trong cơ sở dữ liệu!</h1>";
     }
 }
 ?>

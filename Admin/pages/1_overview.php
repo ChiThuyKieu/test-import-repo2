@@ -37,29 +37,11 @@
 </head>
 
 <body>
-    <!-- <div id="snow-container"></div>
-
-    <script>
-        const snowContainer = document.getElementById("snow-container");
-        const snowflakeCount = 50; // Số lượng bông tuyết
-
-        for (let i = 0; i < snowflakeCount; i++) {
-            const snowflake = document.createElement("div");
-            snowflake.className = "snowflake";
-            snowflake.textContent = "🖕"; // Biểu tượng tuyết
-            snowflake.style.left = Math.random() * 100 + "vw"; // Vị trí ngang ngẫu nhiên
-            snowflake.style.animationDuration = Math.random() * 5 + 3 + "s"; // Thời gian rơi
-            snowflake.style.animationDelay = Math.random() * 5 + "s"; // Độ trễ
-            snowflake.style.fontSize = Math.random() * 20 + 10 + "px"; // Kích thước
-            snowContainer.appendChild(snowflake);
-        }
-    </script> -->
-
     <!-- Header Tablet & Mobile -->
     <div class="nav-small">
         <label for="menu-checkbox" class="toggle-menu">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 448 512"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                 <path fill="currentColor"
                     d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
             </svg>
@@ -229,14 +211,42 @@
                     <iframe title="Revenue Growth (USD)" aria-label="Grouped Columns" id="datawrapper-chart-85HsH"
                         src="https://datawrapper.dwcdn.net/85HsH/6/" scrolling="no" frameborder="0"
                         style="width: 0; min-width: 100%; border: none;" height="400" data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    <script type="text/javascript">
+                    ! function() {
+                        "use strict";
+                        window.addEventListener("message", (function(a) {
+                            if (void 0 !== a.data["datawrapper-height"]) {
+                                var e = document.querySelectorAll("iframe");
+                                for (var t in a.data["datawrapper-height"])
+                                    for (var r = 0; r < e.length; r++)
+                                        if (e[r].contentWindow === a.source) {
+                                            var i = a.data["datawrapper-height"][t] + "px";
+                                            e[r].style.height = i
+                                        }
+                            }
+                        }))
+                    }();
                     </script>
                 </div>
                 <div class="chart__items-3">
                     <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
                         src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
                         style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    <script type="text/javascript">
+                    ! function() {
+                        "use strict";
+                        window.addEventListener("message", (function(a) {
+                            if (void 0 !== a.data["datawrapper-height"]) {
+                                var e = document.querySelectorAll("iframe");
+                                for (var t in a.data["datawrapper-height"])
+                                    for (var r = 0; r < e.length; r++)
+                                        if (e[r].contentWindow === a.source) {
+                                            var i = a.data["datawrapper-height"][t] + "px";
+                                            e[r].style.height = i
+                                        }
+                            }
+                        }))
+                    }();
                     </script>
                 </div>
                 <div class="chart__items-2">
@@ -244,7 +254,21 @@
                         src="https://datawrapper.dwcdn.net/vDFBP/2/" scrolling="no" frameborder="0"
                         style="width: 0; min-width: 100% !important; border: none;" height="553"
                         data-external="1"></iframe>
-                    <script type="text/javascript">!function () { "use strict"; window.addEventListener("message", (function (a) { if (void 0 !== a.data["datawrapper-height"]) { var e = document.querySelectorAll("iframe"); for (var t in a.data["datawrapper-height"]) for (var r = 0; r < e.length; r++)if (e[r].contentWindow === a.source) { var i = a.data["datawrapper-height"][t] + "px"; e[r].style.height = i } } })) }();
+                    <script type="text/javascript">
+                    ! function() {
+                        "use strict";
+                        window.addEventListener("message", (function(a) {
+                            if (void 0 !== a.data["datawrapper-height"]) {
+                                var e = document.querySelectorAll("iframe");
+                                for (var t in a.data["datawrapper-height"])
+                                    for (var r = 0; r < e.length; r++)
+                                        if (e[r].contentWindow === a.source) {
+                                            var i = a.data["datawrapper-height"][t] + "px";
+                                            e[r].style.height = i
+                                        }
+                            }
+                        }))
+                    }();
                     </script>
                 </div>
                 <div class="chart__items-4">
