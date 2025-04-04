@@ -191,15 +191,14 @@
             <div class="list-customer">
                 <?php
                         include '../includes/connect.php';
-                        $stmt = $conn->prepare("SELECT * FROM customers");
-                        $stmt->execute();
-                        $result = $stmt->get_result();
+                        $result = $conn->query('SELECT * FROM customers');
                         echo '<table>
                                 <tr>
                                     <th>id</th>
                                     <th>first name</th>
                                     <th>last name</th>
                                     <th>phone</th>
+                                    <th>status</th>
                                 </tr>';
                         if($result->num_rows > 0) {
                             while($row = $result->fetch_assoc()) {
@@ -208,20 +207,54 @@
                                         <td>'.$row['first_name'].'</td>
                                         <td>'.$row['last_name'].'</td>
                                         <td>'.$row['phone'].'</td>
+                                        <td>'.$row['status'].'</td>
+                                        <td> 
+                                            <button type="submit" name="edit-customer" class="modal-edit-customer"
+                                                data-id="' . $row['id'] . '" 
+                                                data-firstname="' . $row['first_name'] . '" 
+                                                data-lastname="' . $row['last_name'] . '" 
+                                                data-phone="' . $row['phone'] . '"
+                                                data-status="' . $row['status'] .'">
+                                                Edit
+                                            </button>
+                                        </td>
                                     </tr>';
                             }
                         }   else {
                             echo '<tr><td colspan="4">No customers found</td></tr>';
                         }
+
+                        if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit-customer'])) {
+                            include '../includes/connect.php';
+                        
+                            $firstName = $_POST['first_name'];
+                            $lastName = $_POST['last_name'];
+                            $phone = $_POST['phone'];
+                            $customer_id = $_POST['customer_id'];
+                            $status = $_POST['status'];
+                        
+                            $stmt = $conn->prepare('UPDATE customers SET first_name = ?, last_name = ?, phone = ?, status = ? WHERE id = ?');
+                            $stmt->bind_param('sssss', $firstName, $lastName, $phone, $status, $customer_id);
+                        
+                            if ($stmt->execute()) {
+                                echo '<script>
+                                        window.location.href = window.location.href;
+                                      </script>';
+                            } else {
+                                echo "Error: " . $stmt->error;
+                            }
+                        }
+                        
                     ?>
                 </table>
             </div>
+
             <!-- modal -->
             <!-- Add Customer Modal -->
-            <div class="modal">
+            <div class="modal-add">
                 <div class="modal__add-customer">
                     <h2 class="title-modal">Add Customer</h2>
-                    <span class="close-btn">x</span>
+                    <span class="close-btn-add">x</span>
                     <form action="" method="POST" class="add-customer-form">
                         <label for="first-name">First Name</label>
                         <input type="text" name="first-name" id="first-name" required>
@@ -235,16 +268,44 @@
                     </form>
                     <?php
                         include '../includes/connect.php';
-                        if(isset($_POST['add-customer'])){
+                        if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add-customer'])){
                             $stmt = $conn->prepare('INSERT INTO customers (first_name, last_name, phone) VALUES (?, ?, ?)');
-                            $stmt->bind_param('sss', $firstName, $lastName, $phone);
                             $firstName = $_POST['first-name'];
                             $lastName = $_POST['last-name'];
                             $phone = $_POST['phone'];
-                            if($stmt->execute()) echo "Customer added successfully!";
-                            else echo "error" . $stmt.error;
+                            $stmt->bind_param('sss', $firstName, $lastName, $phone);
+                            if ($stmt->execute()) {
+                                echo '<script>
+                                        // Sử dụng JavaScript để reload trang, vì dùng header sẽ bỏ qua script bên dưới
+                                        window.location.href = window.location.href;
+                                    </script>';
+                            } else {
+                                echo "Error: " . $stmt->error;
+                            }
                         }
                     ?>
+                </div>
+            </div>
+            <!-- edit customer -->
+            <div class="modal-edit">
+                <div class="modal__edit-customer">
+                    <h2>Edit Customer</h2>
+                    <span class="close-btn-edit">x</span>
+                    <form action='' method="POST" class="edit-customer-form">
+                        <input type="text" name="customer_id" id="edit-id" hidden>
+                        <label>First Name:</label>
+                        <input type="text" name="first_name" id="edit-firstname" required>
+                        <label>Last Name:</label>
+                        <input type="text" name="last_name" id="edit-lastname" required>
+                        <label>Phone:</label>
+                        <input type="tel" name="phone" id="edit-phone" required>
+                        <label>Status</label>
+                        <select name="status" id="edit-status">
+                            <option value="active">Active</option>
+                            <option value="block">Block</option>
+                        </select>
+                        <button type="submit" name="edit-customer">Cập nhật</button>
+                    </form>
                 </div>
             </div>
         </div>
