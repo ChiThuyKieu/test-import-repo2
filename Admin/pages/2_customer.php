@@ -165,8 +165,8 @@
                     <li>
                         <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <ul>
-                            <li></li>
+                        <ul class="account-menu--group-redirect">
+                            <li><a href="#!">Detail</a></li>
                             <li>
                                 <form action="" method="post">
                                     <button name="log-out">log out</button>
@@ -186,33 +186,35 @@
         </div>
         <div class="container__content">
             <div class="toolbar">
+                <h1>Customer Manager</h1>
                 <button id="modal-add-customer">Add Customer</button>
             </div>
             <div class="list-customer">
                 <?php
                         include '../includes/connect.php';
                         $result = $conn->query('SELECT * FROM customers');
-                        echo '<table>
+                        echo '<table class="table-customer">
                                 <tr>
-                                    <th>id</th>
-                                    <th>first name</th>
+                                    <th>ID</th>
                                     <th>last name</th>
-                                    <th>phone</th>
-                                    <th>status</th>
+                                    <th>First name</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>';
                         if($result->num_rows > 0) {
                             while($row = $result->fetch_assoc()) {
                                 echo '<tr>
                                         <td>'.$row['id'].'</td>
-                                        <td>'.$row['first_name'].'</td>
                                         <td>'.$row['last_name'].'</td>
+                                        <td>'.$row['first_name'].'</td>
                                         <td>'.$row['phone'].'</td>
                                         <td>'.$row['status'].'</td>
                                         <td> 
                                             <button type="submit" name="edit-customer" class="modal-edit-customer"
                                                 data-id="' . $row['id'] . '" 
-                                                data-firstname="' . $row['first_name'] . '" 
                                                 data-lastname="' . $row['last_name'] . '" 
+                                                data-firstname="' . $row['first_name'] . '" 
                                                 data-phone="' . $row['phone'] . '"
                                                 data-status="' . $row['status'] .'">
                                                 Edit
@@ -304,7 +306,7 @@
                             <option value="active">Active</option>
                             <option value="block">Block</option>
                         </select>
-                        <button type="submit" name="edit-customer">Cập nhật</button>
+                        <button type="submit" name="edit-customer">Update</button>
                     </form>
                 </div>
             </div>
