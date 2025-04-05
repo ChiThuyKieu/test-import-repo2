@@ -1,0 +1,404 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'JetBrains Mono';
+    font-size: 62.5%;
+}
+
+body {
+    font-size: 1.6rem;
+}
+
+/* =========scrollbar tik tok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ========= container =========== */
+.Container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========side bar=========== */
+.container__sidebar {
+    position: fixed;
+    height: 100%;
+    /* flex container */
+    flex-grow: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-basis: 0;
+    width: 12%;
+    background-color: #fff;
+    padding: 2vh 1rem;
+    background: #edeeef;
+}
+
+/* ----logo------ */
+.sidebar__logo {
+    margin-bottom: 10vh;
+}
+
+.sidebar__logo img {
+    width: 2.5em;
+}
+
+.sidebar__logo a {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.sidebar__logo p {
+    display: inline-block;
+    /* white-space: nowrap; */
+    font-size: 1em;
+}
+
+/* -------option-------- */
+.sidebar__option {
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.itemTab {
+    margin-bottom: 25px;
+}
+
+.sidebar__option .itemTab:nth-child(2) .button-16 {
+    background-color: #4f7093;
+    color: #fff;
+}
+
+.button-16 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 5vh;
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.button-16 img {
+    width: 3vh;
+    height: 3vh;
+    flex-shrink: 0;
+    margin: 0 1.5vw 0 0.2vw;
+}
+
+.button-16 p {
+    flex-grow: 1;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 1.2em;
+}
+
+.sidebar__option {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.itemTab {
+    width: 95%;
+    /* Đảm bảo item con chiếm toàn bộ chiều rộng */
+}
+
+/* -------account------- */
+.sidebar__account {
+    flex-grow: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3vh;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.account-menu {
+    position: relative;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.account-menu img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #4facfe;
+    margin-bottom: 10px;
+}
+
+.account-menu p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.account-menu--group-redirect {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding-left: 0;
+    margin: 0;
+}
+
+.account-menu--group-redirect a {
+    text-decoration: none;
+    color: #4facfe;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.account-menu--group-redirect a:hover {
+    background-color: #e6f4ff;
+    color: #10375c;
+}
+
+.account-menu--group-redirect form button {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.account-menu--group-redirect form button:hover {
+    background-color: #e60000;
+}
+
+
+/* ==========content=========== */
+.container__content {
+    overflow: auto;
+    margin-left: 12%;
+    flex-grow: 9;
+    flex-basis: 0;
+    background: #f7fbff;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    gap: 1em;
+}
+
+.detail>.detail__items {
+    border-radius: 4px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background: #f6f6f6;
+}
+
+#modal-add-customer {
+    display: flex;
+    margin: 10px 80px 10px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #838383;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#modal-add-customer:hover {
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+.toolbar h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    margin-left: 30px;
+    color: #10375c;
+
+}
+
+/* ======== table customer ======= */
+.list-customer {
+    padding: 0 10px 0 30px;
+}
+
+.table-customer {
+    width: 100%;
+    text-align: center;
+}
+
+.list-customer th,
+.list-customer td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.list-customer th {
+    background-color: #f6f6f6;
+}
+
+.list-customer tr:hover {
+    background-color: #f1f1f1;
+}
+
+.list-customer button {
+    /* padding: 6px 12px;
+    background-color: #2e80ce;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px; */
+    width: 70px;
+    height: 20px;
+    border-radius: 5px;
+    /* font-size: 15px; */
+    font-family: inherit;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    /* z-index: 1; */
+    box-shadow: 4px 4px 8px #c5c5c5,
+        -4px -4px 8px #ffffff;
+}
+
+.list-customer button:hover {
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+/* ======== modal ========*/
+/* modal-add-customers */
+/* Modal Container */
+.modal-add,
+.modal-edit {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Modal Content */
+.modal-add .modal__add-customer,
+.modal-edit .modal__edit-customer {
+    position: relative;
+    background-color: white;
+    margin: auto auto;
+    padding: 20px;
+    border-radius: 5px;
+    width: 50%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Title */
+.modal-add h2.title-modal,
+.modal-edit h2.title-modal,
+h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+/* Labels */
+.modal-add label,
+.modal-edit label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Inputs, Selects, Buttons */
+.modal-add input,
+.modal-add select,
+.modal-add button,
+.modal-edit input,
+.modal-edit select,
+.modal-edit button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Button Styles */
+.modal-add button,
+.modal-edit button {
+    background-color: #838383;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 4px;
+}
+
+.modal-add button:hover,
+.modal-edit button:hover {
+    opacity: 0.9;
+}
+
+/* Close Button for Modal */
+.modal-add .close-btn-add,
+.modal-edit .close-btn-edit {
+    position: absolute;
+    top: 0px;
+    right: 20px;
+    font-size: 24px;
+    padding: 20px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.modal-add .close-btn-add:hover,
+.modal-edit .close-btn-edit:hover {
+    color: #000;
+}

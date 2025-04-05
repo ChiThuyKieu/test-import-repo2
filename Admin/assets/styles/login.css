@@ -1,0 +1,147 @@
+/* Cài đặt chung */
+*{
+    box-sizing: border-box;
+}
+html {
+    font-family: 'JetBrains Mono';
+}
+
+/* Block: split */
+.split {
+    display: flex;
+    height: 100vh;
+}
+
+.split__left {
+    flex-grow: 1;
+    /* background-color: #FFDEE9;
+    background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%); */
+    background-color: #3C5CFF;
+    position: relative;
+    overflow: hidden; /* Giới hạn nội dung trong vùng phần tử */
+}
+
+/* Vị trí của từng hình ảnh */
+.shoe1 {
+    top: 15%; left: 30%;
+}
+
+.shoe2 {
+    top: 30%; left: 70%;
+}
+
+.shoe3 {
+    top: 50%; left: 40%;
+}
+
+.shoe4 {
+    top: 70%; left: 75%;
+}
+
+.shoe5 {
+    top: 80%; left: 25%;
+}
+
+/* tablet and mobile */
+@media screen and (max-width: 768px){
+    .split__left {
+        display: none;
+    }
+}
+
+
+
+.split__right {
+    flex-grow: 1;
+    background-color: #FFF;
+    /* background-image: url(../images/login_page/bg_right.jpg); */
+}
+
+.split__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Block: split__title */
+.split__title {
+    /* dựa trên mặc định của body 16px */
+    font-size: 2em;
+    padding: 10px;
+    color: #000;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Block: form */
+.form__input-box {
+    position: relative;
+    width: 300px;
+    margin-bottom: 20px;
+}
+
+.form__input {
+    width: 100%;
+    border: 2px solid #00d4ff;
+    /* outline với background này
+    giúp không đổi màu border khi bấm vào */
+    outline: none;
+    background: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 1.2em;
+    margin: 5px;
+}
+
+.form__label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1em;
+    transition: 0.4s;
+    user-select: none;
+    /* Ngăn chọn văn bản */
+    pointer-events: none;
+    /* Bấm xuyên qua */
+    visibility: visible;
+    /* Đảm bảo thẻ vẫn hiển thị */
+}
+
+/* focus: bấm vào thì di chuyển, valid: giữ vị trí nổi  */
+.form__input:focus ~ .form__label,
+.form__input:valid ~ .form__label {
+    transform: translateX(-13px) translateY(-35px);
+    font-size: 1em;
+}
+
+/* Button */
+.form__button {
+    width: 100%;
+    background: dodgerblue;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.form__button:hover {
+    background: linear-gradient(45deg, greenyellow, dodgerblue);
+}
+
+.shoe {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    border-radius: 20%; /* Bo góc hình ảnh */
+    object-fit: cover; /* Đảm bảo hình ảnh vừa khít trong khung */
+    transform: translate(-50%, -50%); /* Canh chỉnh ảnh dựa trên tâm */
+}
+
+.remember-forgot{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}

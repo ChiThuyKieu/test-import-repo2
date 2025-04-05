@@ -1,0 +1,235 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'JetBrains Mono';
+    font-size: 62.5%;
+}
+
+body {
+    font-size: 1.6rem;
+}
+
+/* =========scrollbar tiktok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* =========container=========== */
+.Container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========side bar=========== */
+.container__sidebar {
+    position: fixed;
+    height: 100%;
+    /* flex container */
+    flex-grow: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-basis: 0;
+    width: 12%;
+    background-color: #fff;
+    padding: 2vh 1rem;
+    background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
+}
+
+/* ----logo------ */
+.sidebar__logo {
+    margin-bottom: 10vh;
+}
+
+.sidebar__logo img {
+    width: 2.5em;
+}
+
+.sidebar__logo a {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.sidebar__logo p {
+    display: inline-block;
+    /* white-space: nowrap; */
+    font-size: 1em;
+}
+
+/* -------option-------- */
+.sidebar__option {
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.itemTab {
+    margin-bottom: 25px;
+}
+
+.sidebar__option .itemTab:nth-child(3) .button-16 {
+    background-color: #26415E;
+    color: #fff;
+}
+
+.button-16 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 5vh;
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.button-16 img {
+    width: 3vh;
+    height: 3vh;
+    flex-shrink: 0;
+    margin: 0 1.5vw 0 0.2vw;
+}
+
+.button-16 p {
+    flex-grow: 1;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 1.2em;
+}
+
+.sidebar__option {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.itemTab {
+    width: 95%;
+    /* Đảm bảo item con chiếm toàn bộ chiều rộng */
+}
+
+/* -------account------- */
+.sidebar__account {
+    flex-grow: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3vh;
+}
+
+.account-menu {
+    position: relative;
+}
+
+.account-menu img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4facfe;
+}
+
+.account-menu a {
+    color: black;
+    text-decoration: none;
+}
+
+.account-sub-menu {
+    position: absolute;
+    top: 0em;
+    left: 6em;
+    display: none;
+    padding: 0 1em 0 4em;
+    background-color: #FFDEE9;
+    background-image: linear-gradient(90deg, #FFDEE9 0%, #B5FFFC 100%);
+
+    border-radius: 10%;
+}
+
+.account-menu li:hover>.account-sub-menu {
+    display: block;
+}
+
+.account-sub-menu li {
+    margin: 1em 0;
+}
+
+.account-sub-menu li:hover {
+    padding: 3px;
+    border-radius: 20px;
+    text-wrap: nowrap;
+    background-color: #FF9A8B;
+    background-image: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+}
+
+/* ==========content=========== */
+.container__content {
+    overflow: auto;
+    margin-left: 12%;
+    flex-grow: 9;
+    flex-basis: 0;
+    background: #f6f6f6;
+    display: flex;
+    justify-content: center;
+}
+
+/* product list */
+.product {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.product a {
+    text-decoration: none;
+    color: #000;
+}
+
+.product .item-product {
+    width: 20%;
+    padding: 14 px;
+}
+
+.product article {
+    background: #fff;
+    padding: 16px;
+}
+
+.product-id,
+.product-name,
+.product-price {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 150%;
+    margin: 10px 0;
+}
+
+.product .img_item {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

@@ -1,0 +1,171 @@
+/* Tablet & Mobile */
+@media screen and (max-width: 991px) {
+
+    /* ===========content_4 block========= */
+    .detail {
+        margin: 0;
+        flex-wrap: wrap;
+    }
+
+    .detail>.detail__items {
+        flex: 0 0 calc(50% - 10px);
+    }
+
+    .detail__items {
+        margin: 1vh 0;
+    }
+
+    .detail__items .grid-item-1 {
+        width: clamp(16px, 50%, 26px);
+    }
+
+    .detail__items .grid-item-4 {
+        width: clamp(16px, 50%, 26px);
+    }
+
+    /* ===========Chart=========== */
+    .chart {
+        margin: 1em 0.5em 0 0.5em;
+        display: grid;
+        grid-template-areas:
+            "chart-1"
+            "chart-2"
+            "chart-3"
+            "chart-4";
+        /* cho 4 ô đều nhau */
+        grid-template-columns: 1fr;
+        grid-template-rows: 0fr repeat(3, 0fr);
+        gap: 1vw;
+    }
+}
+
+/* Tablet */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .list-customer {
+        font-size: 0.8em;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+
+    /* ===========content_4 block========= */
+    .detail {
+        margin: 0;
+        gap: 0.5em;
+    }
+
+    .detail__items {
+        flex: 1;
+        margin: 1vh 0;
+        padding: 0;
+    }
+
+    .detail__items .grid-item-1 {
+        width: clamp(20px, 45%, 35px);
+    }
+
+    .detail__items .grid-item-2 {
+        font-size: 0.7em;
+    }
+
+    .detail__items .grid-item-3 {
+        font-size: 16px;
+    }
+
+    .detail__items .grid-item-5 {
+        font-size: 0.8em;
+    }
+
+    .detail__items .grid-item-4 {
+        width: clamp(15px, 70%, 25px);
+    }
+
+    /* --------------tool bar-------------- */
+    .toolbar {
+        position: static;
+        margin: 0 0 0.3em 5px;
+    }
+
+    /* ---------------header--------------- */
+    .header-detail {
+        grid-template-columns: 0fr 1fr 1fr;
+        align-items: center;
+        color: #fff;
+        font-weight: bold;
+        border-bottom: 2px solid #ccc;
+    }
+
+    .header-detail .header-item:nth-child(3),
+    .header-detail .header-item:nth-child(5),
+    .header-detail .header-item:nth-child(6) {
+        display: none;
+    }
+
+    /* --------------List----------------- */
+    .list-customer {
+        margin: 0 0 0 5px;
+    }
+
+    .items__detail {
+        grid-template-areas:
+            "check name phone";
+        grid-template-columns: 0fr 1fr 1fr;
+        padding: 0.8em;
+        background-color: #fff;
+        border-radius: 14px;
+        margin: 0.5em;
+        font-size: 0.8em;
+    }
+
+    .items__detail :nth-child(1) {
+        grid-area: check;
+        margin-left: 0.5em;
+    }
+
+    .items__detail :nth-child(2) {
+        display: none;
+    }
+
+    .items__detail :nth-child(3) {
+        grid-area: name;
+        margin-left: 2em;
+    }
+
+    .items__detail :nth-child(4) {
+        display: none;
+    }
+
+    .items__detail :nth-child(5) {
+        grid-area: phone;
+    }
+
+    .items__detail :nth-child(6) {
+        display: none;
+    }
+
+    .items__detail :nth-child(7) {
+        display: none;
+    }
+
+    /* -----------select-------------- */
+    .detail-customer {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .customer-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .action-button {
+        /* Chiếm toàn bộ chiều rộng */
+        flex: 1 1 100%;
+    }
+
+    /* ------------- modal add customer --------------*/
+    .add-customer {
+        inset: 7%;
+    }
+}
