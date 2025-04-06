@@ -313,7 +313,7 @@
     </div>
 
     <!-- script -->
-    <script src="../script/customer.js"></script>
+    <script src="../assets/script/customer.js"></script>
 </body>
 
 </html>

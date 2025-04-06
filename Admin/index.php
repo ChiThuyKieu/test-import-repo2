@@ -30,42 +30,33 @@
 </head>
 
 <body>
-    <div class="split">
-        <div class="split__left">
-            <img src="assets/images/login_page/login1.png" alt="Image 1" class="shoe shoe1">
-            <img src="assets/images/login_page/login2.png" alt="Image 2" class="shoe shoe2">
-            <img src="assets/images/login_page/login3.png" alt="Image 3" class="shoe shoe3">
-            <img src="assets/images/login_page/login4.png" alt="Image 4" class="shoe shoe4">
-            <img src="assets/images/login_page/login5.png" alt="Image 5" class="shoe shoe5">
-        </div>
-
-        <div class="split__right">
-            <div class="split__center">
-                <img class="split__icon" src="assets/images/login_page/login_admin_icon.png" />
-                <h1 class="split__title">Hello Admin!</h1>
-                <form class="form" method="post" action="includes/login.php">
-                    <div class="form__input-box">
-                        <input id="username" class="form__input" type="text" required autocomplete="off" name="name" />
-                        <span class="form__label">Name</span>
+    <div class="login-container">
+        <div class="login-center">
+            <img class="login-icon" src="assets/images/login_page/login_admin_icon.png" alt="Admin icon" />
+            <h1 class="login-title">Hello Admin!</h1>
+            <form class="form" method="post" action="includes/login.php">
+                <div class="form__input-box">
+                    <input id="username" class="form__input" type="text" required autocomplete="off" name="name"
+                        placeholder=" " />
+                    <span class="form__label">Name</span>
+                </div>
+                <div class="form__input-box">
+                    <input id="password" class="form__input" type="password" required name="password" placeholder=" " />
+                    <span class="form__label">Password</span>
+                </div>
+                <div class="remember-forgot">
+                    <div class="remember">
+                        <input type="checkbox" name="remember" id="remember">
+                        <label for="remember">Remember me</label>
                     </div>
-                    <div class="form__input-box">
-                        <input id="password" class="form__input" type="password" required name="password" />
-                        <span class="form__label">Password</span>
+                    <div class="forgot">
+                        <a href="#!">Forgot password</a>
                     </div>
-                    <div class="remember-forgot">
-                        <div class="remember">
-                            <input type="checkbox" name="remember" id="remember">
-                            <label for="remember">Remember me</label>
-                        </div>
-                        <div class="forgot">
-                            <a href="#!">Forgot password</a>
-                        </div>
-                    </div>
-                    <div class="form__input-box">
-                        <input class="form__button" type="submit" name="login" value="Log in" />
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="form__input-box">
+                    <input class="form__button" type="submit" name="login" value="Log in" />
+                </div>
+            </form>
         </div>
     </div>
 </body>

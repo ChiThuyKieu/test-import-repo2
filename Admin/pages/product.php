@@ -163,9 +163,20 @@
                     <li>
                         <img src="/admin/assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages//1_1_profile.html">Profile</a></li>
-                            <li><a href="/admin/index.html">Log out</a></li>
+                        <ul class="account-menu--group-redirect">
+                            <li><a href="#!">Detail</a></li>
+                            <li>
+                                <form action="" method="post">
+                                    <button name="log-out">log out</button>
+                                </form>
+                                <?php
+                                    if(isset($_POST['log-out'])) {
+                                            session_destroy();
+                                            echo '<script>window.location.href = "../index.php";</script>';
+                                            exit();
+                                        }
+                                    ?>
+                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -174,6 +185,8 @@
         <div class="container__content">
             <div class="container-product">
                 <div class="toolbar">
+                    <h1>Product Manager</h1>
+                    <button id="modal-add-product-btn">Add Product</button>
                 </div>
                 <!-- product list -->
                 <div class="product">
@@ -213,18 +226,21 @@
                                 );
                                 $thumb_row = $thumb->fetch_assoc();
                                 if($thumb->num_rows > 0) $img_url = '../../assets/shoes-img/' . $thumb_row['image_url'];
-                                else $img_url = '../../assets/shoes-img/default-image.webp';
+                                else $img_url = '../../assets/default-image.webp';
                                 echo '
                                 <div class="item-product">
-                                    <a href="#!">
+                                    <a href="sub-page/detail-product.php?id='. $row['id'] .' ">
                                         <article>
                                             <img src="' . $img_url .'" alt="thumb" class="img_item">
                                             <p class="product-id">' . $row['id'] . '</p>
                                             <p class="product-name">' . $row['name'] . '</p>
-                                            <p class="product-price">' . $row['price'] . '</p>
+                                            <p class="product-price">' . $row['price'] . '$</p>
                                         </article>
                                     </a>
-                                    
+                                    <div class="action">
+                                        <button class="modal-edit-product-btn">Edit</button>
+                                        <button class="modal-delete-product-btn">Delete</button=>
+                                    </div>
                                 </div>
                                 ';
                             }
@@ -236,6 +252,138 @@
             </div>
         </div>
     </div>
+
+    <!-- modal -->
+    <!-- add product modal -->
+    <!-- Add Product Modal -->
+    <div class="modal modal-add-product">
+        <div class="modal-content modal__add-product">
+            <h2 class="title">Add Product</h2>
+            <span class="close-btn close-btn-add">x</span>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="price" required><br>
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" required><br>
+
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <?php
+                    include '../includes/connect.php';
+                    $categories_db = $conn->query('select * from categories');
+                    if($categories_db->num_rows > 0){
+                        while($row = $categories_db->fetch_assoc()){
+                            echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
+                        }
+                    } else {
+                        echo '<option value="not-found-category">Not found category</option>';
+                    }
+                ?>
+            </select><br>
+
+            <label for="brand">Brand:</label>
+            <input type="text" id="brand" name="brand"><br>
+
+            <label for="color">Color:</label>
+            <input type="text" id="color" name="color"><br>
+
+            <label for="discount_price">Discount Price:</label>
+            <input type="number" id="discount_price" name="discount_price"><br>
+
+            <label for="size">Size:</label>
+            <input type="text" id="size" name="size"><br>
+
+            <label for="sex">Sex:</label>
+            <select id="sex" name="sex">
+                <option value="unisex">Unisex</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select><br>
+
+            <label for="detail_url">Detail URL (slug):</label>
+            <input type="text" id="detail_url" name="detail_url"><br>
+
+            <button type="submit">Add Product</button>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal modal-edit-product">
+        <div class="modal-content modal__edit-product">
+            <h2 class="title">Edit Product</h2>
+            <span class="close-btn close-btn-edit">x</span>
+
+            <label for="edit-name">Name:</label>
+            <input type="text" id="edit-name" name="name" required><br>
+
+            <label for="edit-price">Price:</label>
+            <input type="number" id="edit-price" name="price" required><br>
+
+            <label for="edit-quantity">Quantity:</label>
+            <input type="number" id="edit-quantity" name="quantity" required><br>
+
+            <label for="edit-category">Category</label>
+            <select id="edit-category" name="category">
+                <?php
+            include '../includes/connect.php';
+            $categories_db = $conn->query('select * from categories');
+            if($categories_db->num_rows > 0){
+                while($row = $categories_db->fetch_assoc()){
+                    echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
+                }
+            } else {
+                echo '<option value="not-found-category">Not found category</option>';
+            }
+            ?>
+            </select><br>
+
+            <label for="edit-brand">Brand:</label>
+            <input type="text" id="edit-brand" name="brand"><br>
+
+            <label for="edit-color">Color:</label>
+            <input type="text" id="edit-color" name="color"><br>
+
+            <label for="edit-discount-price">Discount Price:</label>
+            <input type="number" id="edit-discount-price" name="discount_price"><br>
+
+            <label for="edit-size">Size:</label>
+            <input type="text" id="edit-size" name="size"><br>
+
+            <label for="edit-sex">Sex:</label>
+            <select id="edit-sex" name="sex">
+                <option value="unisex">Unisex</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select><br>
+
+            <label for="edit-detail-url">Detail URL (slug):</label>
+            <input type="text" id="edit-detail-url" name="detail_url"><br>
+
+            <button type="submit">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- Delete Product Modal -->
+    <div class="modal modal-delete-product">
+        <div class="modal-content modal__delete-product">
+            <h2 class="title">Delete Product</h2>
+            <span class="close-btn close-btn-delete">x</span>
+
+            <p>Are you sure you want to delete this product?</p>
+
+            <form action="delete-product.php" method="POST">
+                <input type="hidden" id="delete-product-id" name="product_id">
+                <button type="submit">Yes, Delete</button>
+                <button type="button" class="cancel-btn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- script -->
+    <script src="../assets/script/product.js"></script>
 </body>
 
 </html>
