@@ -203,13 +203,14 @@
                         if($categories_id == 0) {
                             $prod = $conn->query(
                                 'SELECT p.*, c.name as category 
-                                FROM products p JOIN categories c ON p.category_id = c.id'
+                                FROM products p JOIN categories c ON p.category_id = c.id
+                                WHERE hidden = 1'
                             );
                         } else {
                             $prod = $conn->query(
                                 'SELECT p.*, c.name as category 
                                 FROM products p JOIN categories c ON p.category_id = c.id
-                                WHERE p.category_id = ' . $categories_id
+                                WHERE p.category_id = ' . $categories_id . 'hidden = 1'
                             );
                         }
                     ?>
@@ -238,8 +239,10 @@
                                         </article>
                                     </a>
                                     <div class="action">
-                                        <button class="modal-edit-product-btn">Edit</button>
-                                        <button class="modal-delete-product-btn">Delete</button=>
+                                        <form method="POST">
+                                            <input type="hidden" name="product_id" value="' . $row['id'] . '">
+                                            <button type="submit" name="delete_prod" class="modal-delete-product-btn">Delete</button>
+                                        </form>
                                     </div>
                                 </div>
                                 ';
@@ -260,53 +263,109 @@
         <div class="modal-content modal__add-product">
             <h2 class="title">Add Product</h2>
             <span class="close-btn close-btn-add">x</span>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required><br>
+            <form id="addProductForm" action="" method="POST" enctype="multipart/form-data">
+                <label for="name_prod">Name</label>
+                <input type="text" id="name_prod" name="name_prod" required><br>
 
-            <label for="price">Price:</label>
-            <input type="number" id="price" name="price" required><br>
-
-            <label for="quantity">Quantity:</label>
-            <input type="number" id="quantity" name="quantity" required><br>
-
-            <label for="category">Category</label>
-            <select id="category" name="category">
-                <?php
-                    include '../includes/connect.php';
-                    $categories_db = $conn->query('select * from categories');
-                    if($categories_db->num_rows > 0){
-                        while($row = $categories_db->fetch_assoc()){
-                            echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
+                <label for="category_prod">Category</label>
+                <select id="category_prod" name="category_prod">
+                    <?php
+                        include '../includes/connect.php';
+                        $categoriesDb = $conn->query("SELECT * FROM categories");
+                        if ($categoriesDb->num_rows > 0) {
+                            while ($row = $categoriesDb->fetch_assoc()) {
+                                echo '<option value="' . $row['id'] . '">' . $row['name'] . '</option>';
+                            }
+                        } else {
+                            echo '<option value="not-found-category">Not found category</option>';
                         }
-                    } else {
-                        echo '<option value="not-found-category">Not found category</option>';
+                    ?>
+                </select><br>
+
+                <label for="img_prod">Image</label>
+                <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple><br>
+
+                <label for="price_prod">Price</label>
+                <input type="number" id="price_prod" name="price_prod"><br>
+
+                <label for="quantity_prod">Quantity</label>
+                <input type="number" id="quantity_prod" name="quantity_prod"><br>
+
+                <label for="brand_prod">Brand</label>
+                <input type="text" id="brand_prod" name="brand_prod"><br>
+
+                <label for="color_prod">Color</label>
+                <input type="text" id="color_prod" name="color_prod"><br>
+
+                <label for="discount_price_prod">Discount Price</label>
+                <input type="number" id="discount_price_prod" name="discount_price_prod"><br>
+
+                <label for="size_prod">Size</label>
+                <input type="text" id="size_prod" name="size_prod"><br>
+
+                <label for="sex_prod">Sex:</label>
+                <select id="sex_prod" name="sex_prod">
+                    <option value="unisex">Unisex</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select><br>
+
+                <label for="sold_prod">Sold</label>
+                <input type="number" id="sold_prod" name="sold_prod"><br>
+
+                <button type="submit" name="add_product">Add Product</button>
+            </form>
+
+            <?php
+                if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_product'])) {
+                    include '../includes/connect.php';
+                    // Lấy dữ liệu từ form
+                    $nameProd = $_POST['name_prod'];
+                    $categoryId = $_POST['category_prod'];
+                    $priceProd = $_POST['price_prod'];
+                    $quantityProd = $_POST['quantity_prod'];
+                    $brandProd = $_POST['brand_prod'];
+                    $colorProd = $_POST['color_prod'];
+                    $discountPrice = $_POST['discount_price_prod'];
+                    $sizeProd = $_POST['size_prod'];
+                    $sexProd = $_POST['sex_prod'];
+                    $soldProd = $_POST['sold_prod'];
+
+                    // Thêm sản phẩm
+                    $stmt = $conn->prepare("INSERT INTO products (name, price, inventory, category_id, brand, color, discount_price, size, sex, sold)
+                                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $stmt->bind_param("siiissdssi", $nameProd, $priceProd, $quantityProd, $categoryId, $brandProd, $colorProd, $discountPrice, $sizeProd, $sexProd, $soldProd);
+                    $stmt->execute();
+                    $productId = $conn->insert_id; // lấy id sản phẩm vừa thêm
+
+                    // Upload ảnh
+                    $uploadDir = "../../assets/";
+                    $totalFiles = count($_FILES['img_prod']['name']);
+
+                    for ($i = 0; $i < $totalFiles; $i++) {
+                        $originalName = basename($_FILES['img_prod']['name'][$i]);
+                        $targetFile = $uploadDir . uniqid() . "_" . $originalName;
+                        $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+                        $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+
+                        if (!in_array($imageFileType, $allowedTypes)) {
+                            die("File type không hợp lệ: $imageFileType");
+                        }
+
+                        if (move_uploaded_file($_FILES['img_prod']['tmp_name'][$i], $targetFile)) {
+                            $stmtImg = $conn->prepare("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)");
+                            $stmtImg->bind_param("is", $productId, $targetFile);
+                            $stmtImg->execute();
+                            $stmtImg->close();
+                        } else {
+                            echo "Không thể upload ảnh: " . $originalName;
+                        }
                     }
+                    echo '<script>
+                    alert("thêm thành công");
+                    window.location.href = window.location.href;</script>';
+                }
                 ?>
-            </select><br>
-
-            <label for="brand">Brand:</label>
-            <input type="text" id="brand" name="brand"><br>
-
-            <label for="color">Color:</label>
-            <input type="text" id="color" name="color"><br>
-
-            <label for="discount_price">Discount Price:</label>
-            <input type="number" id="discount_price" name="discount_price"><br>
-
-            <label for="size">Size:</label>
-            <input type="text" id="size" name="size"><br>
-
-            <label for="sex">Sex:</label>
-            <select id="sex" name="sex">
-                <option value="unisex">Unisex</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-            </select><br>
-
-            <label for="detail_url">Detail URL (slug):</label>
-            <input type="text" id="detail_url" name="detail_url"><br>
-
-            <button type="submit">Add Product</button>
         </div>
     </div>
 
@@ -328,16 +387,16 @@
             <label for="edit-category">Category</label>
             <select id="edit-category" name="category">
                 <?php
-            include '../includes/connect.php';
-            $categories_db = $conn->query('select * from categories');
-            if($categories_db->num_rows > 0){
-                while($row = $categories_db->fetch_assoc()){
-                    echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
-                }
-            } else {
-                echo '<option value="not-found-category">Not found category</option>';
-            }
-            ?>
+                    include '../includes/connect.php';
+                    $categories_db = $conn->query('select * from categories');
+                    if($categories_db->num_rows > 0){
+                        while($row = $categories_db->fetch_assoc()){
+                            echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
+                        }
+                    } else {
+                        echo '<option value="not-found-category">Not found category</option>';
+                    }
+                ?>
             </select><br>
 
             <label for="edit-brand">Brand:</label>
@@ -366,8 +425,50 @@
         </div>
     </div>
 
+
+    <?php
+        if (isset($_POST['delete_prod'])) {
+            $productIDdelete = $_POST['product_id'];
+
+            $checkSoldProduct = $conn->query("SELECT sold FROM products WHERE id = $productIDdelete");
+
+            if ($checkSoldProduct && $checkSoldProduct->num_rows > 0) {
+                $row = $checkSoldProduct->fetch_assoc();
+
+                if ($row['sold'] > 0) {
+                    // Nếu đã bán -> ẩn
+                    $conn->query("UPDATE products SET hidden = 1 WHERE id = $productIDdelete");
+                    echo "<script>alert('Sản phẩm đã bán, đã được ẩn khỏi trang web.'); window.location.href = window.location.href;</script>";
+                } else {
+                    // Nếu chưa bán -> hỏi xác nhận
+                    echo "<script>
+                            if (confirm('Sản phẩm chưa được bán. Bạn có chắc chắn muốn xoá không?')) {
+                                const form = document.createElement('form');
+                                form.method = 'POST';
+                                form.action = '';
+                                const input = document.createElement('input');
+                                input.type = 'hidden';
+                                input.name = 'confirm_delete_prod';
+                                input.value = '$productIDdelete';
+                                form.appendChild(input);
+                                document.body.appendChild(form);
+                                form.submit();
+                            }
+                        </script>";
+                }
+            }
+        }
+
+        // Xử lý sau khi xác nhận xoá
+        if (isset($_POST['confirm_delete_prod'])) {
+            $id = $_POST['confirm_delete_prod'];
+            $conn->query("DELETE FROM products WHERE id = $id");
+            echo "<script>alert('Đã xoá sản phẩm.'); window.location.href = window.location.href;</script>";
+        }
+    ?>
+
     <!-- Delete Product Modal -->
-    <div class="modal modal-delete-product">
+    <!-- <div class="modal modal-delete-product">
         <div class="modal-content modal__delete-product">
             <h2 class="title">Delete Product</h2>
             <span class="close-btn close-btn-delete">x</span>
@@ -380,7 +481,7 @@
                 <button type="button" class="cancel-btn">Cancel</button>
             </form>
         </div>
-    </div>
+    </div> -->
 
     <!-- script -->
     <script src="../assets/script/product.js"></script>

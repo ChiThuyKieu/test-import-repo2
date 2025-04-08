@@ -43,15 +43,15 @@ document
   });
 
 // Modal Delete Product
-document.querySelectorAll(".modal-delete-product-btn").forEach((button) => {
-  button.addEventListener("click", function () {
-    // let productId = this.getAttribute("data-id");
+// document.querySelectorAll(".modal-delete-product-btn").forEach((button) => {
+//   button.addEventListener("click", function () {
+//     // let productId = this.getAttribute("data-id");
 
-    // document.getElementById("delete-id").value = productId;
+//     // document.getElementById("delete-id").value = productId;
 
-    openModal(".modal-delete-product");
-  });
-});
+//     openModal(".modal-delete-product");
+//   });
+// });
 
 document
   .querySelector(".close-btn-delete")
