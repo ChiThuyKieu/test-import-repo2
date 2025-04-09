@@ -437,7 +437,7 @@
 
                 if ($row['sold'] > 0) {
                     // Nếu đã bán -> ẩn
-                    $conn->query("UPDATE products SET hidden = 1 WHERE id = $productIDdelete");
+                    $conn->query("UPDATE products SET hidden = 0 WHERE id = $productIDdelete");
                     echo "<script>alert('Sản phẩm đã bán, đã được ẩn khỏi trang web.'); window.location.href = window.location.href;</script>";
                 } else {
                     // Nếu chưa bán -> hỏi xác nhận

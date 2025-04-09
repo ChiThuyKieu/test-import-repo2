@@ -10,20 +10,20 @@
 }
 
 @media screen and (min-width: 992px) {
-    .button-16 img{
+    /* .button-16 img{
         width: 1vw;
         height: auto;
     }
 
     .button-16 p{
         font-size: 1vw;
-    }
+    } */
 
-    .grid-item-3{
+    .grid-item-3 {
         font-size: 1.5vw;
     }
 
-    .grid-item-4{
+    .grid-item-4 {
         width: 50%;
     }
 }
@@ -177,7 +177,8 @@
     .nav-small .sidebar__account p {
         font-size: 0.6em;
     }
-    .account-sub-menu{
+
+    .account-sub-menu {
         left: 10em;
     }
 }

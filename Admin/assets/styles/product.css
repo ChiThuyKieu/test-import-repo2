@@ -221,6 +221,9 @@ html *::-webkit-scrollbar-track {
     align-items: center;
     margin-bottom: 10px;
     background: #f6f6f6;
+    position: sticky;
+    top: -5px;
+    z-index: 1;
 }
 
 #modal-add-product-btn {

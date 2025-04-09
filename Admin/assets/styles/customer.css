@@ -38,10 +38,8 @@ html *::-webkit-scrollbar-track {
 .container__sidebar {
     position: fixed;
     height: 100%;
-    /* flex container */
-    flex-grow: 1;
-
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
@@ -87,37 +85,24 @@ html *::-webkit-scrollbar-track {
     margin-bottom: 25px;
 }
 
-.sidebar__option .itemTab:nth-child(2) .button-16 {
+.sidebar__option .itemTab:nth-child(2) .button-option {
     background-color: #4f7093;
     color: #fff;
 }
 
-.button-16 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.button-option {
     width: 100%;
-    height: 5vh;
     background-color: #f8f9fa;
-    border: 1px solid #f8f9fa;
-    border-radius: 4px;
-    padding: 0 10px;
-    box-sizing: border-box;
-    cursor: pointer;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
 }
 
-.button-16 img {
-    width: 3vh;
-    height: 3vh;
-    flex-shrink: 0;
-    margin: 0 1.5vw 0 0.2vw;
-}
-
-.button-16 p {
-    flex-grow: 1;
-    text-align: left;
-    white-space: nowrap;
-    font-size: 1.2em;
+.button-option img {
+    width: 25px;
 }
 
 .sidebar__option {
@@ -232,6 +217,9 @@ html *::-webkit-scrollbar-track {
     align-items: center;
     margin-bottom: 10px;
     background: #f6f6f6;
+    position: sticky;
+    top: -5px;
+    z-index: 1;
 }
 
 #modal-add-customer {
@@ -239,7 +227,7 @@ html *::-webkit-scrollbar-track {
     margin: 10px 80px 10px auto;
     padding: 10px 20px;
     font-size: 16px;
-    background-color: #838383;
+    background-color: #1c3b59;
     color: white;
     border: none;
     cursor: pointer;
@@ -300,8 +288,8 @@ html *::-webkit-scrollbar-track {
     position: relative;
     overflow: hidden;
     /* z-index: 1; */
-    box-shadow: 4px 4px 8px #c5c5c5,
-        -4px -4px 8px #ffffff;
+    box-shadow: 2px 2px 4px #d1d1d1,
+        -2px -2px 4px #f9f9f9;
 }
 
 .list-customer button:hover {
