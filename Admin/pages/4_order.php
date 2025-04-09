@@ -1,3 +1,76 @@
+
+
+
+
+<?php
+// Kết nối đến database
+$host= 'localhost';
+$db='shoe_store';
+$user='root';
+$pass='';
+$charset='utf8mb4';
+$dsn="mysql:host=$host;dbname=$db;charset=$charset";
+$options=[
+    PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
+];
+try {
+    $pdo=new PDO($dsn,$user,$pass,$options);
+} catch (PDOException $e) {
+    echo "Connection failed: ".$e->getMessage();
+    exit;
+}
+
+$sql = "SELECT * FROM orders";
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$order_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Xử lý cập nhật trạng thái đơn hàng
+if (isset($_POST['update_status'])){
+    $order_id = $_POST['order_id'];
+    $status =$_POST['status'];
+   $sql= "UPDATE orders SET status =? WHERE id =?";
+   $stmt =$pdo->prepare($sql);
+    if ($stmt->execute([$status, $order_id])){
+        echo "<script>alert('Trạng thái đơn hàng đã cập nhật!'); window.location.href='4_order.php';</script>";
+    }
+    else{
+        echo "<script>alert('Lỗi cập nhật đơn hàng!');</script>";
+    }
+}
+// Lọc đơn hàng
+$filter_query ="SELECT o.id as order_id, o.customer_id as id_cus, o.order_date, o.status as order_status, o.total_amount, o.shipping_address, c.first_name, c.last_name 
+ FROM orders o 
+LEFT JOIN customers c ON o.customer_id = c.id WHERE 1=1";
+$params =[];
+if (!empty($_GET['status']))
+{
+    $filter_query .=" AND o.status = ?";
+    $params[] = $_GET['status'];
+
+}
+if (!empty($_GET['from_date']) && !empty($_GET['to_date'])){
+    $filter_query .=" AND order_date BETWEEN ? AND ?";
+    $params[]= $_GET['from_date'];
+    $params[]= $_GET['to_date'];
+}
+else if (!empty($_GET['from_date'])){
+    $filter_query .=" AND order_date = ?";
+    $params[]= $_GET['from_date'];
+}
+if (!empty($_GET['address']))
+{
+    $filter_query .=" AND shipping_address LIKE ? ";
+    $params[]= "%".$_GET['address']."%";
+}
+$stmt = $pdo->prepare($filter_query);
+$stmt->execute($params);
+$orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,14 +101,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
-    <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
-    <link rel="stylesheet" href="/Admin/assest/styles/style_05_order.css">
-    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
-    <link rel="stylesheet" href="/Admin/assest/responsive/order_responsive.css">
+        
+    <!-- <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/fonts/stylesheet.css"> -->
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/styles/reset.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/styles/style_05_order.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/responsive/01_mobile_tablet_responsive.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/responsive/order_responsive.css">
+    <link href="/sgu-coursework-web/Admin/assest/styles/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+    
+
 </head>
 
 <body>
+
     <!-- Header Tablet & Mobile -->
     <div class="nav-small">
         <label for="menu-checkbox" class="toggle-menu">
@@ -47,7 +128,7 @@
         </label>
         <div class="sidebar__logo">
             <a href="">
-                <img src="/Admin/assest/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
+                <img src="/sgu-coursework-web/Admin/assest/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
                 <p>HSH Store</p>
             </a>
         </div>
@@ -64,38 +145,38 @@
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="/sgu-coursework-web/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/1_overview.php'">
-                        <img src="/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/1_overview.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/2_customer.php'">
-                        <img src="/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/2_customer.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/3_product.php'">
-                        <img src="/Admin/assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/3_product.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.php'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_order.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_statistic.php'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_statistic.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -103,11 +184,11 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/Admin/index.html">Log out</a></li>
+                            <li><a href="sub_pages/1_1_profile.php">Profile</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -115,42 +196,42 @@
         </div>
     </div>
     <!-- PC -->
-    <div class="Container">
+    <div class="Container" >
         <nav class="container__sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="/sgu-coursework-web/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/1_overview.php'">
-                        <img src="/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/1_overview.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/2_customer.php'">
-                        <img src="/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/2_customer.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/3_product.php'">
-                        <img src="/Admin/assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/3_product.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.php'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_order.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.php'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/5_statistic.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -158,295 +239,113 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages//1_1_profile.html">Profile</a></li>
-                            <li><a href="/Admin/index.html">Log out</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
             </div>
+            
         </nav>
-        <div class="container__content">
-            <div class="container-order">
-                <div class="toolbar">
-                    <!-- Tìm kiếm đơn hàng -->
-                    <input type="text" class="search-bar" placeholder="Search orders...">
-
-                    <!-- Lọc đơn hàng theo tình trạng -->
-                    <select class="filter-status">
-                        <option value="all">All Status</option>
-                        <option value="pending">Pending</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
+    
+      <!-- Cập nhật trạng thái -->
+      <div class="card mb-4" style="margin-left: 12%; padding: 20px; font-size: 24px;">
+        <div class="card-header bg-primary text-white">Update order</div>
+        <div class="card-body">
+            <form method="POST" class="row g-3" >
+                <div class="col-md-6" style="height: 50px;">
+                    <select class="form-select" name="order_id" required>
+                        <option value="">-- Select order --</option>
+                        <?php foreach ($orders as $order) { ?>
+                            <option value="<?php echo $order['order_id']; ?>">
+                                ĐH#<?php echo $order['order_id']; ?> - KH#<?php echo $order['id_cus']; ?> (<?php echo $order['order_status']; ?>)
+                            </option>
+                        <?php } ?>
                     </select>
-
-                    <!-- Sắp xếp đơn hàng theo địa chỉ (quận) -->
-                    <select class="sort-address">
-                        <option value="default">Sort by: Default</option>
-                        <option value="asc">Sort by: District (0-9, A-Z)</option>
-                        <option value="desc">Sort by: District (Z-A, 9-0)</option>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" name="status">
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="cancelled">Cancelled</option>
                     </select>
-
-                    <!-- Lọc đơn hàng theo khoảng thời gian -->
-                    <div class="date-filter">
-                        <div class="date-group">
-                            <label for="start-date">From:</label>
-                            <input type="date" id="start-date" value="2024-01-01">
-                        </div>
-                        <div class="date-group">
-                            <label for="end-date">To:</label>
-                            <input type="date" id="end-date" value="2024-12-31">
-                        </div>
-                    </div>
-
-                    <!-- Nút lọc -->
-                    <a href="/Admin/pages/sub_pages/filter_date_order.html" class="center-filter-btn">
-                        <button class="filter-btn">
-                            <i class="fa-solid fa-filter"></i> Filter
-                        </button>
-                    </a>
                 </div>
-                <div class="container-order__items">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Info</th>
-                                <th>Price</th>
-                                <th>Date</th>
-                                <th>Address</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <label for="detail-modal">
-                                        <div class="order-info">
-                                            <p><strong>Order #001</strong></p>
-                                            <small>Customer: John Doe</small>
-                                        </div>
-                                    </label>
-                                </td>
-                                <td>$65.00</td>
-                                <td>2024-12-01</td>
-                                <td>123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</td>
-                                <td>
-                                    <select class="status-dropdown">
-                                        <option value="pending" selected>Pending</option>
-                                        <option value="approved">Confirmed</option>
-                                        <option value="rejected">Delivered</option>
-                                        <option value="rejected">Cancelled</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #002</strong></p>
-                                        <small>Customer: Jane Smith</small>
-                                    </div>
-                                </td>
-                                <td>$120.00</td>
-                                <td>2024-12-02</td>
-                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
-                                <td>
-                                    <select class="status-dropdown">
-                                        <option value="pending" selected>Pending</option>
-                                        <option value="approved">Confirmed</option>
-                                        <option value="rejected">Delivered</option>
-                                        <option value="rejected">Cancelled</option>
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #003</strong></p>
-                                        <small>Customer: Michael Brown</small>
-                                    </div>
-                                </td>
-                                <td>$90.00</td>
-                                <td>2024-12-03</td>
-                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
-                                <td><span class="status delivered">Delivered</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #004</strong></p>
-                                        <small>Customer: Sarah Lee</small>
-                                    </div>
-                                </td>
-                                <td>$75.00</td>
-                                <td>2024-12-04</td>
-                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #002</strong></p>
-                                        <small>Customer: Jane Smith</small>
-                                    </div>
-                                </td>
-                                <td>$120.00</td>
-                                <td>2024-12-02</td>
-                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #003</strong></p>
-                                        <small>Customer: Michael Brown</small>
-                                    </div>
-                                </td>
-                                <td>$90.00</td>
-                                <td>2024-12-03</td>
-                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
-                                <td><span class="status delivered">Delivered</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #004</strong></p>
-                                        <small>Customer: Sarah Lee</small>
-                                    </div>
-                                </td>
-                                <td>$75.00</td>
-                                <td>2024-12-04</td>
-                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #002</strong></p>
-                                        <small>Customer: Jane Smith</small>
-                                    </div>
-                                </td>
-                                <td>$120.00</td>
-                                <td>2024-12-02</td>
-                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #003</strong></p>
-                                        <small>Customer: Michael Brown</small>
-                                    </div>
-                                </td>
-                                <td>$90.00</td>
-                                <td>2024-12-03</td>
-                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
-                                <td><span class="status delivered">Delivered</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #004</strong></p>
-                                        <small>Customer: Sarah Lee</small>
-                                    </div>
-                                </td>
-                                <td>$75.00</td>
-                                <td>2024-12-04</td>
-                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #002</strong></p>
-                                        <small>Customer: Jane Smith</small>
-                                    </div>
-                                </td>
-                                <td>$120.00</td>
-                                <td>2024-12-02</td>
-                                <td>45 Đường Lê Lợi, Quận 3, TP. Hồ Chí Minh</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #003</strong></p>
-                                        <small>Customer: Michael Brown</small>
-                                    </div>
-                                </td>
-                                <td>$90.00</td>
-                                <td>2024-12-03</td>
-                                <td>78 Đường Phạm Văn Đồng, Quận Gò Vấp, TP. Hồ Chí Minh</td>
-                                <td><span class="status delivered">Delivered</span></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-info">
-                                        <p><strong>Order #004</strong></p>
-                                        <small>Customer: Sarah Lee</small>
-                                    </div>
-                                </td>
-                                <td>$75.00</td>
-                                <td>2024-12-04</td>
-                                <td>22 Đường Trần Hưng Đạo, Quận 5, TP. Hồ Chí Minh</td>
-                                <td><span class="status cancelled">Cancelled</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="col-md-2" style="margin-top: 5px;">
+                    <button type="submit" name="update_status" class="btn btn-success w-100" >Update</button>
                 </div>
+            </form>
+        </div>
+        <!-- Bộ lọc -->
+<div class="card mb-4" style="padding: 20px; font-size: 24px;">
+    <div class="card-header bg-secondary text-white">Filter orders</div>
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <select class="form-select" name="status">
+                    <option value="">-- Status --</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
             </div>
-            <!-- datail order modal -->
-            <input type="checkbox" id="detail-modal" hidden>
-            <div class="detail-order">
-                <!-- Overlay để đóng modal -->
-                <label for="detail-modal" class="overlay"></label>
-                <!-- Nội dung chi tiết đơn -->
-                <div class="modal-content">
-                    <label for="detail-modal" class="close-btn">X</label>
-                    <h2>Order Details</h2>
-                    <p><strong>Order ID:</strong> 001</p>
-                    <p><strong>Customer:</strong> John Doe</p>
-                    <p><strong>Address:</strong> 123 Main Street, New York</p>
-                    <p><strong>Order Date:</strong> 2024-12-03</p>
-                    <p><strong>Status:</strong> <span class="status-pending">Pending</span></p>
-                    <p><strong>Quantity: </strong>5</p>
-                    <p><strong>Total:</strong> $265.00</p>
-                    <div class="product-list">
-                        <div class="product-item">
-                            <p><strong>Product 1:</strong> Nike Shoes</p>
-                            <p><strong>Price:</strong> $120.00</p>
-                            <p><strong>Quantity:</strong> 2</p>
-                        </div>
-                        <div class="product-item">
-                            <p><strong>Product 2:</strong> Nike Shoes</p>
-                            <p><strong>Price:</strong> $25.00</p>
-                            <p><strong>Quantity:</strong> 3</p>
-                        </div>
-                        <div class="product-item">
-                            <p><strong>Product 3:</strong> Nike Shoes</p>
-                            <p><strong>Price:</strong> $25.00</p>
-                            <p><strong>Quantity:</strong> 3</p>
-                        </div>
-                        <div class="product-item">
-                            <p><strong>Product 4:</strong> Nike Shoes</p>
-                            <p><strong>Price:</strong> $25.00</p>
-                            <p><strong>Quantity:</strong> 3</p>
-                        </div>
-                        <div class="product-item">
-                            <p><strong>Product 5:</strong> Running Shoes</p>
-                            <p><strong>Price:</strong> $100.00</p>
-                            <p><strong>Quantity:</strong> 1</p>
-                        </div>
-                        <!-- Thêm nhiều sản phẩm khác tại đây -->
-                    </div>
-
-                    <div class="center-btn"><label for="detail-modal" class="close-btn-modal">Close</label></div>
-                </div>
+            <div class="col-md-3">
+                <label for="from_date" class="form-label">From -></label>
+                <input type="date" class="form-control" name="from_date" id="from_date">
             </div>
+            <div class="col-md-3">
+                <label for="to_date" class="form-label">To</label>
+                <input type="date" class="form-control" name="to_date" id="to_date">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <input type="text" class="form-control" name="address" placeholder="Search by address...">
+            </div>
+            <div class="col-md-12 text-end">
+                <button type="submit" class="btn btn-primary" >Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- bảng hóa đơn -->
+<div class="card mb-4">
+        <div class="card-header bg-info text-white">Invoice table</div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light" style ="font-weight: bold; text-align: center;">
+                    <tr>
+                        <th>Invoice id</th>
+                        <th>Customer id</th>
+                        <th>Customer name</th>
+                        <th>Date of booking</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($orders as $order) { ?>
+                        <tr>
+                            <td><?php echo $order['order_id']; ?></td>
+                            <td><?php echo $order['id_cus']; ?></td>
+                            <td><?php echo $order['last_name']. $order['first_name']; ?></td>
+                            <td><?php echo $order['order_date']; ?></td>
+                            <td><?php echo $order['order_status']; ?></td>
+                            <td>$<?php echo number_format($order['total_amount'], 0, ',', '.') ; ?></td>
+                            <td><?php echo $order['shipping_address']; ?></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
         </div>
     </div>
+ </div>
 </body>
-
 </html>

@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$db = "shoe_store";
+$db = "users";
 
 $conn = new mysqli($host, $user, $password, $db);
 if ($conn -> connect_error)

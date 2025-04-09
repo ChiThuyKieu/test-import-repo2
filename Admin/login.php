@@ -6,15 +6,15 @@ if (isset($_POST['login'])) {
     $username = $_POST['name'];
     $password = $_POST['password'];
 
-    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ? AND role = 'admin' LIMIT 1");
+    $stmt = $conn->prepare("SELECT * FROM user_admin WHERE username = ? LIMIT 1");
     $stmt->bind_param("s", $username);
     $stmt->execute();
     $result = $stmt->get_result();
 
     if ($result->num_rows === 1) {
         $admin = $result->fetch_assoc();
-
-        if ($admin['status'] === 'locked') {
+        header('Location: pages/1_overview.php');
+        if ($admin['status'] === 'blocked') {
             echo "Admin bị khóa tài khoản rồi cưng ơi, bái bai!";
         } elseif (password_verify($password, $admin['password'])) {
             $_SESSION['admin_id'] = $admin['id'];

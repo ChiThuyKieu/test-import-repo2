@@ -28,12 +28,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/Admin/assest/fonts/stylesheet.css">
-    <link rel="stylesheet" href="/Admin/assest/styles/reset.css">
-    <link rel="stylesheet" href="/Admin/assest/styles/style_04_statistic.css">
-    <link rel="stylesheet" href="/Admin/assest/responsive/statistic_responsive.css">
-    <link rel="stylesheet" href="/Admin/assest/responsive/01_mobile_tablet_responsive.css">
-    <link rel="stylesheet" href="/Admin//assest/styles/sub_styles/statistic_KH.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/fonts/stylesheet.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/styles/reset.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/styles/style_04_statistic.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/responsive/statistic_responsive.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin/assest/responsive/01_mobile_tablet_responsive.css">
+    <link rel="stylesheet" href="/sgu-coursework-web/Admin//assest/styles/sub_styles/statistic_KH.css">
 </head>
 
 <body>
@@ -48,7 +48,7 @@
         </label>
         <div class="sidebar__logo">
             <a href="">
-                <img src="/Admin/assest/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
+                <img src="/sgu-coursework-web/Admin/assest/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
                 <p>HSH Store</p>
             </a>
         </div>
@@ -65,38 +65,38 @@
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="/sgu-coursework-web/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/1_overview.php'">
-                        <img src="/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/1_overview.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/2_customer.php'">
-                        <img src="/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/2_customer.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/3_product.php'">
-                        <img src="/Admin/assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/3_product.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.php'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_order.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.php'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/5_statistic.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -104,11 +104,11 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
-                            <li><a href="/Admin/pages/sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/Admin/index.html">Log out</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/pages/sub_pages/1_1_profile.php">Profile</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -126,32 +126,32 @@
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/1_overview.php'">
-                        <img src="/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/1_overview.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/2_customer.php'">
-                        <img src="/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/2_customer.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/3_product.php'">
-                        <img src="/Admin/assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/3_product.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/4_order.php'">
-                        <img src="/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_order.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/Admin/pages/5_statistic.php'">
-                        <img src="/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/5_statistic.php'">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -159,11 +159,11 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
-                            <li><a href="/Admin/pages/sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/Admin/index.html">Log out</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/pages/sub_pages/1_1_profile.php">Profile</a></li>
+                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -172,7 +172,7 @@
         <div class="container__content">
             <div class="container-statistic">
                 <div class="tab">
-                    <a href="/Admin/pages/5_statistic.html">
+                    <a href="/sgu-coursework-web/Admin/pages/5_statistic.php">
                         <div class="MH">PRODUCT</div>
                     </a>
                     <a href="#!">
@@ -185,7 +185,7 @@
                         <input type="date" id="end-date" value="2024-12-31">
                     </div>
                     <div>
-                        <a href="/Admin/pages/sub_pages/statistic_KH_filter.html" class="center-filter-btn">
+                        <a href="/sgu-coursework-web/Admin/pages/sub_pages/statistic_KH_filter.php" class="center-filter-btn">
                             <button class="filter-btn">
                                 <i class="fa-solid fa-filter"></i> Filter
                             </button>
@@ -244,7 +244,7 @@
 
                         <div class="customer-profile">
                             <div class="profile-header">
-                                <img src="/Admin/assest/images/icon/chill_guy.jpg" alt="Customer Avatar"
+                                <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="Customer Avatar"
                                     class="profile-avatar">
                                 <div class="profile-info">
                                     <h2>Chill Guy</h2>
