@@ -102,7 +102,6 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="../assets/styles/order.css">
     <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
     <link rel="stylesheet" href="../assets/responsive/order-responsive.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -140,32 +139,32 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
+                    <button class="button-option" onclick="window.location.href='overview.php'">
                         <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='customer.php'">
+                    <button class="button-option" onclick="window.location.href='customer.php'">
                         <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='product.php'">
+                    <button class="button-option" onclick="window.location.href='product.php'">
                         <img src="../assets/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
             </div>
             <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='order.php'">
+                <button class="button-option" onclick="window.location.href='order.php'">
                     <img src="../assets/images/icon/order_icon.png" alt="order_icon">
                     <p>Order</p>
                 </button>
             </div>
             <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='statistic.php'">
+                <button class="button-option" onclick="window.location.href='statistic.php'">
                     <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
                     <p>Statistic</p>
                 </button>
@@ -195,31 +194,31 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
+                    <button class="button-option" onclick="window.location.href='overview.php'">
                         <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='customer.php'">
+                    <button class="button-option" onclick="window.location.href='customer.php'">
                         <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='product.php'">
+                    <button class="button-option" onclick="window.location.href='product.php'">
                         <img src="../assets/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='order.php'">
+                    <button class="button-option" onclick="window.location.href='order.php'">
                         <img src="../assets/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='statistic.php'">
+                    <button class="button-option" onclick="window.location.href='statistic.php'">
                         <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>

@@ -36,7 +36,7 @@
 
     <link rel="stylesheet" href="../assets/styles/reset.css">
     <!-- font jetbrains -->
-    <link rel="stylesheet" href="../assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
     <link rel="stylesheet" href="../assets/styles/customer.css">
     <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
     <link rel="stylesheet" href="../assets/responsive/customer-responsive.css">
@@ -126,14 +126,14 @@
         <div class="container__sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/admin/assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
                     <button class="button-option" onclick="window.location.href='overview.php'">
-                        <img src="/admin/assets/images/icon/overview_icon.png" alt="overview_icon">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
@@ -167,8 +167,11 @@
                     <li>
                         <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
+                        <?php
+            
+                        ?>
                         <ul class="account-menu--group-redirect">
-                            <li><a href="#!">Detail</a></li>
+                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
                             <li>
                                 <form action="" method="post">
                                     <button name="log-out">log out</button>

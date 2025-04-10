@@ -27,21 +27,15 @@ html *::-webkit-scrollbar-track {
     background-color: rgba(0, 0, 0, 0);
 }
 
-/* =========container=========== */
-.Container {
-    display: flex;
-    height: 100vh;
-    width: 100vw;
-}
+
+/* ========= container =========== */
 
 /* ==========side bar=========== */
 .container__sidebar {
     position: fixed;
     height: 100%;
-    /* flex container */
-    flex-grow: 1;
-
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
@@ -85,50 +79,42 @@ html *::-webkit-scrollbar-track {
 
 .itemTab {
     margin-bottom: 25px;
+    width: 100%;
 }
 
-.sidebar__option .itemTab:nth-child(3) .button-16 {
+.sidebar__option .itemTab:nth-child(3) .button-option {
     background-color: #4f7093;
     color: #fff;
 }
 
-.button-16 {
+.button-option {
     display: flex;
     align-items: center;
-    justify-content: center;
     width: 100%;
-    height: 5vh;
     background-color: #f8f9fa;
-    border: 1px solid #f8f9fa;
-    border-radius: 4px;
-    padding: 0 10px;
-    box-sizing: border-box;
-    cursor: pointer;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
 }
 
-.button-16 img {
-    width: 3vh;
-    height: 3vh;
-    flex-shrink: 0;
-    margin: 0 1.5vw 0 0.2vw;
+.button-option {
+    font-size: 1.5rem;
 }
 
-.button-16 p {
-    flex-grow: 1;
-    text-align: left;
-    white-space: nowrap;
-    font-size: 1.2em;
+.button-option p {
+    display: block;
+    margin-left: 20px;
+}
+
+.button-option img {
+    margin-left: 10px;
+    width: 25px;
 }
 
 .sidebar__option {
     display: flex;
     flex-direction: column;
     gap: 1vh;
-}
-
-.itemTab {
-    width: 95%;
-    /* Đảm bảo item con chiếm toàn bộ chiều rộng */
 }
 
 /* -------account------- */
@@ -138,7 +124,6 @@ html *::-webkit-scrollbar-track {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 3vh;
     padding: 10px;
     background-color: #f9f9f9;
     border-radius: 10px;
@@ -157,7 +142,7 @@ html *::-webkit-scrollbar-track {
     height: 80px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #4facfe;
+    border: 3px solid #4facfe;
     margin-bottom: 10px;
 }
 

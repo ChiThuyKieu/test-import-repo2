@@ -89,6 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -116,11 +117,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../assest/fonts/stylesheet.css">
-    <link rel="stylesheet" href="../Admin/assest/styles/reset.css">
-    <link rel="stylesheet" href="../Admin/assest/styles/style_04_statistic.css">
-    <link rel="stylesheet" href="../Admin/assest/responsive/01_mobile_tablet_responsive.css">
-    <link rel="stylesheet" href="../Admin/assest/responsive/statistic_responsive.css">
+
+    <link rel="stylesheet" href="../assets/styles/reset.css">
+    <!-- font jetbrains -->
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="../assets/styles/statistic.css">
+    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
+    <link rel="stylesheet" href="../assets/responsive/statistic-responsive.css">
 </head>
 
 <body>
@@ -134,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         </label>
         <div class="sidebar__logo">
             <a href="">
-                <img src="../assest/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
+                <img src="../assets/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
                 <p>HSH Store</p>
             </a>
         </div>
@@ -142,7 +145,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             <!-- Account info here -->
         </div>
     </div>
-    
+
     <!-- Menu Tablet & Mobile -->
     <div class="mobile-header">
         <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
@@ -150,38 +153,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
-                        <img src="../assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-option" onclick="window.location.href='overview.php'">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='customer.php'">
-                        <img src="../assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-option" onclick="window.location.href='customer.php'">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='product.php'">
-                        <img src="../assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-option" onclick="window.location.href='product.php'">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='order.php'">
-                        <img src="../assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-option" onclick="window.location.href='order.php'">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='statistic.php'">
-                        <img src="../assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-option" onclick="window.location.href='statistic.php'">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -189,55 +192,55 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="../assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
+                            <li><a href="/sgu-coursework-web/admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
-    
+
     <!-- PC -->
     <div class="Container">
         <nav class="container__sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
-                        <img src="../assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-option" onclick="window.location.href='overview.php'">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='customer.php'">
-                        <img src="../assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-option" onclick="window.location.href='customer.php'">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='product.php'">
-                        <img src="../assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-option" onclick="window.location.href='product.php'">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='order.php'">
-                        <img src="../assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-option" onclick="window.location.href='order.php'">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='statistic.php'">
-                        <img src="../assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-option" onclick="window.location.href='statistic.php'">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -245,11 +248,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="../assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
+                            <li><a href="/sgu-coursework-web/admin/index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -264,7 +267,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
                         <div class="date-group">
                             <label for="startDate">From:</label>
-                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>" required>
+                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
+                                required>
                         </div>
                         <div class="date-group">
                             <label for="endDate">To:</label>
@@ -276,65 +280,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                     </form>
 
                     <?php if (!empty($errorMsg)): ?>
-                        <div class="error"><?php echo $errorMsg; ?></div>
+                    <div class="error"><?php echo $errorMsg; ?></div>
                     <?php endif; ?>
-                    
+
                     <?php if ($showResults): ?>
-                        <h2>Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
-                        
-                        <?php if (empty($topCustomers)): ?>
-                            <p>No statistics data in this time period.</p>
-                        <?php else: ?>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>No.</th>
-                                        <th>Customer Information</th>
-                                        <th>Order ID</th>
-                                        <th>Order Date</th>
-                                        <th>Total Amount</th>
-                                        <th>Status</th>
-                                        <th>Details</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php 
+                    <h2>Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
+                        <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
+
+                    <?php if (empty($topCustomers)): ?>
+                    <p>No statistics data in this time period.</p>
+                    <?php else: ?>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Customer Information</th>
+                                <th>Order ID</th>
+                                <th>Order Date</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php 
                                     $counter = 1;
                                     foreach ($topCustomers as $customer): 
                                         $rowspan = count($customer['orders']) + 1; // +1 for total row
                                     ?>
-                                        <tr class="customer-header">
-                                            <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
-                                            <td rowspan="<?php echo $rowspan; ?>">
-                                                <strong>First Name:</strong> <?php echo htmlspecialchars($customer['first_name']); ?><br>
-                                                <strong>Last Name:</strong> <?php echo htmlspecialchars($customer['last_name']); ?><br>
-                                                <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
-                                            </td>
-                                            <td colspan="5"><strong>Order List</strong></td>
-                                        </tr>
-                                        
-                                        <?php foreach ($customer['orders'] as $order): ?>
-                                            <tr class="order-detail">
-                                                <td><?php echo htmlspecialchars($order['id']); ?></td>
-                                                <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
-                                                <td><?php echo number_format($order['total_amount'], 0, ',', '.'); ?> đ</td>
-                                                <td><?php echo htmlspecialchars($order['status']); ?></td>
-                                                <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View details</a></td>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                        
-                                        <tr class="total-row">
-                                            <td colspan="3">Total</td>
-                                            <td><?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?> đ</td>
-                                            <td colspan="2"></td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        <?php endif; ?>
+                            <tr class="customer-header">
+                                <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
+                                <td rowspan="<?php echo $rowspan; ?>">
+                                    <strong>First Name:</strong>
+                                    <?php echo htmlspecialchars($customer['first_name']); ?><br>
+                                    <strong>Last Name:</strong>
+                                    <?php echo htmlspecialchars($customer['last_name']); ?><br>
+                                    <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
+                                </td>
+                                <td colspan="5"><strong>Order List</strong></td>
+                            </tr>
+
+                            <?php foreach ($customer['orders'] as $order): ?>
+                            <tr class="order-detail">
+                                <td><?php echo htmlspecialchars($order['id']); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
+                                <td><?php echo number_format($order['total_amount'], 0, ',', '.'); ?> đ</td>
+                                <td><?php echo htmlspecialchars($order['status']); ?></td>
+                                <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
+                                        details</a></td>
+                            </tr>
+                            <?php endforeach; ?>
+
+                            <tr class="total-row">
+                                <td colspan="3">Total</td>
+                                <td><?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?> đ</td>
+                                <td colspan="2"></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <?php endif; ?>
                     <?php endif; ?>
                 </div>
-                
+
                 <!-- Rest of the content structure remains the same -->
                 <div class="MH-detail">
                     <!-- Sales statistics content -->
@@ -345,4 +353,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         </div>
     </div>
 </body>
+
 </html>

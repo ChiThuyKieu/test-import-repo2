@@ -27,31 +27,24 @@ html *::-webkit-scrollbar-track {
     background-color: rgba(0, 0, 0, 0);
 }
 
-/* ================== container left right==================== */
-.Container {
-    display: flex;
-    height: 100vh;
-    width: 100vw;
-}
+/* ================== container ==================== */
 
 /* =================== side bar ==================== */
 .container__sidebar {
     position: fixed;
     height: 100%;
-    /* flex container */
-    flex-grow: 1;
-
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
     justify-content: space-between;
     flex-basis: 0;
     width: 12%;
     background-color: #fff;
     padding: 2vh 1rem;
-    background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
+    background: #edeeef;
 }
 
-/* ---- side bar__logo------ */
+/* ----logo------ */
 .sidebar__logo {
     margin-bottom: 10vh;
 }
@@ -70,10 +63,11 @@ html *::-webkit-scrollbar-track {
 
 .sidebar__logo p {
     display: inline-block;
+    /* white-space: nowrap; */
     font-size: 1em;
 }
 
-/* ------- side-bar__option-------- */
+/* -------option-------- */
 .sidebar__option {
     flex-grow: 1;
     text-align: center;
@@ -84,37 +78,36 @@ html *::-webkit-scrollbar-track {
 
 .itemTab {
     margin-bottom: 25px;
+    width: 100%;
 }
 
+.sidebar__option .itemTab:nth-child(5) .button-option {
+    background-color: #4f7093;
+    color: #fff;
+}
 
-/* --------side-bar--button--------*/
-
-.button-16 {
+.button-option {
     display: flex;
     align-items: center;
-    justify-content: center;
     width: 100%;
-    height: 5vh;
     background-color: #f8f9fa;
-    border: 1px solid #f8f9fa;
-    border-radius: 4px;
-    padding: 0 10px;
-    box-sizing: border-box;
-    cursor: pointer;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
 }
 
-.button-16 img {
-    width: 3vh;
-    height: 3vh;
-    flex-shrink: 0;
-    margin: 0 1.5vw 0 0.2vw;
+.button-option {
+    font-size: 1.5rem;
 }
 
-.button-16 p {
-    flex-grow: 1;
-    text-align: left;
-    white-space: nowrap;
-    font-size: 1.2em;
+.button-option p {
+    display: block;
+    margin-left: 20px;
+}
+
+.button-option img {
+    margin-left: 10px;
+    width: 25px;
 }
 
 .sidebar__option {
@@ -123,70 +116,77 @@ html *::-webkit-scrollbar-track {
     gap: 1vh;
 }
 
-.itemTab {
-    width: 95%;
-}
-
-/* sellect statistic */
-.sidebar__option .itemTab:nth-child(5) .button-16 {
-    background-color: #26415E;
-    color: #fff;
-}
-
-/* --------side-bar__account------- */
+/* -------account------- */
 .sidebar__account {
     flex-grow: 0;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 3vh;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .account-menu {
     position: relative;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
 }
 
 .account-menu img {
-    width: 50px;
-    height: 50px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #4facfe;
+    margin-bottom: 10px;
 }
 
-.account-menu a {
-    color: black;
+.account-menu p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.account-menu--group-redirect {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding-left: 0;
+    margin: 0;
+}
+
+.account-menu--group-redirect a {
     text-decoration: none;
+    color: #4facfe;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
 }
 
-/* side-bar--profile */
-.account-sub-menu {
-    position: absolute;
-    top: 0em;
-    left: 6em;
-    display: none;
-    padding: 0 1em 0 4em;
-    background-color: #FFDEE9;
-    background-image: linear-gradient(90deg, #FFDEE9 0%, #B5FFFC 100%);
-
-    border-radius: 10%;
+.account-menu--group-redirect a:hover {
+    background-color: #e6f4ff;
+    color: #10375c;
 }
 
-.account-menu li:hover>.account-sub-menu {
-    display: block;
+.account-menu--group-redirect form button {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
 }
 
-.account-sub-menu li {
-    margin: 1em 0;
-}
-
-.account-sub-menu li:hover {
-    padding: 3px;
-    border-radius: 20px;
-    text-wrap: nowrap;
-    background-color: #FF9A8B;
-    background-image: linear-gradient(90deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+.account-menu--group-redirect form button:hover {
+    background-color: #e60000;
 }
 
 /* ==========content (right)=========== */
