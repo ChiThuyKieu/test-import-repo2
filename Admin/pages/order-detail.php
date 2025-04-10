@@ -426,38 +426,38 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
         <nav class="container__sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/sgu-coursework-web/Admin/assest/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../assest/images/logo/cirlce_white.PNG" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/1_overview.php'">
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/overview_icon.png" alt="overview_icon">
+                    <button class="button-16" onclick="window.location.href='overview.php'">
+                        <img src="../assest/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/2_customer.php'">
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/customer_icon.png" alt="customer_icon">
+                    <button class="button-16" onclick="window.location.href='customer.php'">
+                        <img src="../assest/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/3_product.php'">
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/product_icon.png" alt="product_icon">
+                    <button class="button-16" onclick="window.location.href='product.php'">
+                        <img src="../assest/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/4_order.php'">
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/order_icon.png" alt="order_icon">
+                    <button class="button-16" onclick="window.location.href="order.php'">
+                        <img src="../assest/images/icon/order_icon.png" alt="order_icon">
                         <p>Order</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/sgu-coursework-web/Admin/pages/5_statistic.php'">
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <button class="button-16" onclick="window.location.href='statistic.php'">
+                        <img src="../assest/images/icon/statistic_icon.png" alt="statistic_icon">
                         <p>Statistic</p>
                     </button>
                 </div>
@@ -465,7 +465,7 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/sgu-coursework-web/Admin/assest/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assest/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>

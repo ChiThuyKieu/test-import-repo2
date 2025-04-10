@@ -31,11 +31,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/admin/assets/fonts/stylesheet.css">
-    <link rel="stylesheet" href="/admin/assets/styles/reset.css">
-    <link rel="stylesheet" href="/admin/assets/styles/product.css">
-    <link rel="stylesheet" href="/admin/assets/responsive/mobile-tablet-responsive.css">
-    <link rel="stylesheet" href="/admin/assets/responsive/product-responsive.css">
+    <link rel="stylesheet" href="../assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="../assets/styles/reset.css">
+    <link rel="stylesheet" href="../assets/styles/product.css">
+    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
+    <link rel="stylesheet" href="../assets/responsive/product-responsive.css">
 </head>
 
 <body>
