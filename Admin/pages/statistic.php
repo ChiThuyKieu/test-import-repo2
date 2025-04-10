@@ -116,11 +116,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../assest/fonts/stylesheet.css">
-    <link rel="stylesheet" href="../assest/styles/reset.css">
-    <link rel="stylesheet" href="../assest/styles/style_04_statistic.css">
-    <link rel="stylesheet" href="../assest/responsive/01_mobile_tablet_responsive.css">
-    <link rel="stylesheet" href="../assest/responsive/statistic_responsive.css">
+
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="../assets/styles/reset.css">
+    <link rel="stylesheet" href="../assets/styles/statistic.css">
+    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
+    <link rel="stylesheet" href="../assets/responsive/statistic-responsive.css">
 </head>
 
 <body>
