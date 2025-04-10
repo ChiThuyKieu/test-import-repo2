@@ -117,10 +117,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../assest/fonts/stylesheet.css">
-    <link rel="stylesheet" href="../Admin/assest/styles/reset.css">
-    <link rel="stylesheet" href="../Admin/assest/styles/style_04_statistic.css">
-    <link rel="stylesheet" href="../Admin/assest/responsive/01_mobile_tablet_responsive.css">
-    <link rel="stylesheet" href="../Admin/assest/responsive/statistic_responsive.css">
+    <link rel="stylesheet" href="../assest/styles/reset.css">
+    <link rel="stylesheet" href="../assest/styles/style_04_statistic.css">
+    <link rel="stylesheet" href="../assest/responsive/01_mobile_tablet_responsive.css">
+    <link rel="stylesheet" href="../assest/responsive/statistic_responsive.css">
 </head>
 
 <body>
