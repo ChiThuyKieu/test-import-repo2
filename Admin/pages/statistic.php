@@ -118,9 +118,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="../assets/styles/reset.css">
-    <!-- font jetbrains -->
     <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="../assets/styles/reset.css">
     <link rel="stylesheet" href="../assets/styles/statistic.css">
     <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
     <link rel="stylesheet" href="../assets/responsive/statistic-responsive.css">
@@ -252,7 +251,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/sgu-coursework-web/admin/index.php">Log out</a></li>
+                            <li><a href="index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>

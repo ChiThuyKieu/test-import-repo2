@@ -74,32 +74,32 @@
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='/admin/pages/overview.php'">
+                    <button class="button-option" onclick="window.location.href='overview.php'">
                         <img src="/admin/assets/images/icon/overview_icon.png" alt="overview_icon">
                         <p>Overview</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='/admin/pages/customer.php'">
+                    <button class="button-option" onclick="window.location.href='customer.php'">
                         <img src="/admin/assets/images/icon/customer_icon.png" alt="customer_icon">
                         <p>Customer</p>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='/admin/pages/product.php'">
+                    <button class="button-option" onclick="window.location.href='product.php'">
                         <img src="/admin/assets/images/icon/product_icon.png" alt="product_icon">
                         <p>Product</p>
                     </button>
                 </div>
             </div>
             <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='/admin/pages/order.php'">
+                <button class="button-option" onclick="window.location.href='order.php'">
                     <img src="/admin/assets/images/icon/order_icon.png" alt="order_icon">
                     <p>Order</p>
                 </button>
             </div>
             <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='/admin/pages/statistic.php'">
+                <button class="button-option" onclick="window.location.href='statistic.php'">
                     <img src="/admin/assets/images/icon/statistic_icon.png" alt="statistic_icon">
                     <p>Statistic</p>
                 </button>
@@ -107,7 +107,7 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/admin/assets/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
