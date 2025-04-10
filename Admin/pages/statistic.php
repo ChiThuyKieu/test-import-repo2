@@ -249,7 +249,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/sgu-coursework-web/Admin/index.php">Log out</a></li>
+                            <li><a href="index.php">Log out</a></li>
                         </ul>
                     </li>
                 </ul>
