@@ -385,6 +385,29 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
             margin-bottom: 15px;
         }
 
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .items-table th, .items-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .items-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+
         .product-cell {
             flex-direction: column;
             align-items: flex-start;
@@ -426,11 +449,83 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
             background-color: white;
         }
 
+
         .order-header,
         .order-summary,
         .order-items,
         .order-totals {
             margin-bottom: 20px;
+
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .btn-print {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background-color: #27ae60;
+        }
+        
+        @media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .customer-info, .order-info {
+                flex-basis: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .product-cell {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .product-image {
+                margin-bottom: 10px;
+            }
+            
+            .items-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        @media print {
+            .actions, nav, .container__sidebar {
+                display: none;
+            }
+            
+            .order-detail-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .order-header, .order-summary, .order-items, .order-totals {
+                margin-bottom: 20px;
+            }
         }
     }
     </style>
@@ -606,13 +701,13 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
                     <a href="5_statistic.php" class="btn btn-secondary">
                         <i class="fas fa-arrow-left"></i> Back to Statistics
                     </a>
-                    <a href="4_order.php" class="btn btn-secondary">
+                    <a href="order.php" class="btn btn-secondary">
                         <i class="fas fa-list"></i> All Orders
                     </a>
                     <button onclick="window.print()" class="btn btn-print">
                         <i class="fas fa-print"></i> Print
                     </button>
-                    <a href="#" class="btn btn-primary">
+                    <a href="order.php" class="btn btn-primary">
                         <i class="fas fa-edit"></i> Update Status
                     </a>
                 </div>
