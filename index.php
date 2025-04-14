@@ -1,3 +1,24 @@
+<?php
+    include_once('User/config.php');
+
+
+//     echo '<pre>';
+// print_r($_SESSION);
+// echo '</pre>';
+    $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
+    // echo $_SESSION['image_url'];
+    // if (!empty($id)) {
+    //     $query = $conn->query("SELECT * FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+        
+    //     if ($query && $query->num_rows > 0) {
+    //         $row = $query->fetch_assoc();
+            
+    //         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "/User/IMG_VID/icon/user.png";
+            
+    //     }
+        
+    // }
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -97,15 +118,32 @@
         <form action="User/product-result_of_searching/result_1(no user).html">
             <div class="searchbox_wrapper">
                 <input type="text" class="searchbox" placeholder="SEARCH">
-                <img class="search-icon" src="/User/IMG_VID/icon/search.png" alt="search icon">
+                <img class="search-icon" src="User/IMG_VID/icon/search.png" alt="search icon">
             </div>
         </form>
-        <a href="User/bag_page/bag(no user).html"><img class="bag_position" src="User/IMG_VID/icon/gio_hang.png"
-                alt="bag"></a>
-        <a href="/User/signin_page/signin.html" style="text-decoration: none;">
-            <p class="signin_button">SIGN IN</p>
-            <img class="user_position" src="User/IMG_VID/icon/user.png" alt="user_img">
-        </a>
+        <a href="User/bag_page/bag(no user).html"><img class="bag_position" src="User/IMG_VID/icon/gio_hang.png" alt="bag"></a>
+        
+        <?php
+            if($id == NULL){?>
+                <a href="User/signin_page/signin.php" style="text-decoration: none;">
+                <p class="signin_button">SIGN IN</p>
+                <img class="user_position" src="User/IMG_VID/icon/user.png" alt="user_img">
+            </a> <?php
+            } else { ?>
+                    <a href="User/userpage/userpage.php">
+                        <p class="user_name"><?= $_SESSION['username'] ?></p>
+                        <?php
+                            if($_SESSION['image_url'] == NULL || $_SESSION['image_url'] == ""){
+                                ?><img class="user_position" src="User/IMG_VID/icon/user2.png" alt="user_img"><?php
+                            }
+                            else{
+                                ?><img style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
+                                    class="user_position" src="User/IMG_VID/<?= $_SESSION['image_url'] ?>" alt="user_img"><?php
+                            }
+                        ?>
+                    </a>
+             <?php }
+        ?>
 
         <label for="menu-checkbox"><img class="option-mobile_position" src="User/IMG_VID/icon/baque.png"
                 alt="option"></label>

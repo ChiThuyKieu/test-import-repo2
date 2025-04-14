@@ -1,10 +1,36 @@
+<?php
+    include_once("../config.php");
+    $thongbao = "";
+
+    if(isset($_POST['submit'])){
+        $username = $_POST['username'];
+        $password = $_POST['password'];
+        $checkvar = $conn->query("SELECT * FROM `users` WHERE `username` = '".$conn->real_escape_string($username)."'")->fetch_array();
+        if($username == "" || $password == ""){
+            $thongbao = "Please fill in all fields!";
+        } elseif (preg_match('/[^a-zA-Z0-9]/', $username)) {
+            $thongbao = "Username must not contain special characters!";
+        } elseif (empty($checkvar)){
+            $thongbao = "Username is unavailable!";
+        } elseif (!password_verify($password, $checkvar['password'])){
+            $thongbao = "Password is wrong!";
+        } else {
+            $_SESSION['id'] = $checkvar['id'];
+            $_SESSION['username'] = $checkvar['username'];
+
+            echo '<script> location.href = "../../index.php" </script>';
+        }
+    }
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="signup.css">
-    <link rel="stylesheet" href="signup_reponsive.css">
+    <link rel="stylesheet" href="signin.css">
+    <link rel="stylesheet" href="signin_reponsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,15 +75,21 @@
         </div>
     </a>
 
-    <div class="signup_table">
-        <p><span class="title"><b>SIGN UP</b></span></p>
-        <input type="text" class="infor_box in1" placeholder="NAME">
-        <input type="text" class="infor_box in2" placeholder="EMAIL">
-        <input type="text" class="infor_box in3" placeholder="PASSWORD">
-        <a href="../signin_page/signin.html"><u>Already have an account</u></a>
-        <a href="/home(user).html" style="text-decoration: none;">
-            <div class="signup_button">SIGN UP</div>
+
+    <form class="signin_table" method="POST">
+        <p><span class="title"><b>SIGN IN</b></span></p>
+
+        <!-- Đặt thông báo trong một div riêng biệt -->
+        <?php if ($thongbao != "") { ?>
+            <div style="z-index: 2 ;position: absolute; margin-top: 7vw; top: 0; color: red;"><?= $thongbao ?></div>
+        <?php } ?>
+
+        <input type="username" class="infor_box in1" placeholder="USERNAME" id="username" name="username">
+        <input type="password" class="infor_box in2" placeholder="PASSWORD" id="password" name="password">
+        <a href="../signup_page/signup.php" style="text-decoration: none;">
+            <div><u>SIGN UP</u></div>
         </a>
+        <button class="signin_button" type="submit" id="submit" name="submit">SIGN IN</button>
     </div>
 
     <div class="icon_tag">

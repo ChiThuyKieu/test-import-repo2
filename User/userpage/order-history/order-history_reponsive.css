@@ -99,31 +99,51 @@
 
 
 
+
+
+
+
     .box_top2 {
         height: 8vw;
         top: 18vw;
     }
 
-
-
     .title {
-        top: 35vw;
-        left: 2.5vw;
-        font-size: 5vw;
-        font-weight: 700;
+        top: 42vw;
+        font-size: 6vw;
     }
 
-    .content_table {
-        width: 95vw;
-        top: 48vw;
+    .orderhistory_table {
+        width: 100vw;
+        top: 60vw;
+        overflow-x: auto;
     }
 
-    .content_table h2 {
-        font-size: 5vw;
+    thead th {
+        font-size: 4vw;
+        white-space: nowrap;
+        padding: 2vw;
+        border: 0.4vw solid #cacaca;
     }
 
-    .content_table p {
-        font-size: 3vw;
+    tbody td {
+        white-space: nowrap;
+        padding: 5vw;
+        border: 0.4vw solid #cacaca;
+        font-size: 4vw;
+        line-height: normal;
+    }
+
+    .back_button {
+        width: 40vw;
+        height: 12vw;
+        border-radius: 10vw;
+        font-size: 4vw;
+        border: 0.2vw solid #000;
+        margin-top: 5vw;
+        position: fixed;
+        top: 87.5vh;
+        left: 2vw;
     }
 
 
@@ -223,7 +243,6 @@
         height: auto;
     }
 
-
     .bag_position {
         width: 5vw;
         top: 8.65vw;
@@ -243,35 +262,64 @@
         top: 9vw;
     }
 
+
+
+
+
+
     .box_top2 {
         height: 12vw;
         top: 18vw;
     }
 
-
-
-
-
-
     .title {
-        top: 35vw;
-        left: 2.5vw;
-        font-size: 3vw;
-        font-weight: 700;
+        top: 40vw;
+        font-size: 5vw;
     }
 
-    .content_table {
-        width: 95vw;
-        top: 42vw;
+    .orderhistory_table {
+        width: 94vw;
+        top: 50vw;
     }
 
-    .content_table h2 {
-        font-size: 2.5vw;
+    .orderhistory_table h2 {
+        margin-bottom: 4vw;
+        font-size: 4vw;
     }
 
-    .content_table p {
-        font-size: 1.8vw;
+    thead th {
+        font-size: 2vw;
+        padding: 1vw;
+        border: 0.2vw solid #cacaca;
     }
+
+    tbody td {
+        padding: 0.8vw 1.3889vw;
+        border: 0.2vw solid #cacaca;
+        font-size: 2vw;
+        line-height: 3vw;
+    }
+
+    .back_button {
+        width: 25vw;
+        height: 6vw;
+        font-size: 2vw;
+        border: 0.2vw solid #000;
+        margin-top: 5vw;
+        top: 111vw;
+        left: 3vw;
+    }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -280,7 +328,7 @@
 
     .option_bottom {
         height: 27vw;
-        top: 121vw
+        top: 130vw
     }
 
     .text_bottom {
@@ -320,7 +368,7 @@
 
     .copyright {
         height: 3vw;
-        top: 148vw;
+        top: 157vw;
         font-size: 2vw;
     }
 

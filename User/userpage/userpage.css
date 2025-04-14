@@ -1,0 +1,1204 @@
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+
+/* THEM CSS */
+body a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.bag_position:hover {
+    transform: scale(1.2);
+}
+
+.signin_button:hover {
+    transform: scale(1.2);
+}
+
+.user_position:hover {
+    transform: scale(1.2);
+}
+
+.each_box img:hover {
+    box-shadow: 0.5vw 0.5vw 0.5vw 0 rgba(0, 0, 0, 0.25);
+}
+
+.text_bottom p:hover {
+    text-decoration: underline;
+}
+
+/* KET THUC THEM CSS */
+.box_top {
+    width: 100vw;
+    height: 2.78vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 0vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    /* Căn giữa theo trục dọc */
+    justify-content: center;
+    /* Căn giữa theo trục ngang */
+    text-align: center;
+    /* Căn giữa văn bản */
+    color: #7b7b7b;
+
+}
+
+.box_top h1 {
+    font-size: 1.11vw;
+    font-weight: normal
+}
+
+
+
+
+.container {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    position: absolute;
+    top: 2.78vw;
+    left: 0vw;
+}
+
+.container p {
+    font-weight: normal;
+    padding: 0;
+}
+
+.menu {
+    width: 25%;
+    max-height: 100%;
+    padding: 1.38889vw 0 0 0;
+    background-color: #dcdcdc;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5.7638889vw;
+
+}
+
+.logo img {
+    width: 5.416667vw;
+    height: auto;
+}
+
+.logo p {
+    font-size: 1.9444vw;
+    font-weight: 700;
+    margin-left: 1.25vw;
+}
+
+/* .button_container {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} */
+
+/* .button_container :first-child {
+    box-shadow: inset 0 0 0 0.2vw black;
+    border: #000;
+} */
+
+/* .button {
+    width: 100%;
+    height: 4.16667vw;
+    background-color: #EFEFEF;
+    border-radius: 10vw;
+    border: 0.11vw solid #FFF;
+    box-shadow: 0.2777vw 0.2777vw 0.7638889vw 0 rgb(0, 0, 0, 0.25);
+    margin-bottom: 3.47222vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.527778vw;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 2vw;
+    box-sizing: border-box;
+}
+
+.button:hover {
+    background-color: #000;
+    color: #FFF;
+    border: solid #000;
+} */
+/* #profile {
+    width: 100%;
+    height: fit-content;
+} */
+
+.danhmuc {
+    width: 17.36111vw;
+    height: 4.16667vw;
+    background-color: #EFEFEF;
+    border-radius: 10vw;
+    border: 0.11vw solid #FFF;
+    box-shadow: 0.2777vw 0.2777vw 0.7638889vw 0 rgb(0, 0, 0, 0.25);
+    margin-bottom: 3.47222vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.527778vw;
+    font-weight: 700;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.danhmuc:hover {
+    background-color: #000;
+    color: #FFF;
+    border: solid #000;
+}
+
+.button_logout {
+    width: 75%;
+    height: 4.16667vw;
+    background-color: #000;
+    border-radius: 5vw;
+    border: 0.11vw solid #FFF;
+    box-shadow: 0.2777vw 0.2777vw 0.7638889vw 0 rgb(0, 0, 0, 0.25);
+    color: #FFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.527778vw;
+    cursor: pointer;
+    padding: 0 2vw;
+    box-sizing: border-box;
+}
+
+.button_logout:hover {
+    background-color: #ca1f1f;
+    font-size: 1.65vw;
+    font-weight: 700;
+}
+
+/* ------------------------------BẮT ĐẦU CSS PROFILE------------------------------ */
+.profile {
+    width: 75%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    background-color: #f2f2f2;
+    position: relative;
+
+}
+
+
+.avatar {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.38889vw 0 1.875vw 0;
+    box-sizing: border-box;
+    background-color: #FFF;
+
+}
+
+.avatar img {
+    width: 11.805556vw;
+    height: 11.805556vw;
+    margin-bottom: 1.1111vw;
+}
+
+.name {
+    margin: 1.1111vw 0 0 0;
+    font-size: 2.430556vw;
+    font-weight: 700;
+}
+
+.file-upload {
+    margin: 20px;
+}
+
+.change {
+    margin: 2.0138889vw 0 0 0;
+    font-size: 1.1805556vw;
+    color: #7b7b7b;
+    cursor: pointer;
+}
+
+.change:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.infor_user {
+    width: 100%;
+    height: fit-content;
+    padding: 4vw 3vw 0 6.94444vw;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+}
+
+.infor_user p {
+    margin: 0;
+    font-size: 1.25vw;
+}
+
+.content_infor {
+    width: fit-content;
+    max-width: 61.1111vw;
+    display: flex;
+    flex-direction: column;
+    line-height: 3.8vw;
+}
+
+.set-container {
+    font-family: 'JetBrains Mono', monospace;
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+}
+
+.set-container input:focus {
+    outline: none;
+}
+
+
+.save-button {
+    margin: 0vw;
+    /* Đẩy nút về phía bên phải */
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background-color: #0056b3;
+}
+
+.first_name {
+    width: fit-content;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    /* padding: 2vw 3vw; */
+    /* font-weight: 600; */
+    border: none;
+    background-color: #e2e2e2;
+    font-size: 1.66667vw;
+
+}
+
+.last_name {
+    width: fit-content;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+
+}
+
+.birth {
+    width: 10vw;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+
+}
+
+.sex {
+    width: 10vw;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+
+}
+
+.mail {
+    width: 30vw;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+
+}
+
+.phone {
+    width: 13vw;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+}
+
+.address {
+    width: 50vw;
+    height: fit-content;
+    margin: 0 0 0 1.52778vw;
+    font-weight: 600;
+    border: none;
+    background-color: transparent;
+    font-size: 1.66667vw;
+}
+
+.edit_icon {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    cursor: pointer;
+}
+
+.custom-icon {
+    font-size: 1.5vw;
+    color: #7b7b7b;
+}
+
+.custom-icon:hover {
+    color: #000000;
+    transform: scale(1.3);
+}
+
+
+.custom-done {
+    font-size: 2.5vw;
+    color: #7b7b7b
+}
+
+.custom-done:hover {
+    color: #000000;
+    transform: scale(1.3);
+
+}
+
+/* ------THÊM------ */
+.info-block {
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+    margin-bottom: 1.5vw;
+    cursor: pointer;
+}
+
+.label {
+    font-weight: bold;
+    font-size: 1.25vw;
+    white-space: nowrap;
+    min-width: 10vw;
+    /* điều chỉnh theo chiều dài label tối thiểu bạn muốn */
+}
+
+.info-display {
+    display: flex;
+    align-items: center;
+    font-size: 1.66667vw;
+    font-weight: 600;
+    color: #333;
+    padding: 0;
+    gap: 1vw;
+    position: relative;
+    /* Thêm position relative để dễ dàng đặt nút chỉnh sửa */
+}
+
+.info-display span {
+    font-weight: bolder;
+    font-size: 1.66667vw;
+}
+
+.edit-button {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5vw;
+    margin-left: 1vw;
+    color: #7b7b7b;
+    transition: all 0.2s ease;
+    /* position: absolute; */
+    /* Đảm bảo nút chỉnh sửa luôn ở vị trí cố định */
+    right: 0;
+    /* Đặt nút chỉnh sửa ở bên phải */
+}
+
+.info-display:hover .edit-button {
+    display: inline;
+    /* Chỉ hiển thị nút khi hover vào info-display */
+    color: #000;
+    /* Thay đổi màu sắc khi hover */
+}
+
+.info-block:hover .edit-button {
+    display: inline;
+    /* Chỉ hiển thị nút khi hover vào info-display */
+    color: #000;
+    /* Thay đổi màu sắc khi hover */
+}
+
+.edit-form {
+    display: none;
+    align-items: center;
+    gap: 1vw;
+    padding: 0;
+    margin: 0;
+}
+
+/* ------KẾT THÚC THÊM------ */
+
+
+/* ------------------------------KẾT THÚC CSS PROFILE------------------------------ */
+
+
+/* ---------------------------BẮT ĐẦU CSS PAYMENT METHOD--------------------------- */
+.payment {
+    width: 75%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #f2f2f2;
+    padding: 3vw 0 3vw 6.13402778vw;
+    box-sizing: border-box;
+}
+
+.methods_container {
+    width: 100%;
+    display: flex;
+    justify-content: right;
+}
+
+.methods_table {
+    width: fit-content;
+    height: fit-content;
+    background-color: #2A2A2A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4.5138889vw 0 0;
+    box-sizing: border-box;
+    color: #FFF;
+    gap: 3.819444vw;
+    border-radius: 0.8vw 0 0 0.8vw;
+
+}
+
+.methods_table button {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.6667vw;
+    font-weight: 700;
+    margin: 0;
+    background-color: #FFF;
+    border: 0.347222vw solid #2A2A2A;
+    border-radius: 0.8vw;
+    color: black;
+    padding: 0.13vw 0.48611vw;
+}
+
+.methods_table button:hover {
+    background: linear-gradient(to right, #a48d49, #cdb15d, #ddc06e, #d2a938);
+    color: rgb(255, 255, 255);
+}
+
+.cards_and_infor {
+    width: 100%;
+    height: fit-content;
+    /* padding: 0 4.513889vw 0 6.134vw; */
+    margin-top: 2.2916667vw;
+    /* box-sizing: border-box; */
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.cards {
+    width: 32%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.each_card {
+    width: 93.3%;
+    height: 13.5416667vw;
+    padding: 2vw;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 1.38889vw;
+    box-shadow: 0.8333vw 0.8333vw 1.1111vw 0 rgb(0, 0, 0, 0.25);
+    cursor: pointer;
+    margin-top: 1.6vw;
+}
+
+.delete_card1,
+.delete_card2 {
+    display: none;
+    font-size: 1.5vw;
+}
+
+/* .each_card:first-child:hover~.delete_card1 {
+    display: block;
+}
+
+.each_card:nth-child(2):hover~.delete_card2 {
+    display: block;
+} */
+
+.selected {
+    transform: scale(1.12);
+}
+
+.cards .each_card:nth-child(1) {
+    background: linear-gradient(to right, #2f2f2f, #484848);
+    margin-top: 0;
+
+}
+
+.cards .each_card:nth-child(2) {
+    background: linear-gradient(to right, #7c7c7caa, #cbcbcbaa);
+}
+
+.cards .each_card:nth-child(3) {
+    background: linear-gradient(to right, #2f2f2faa, #777777aa);
+}
+
+.infor_card {
+    width: 77%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.infor_card p:nth-child(1) {
+    margin: 0;
+    font-size: 0.97222vw;
+    font-weight: 400;
+}
+
+.infor_card p:nth-child(2) {
+    margin: 0.83333vw 0 2.1vw 0;
+    font-size: 1.388889vw;
+    font-weight: 700;
+}
+
+.infor_card p:nth-child(3) {
+    margin: 0;
+    font-size: 0.97222vw;
+    font-weight: 700;
+}
+
+.infor_card p:nth-child(4) {
+    margin: 0;
+    font-size: 0.97222vw;
+    font-weight: 400;
+}
+
+
+/* Card 1 */
+.cards .each_card:nth-child(1) .infor_card p:nth-child(1) {
+    color: #AA8F37;
+}
+
+.cards .each_card:nth-child(1) .infor_card p:nth-child(2) {
+    color: #F6CD46;
+}
+
+.cards .each_card:nth-child(1) .infor_card p:nth-child(3) {
+    color: #F6CD46;
+}
+
+.cards .each_card:nth-child(1) .infor_card p:nth-child(4) {
+    color: #F6CD46;
+}
+
+.cards .each_card:nth-child(1) .logo_method p {
+    color: #F6CD46;
+}
+
+
+/* card 2 */
+.cards .each_card:nth-child(2) .infor_card p:nth-child(1) {
+    color: #666;
+}
+
+.cards .each_card:nth-child(2) .infor_card p:nth-child(2) {
+    color: #000;
+}
+
+.cards .each_card:nth-child(2) .infor_card p:nth-child(3) {
+    color: #000;
+}
+
+.cards .each_card:nth-child(2) .infor_card p:nth-child(4) {
+    color: #000;
+}
+
+.cards .each_card:nth-child(2) .logo_method p {
+    color: #000;
+}
+
+
+.delete-card-btn {
+    font-size: 1.5vw;
+    padding: 2vw 100% 0 100%;
+    display: none;
+    background-color: transparent;
+}
+
+.each_card:hover+.delete-card-btn {
+    display: flex;
+}
+
+.delete-card-btn:hover {
+    display: flex;
+}
+
+
+
+.logo_method {
+    height: 100%;
+    width: 3vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: end;
+
+}
+
+.logo_method img {
+    width: 100%;
+    max-height: 100%;
+    /* object-fit: cover; */
+}
+
+.logo_method p {
+    margin: 0;
+    font-size: 0.9vw;
+    font-weight: 100;
+}
+
+
+
+.add {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0.12vw solid #7b7b7b;
+}
+
+.custom-add {
+    font-size: 3vw;
+    color: #7b7b7b;
+}
+
+/* Hien thi luc sua */
+#addCardForm {
+    margin-right: 10%;
+}
+
+.infor {
+    width: 46%;
+    height: fit-content;
+    margin-right: 4.5138889vw;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.infor p {
+    font-size: 1.38889vw;
+    color: #5c5c5c;
+    margin: 3.125vw 20vw 1.52778vw 0;
+    white-space: nowrap;
+}
+
+.infor p:first-child {
+    margin-top: 0;
+}
+
+.infor>p:nth-of-type(4) {
+    margin-right: 16vw;
+}
+
+.infor input.text_box:nth-of-type(3) {
+    width: 40%;
+    margin-right: 18vw;
+    white-space: nowrap;
+}
+
+.infor input.text_box:nth-of-type(4) {
+    width: 40%;
+}
+
+.infor img {
+    width: 4vw;
+    height: fit-content;
+
+}
+
+.text_box {
+    width: 100%;
+    border: none;
+    outline: none;
+    border-bottom: 0.2vw solid #000;
+    background-color: #f2f2f2;
+    padding-bottom: 0.69444vw;
+    font-size: 1.38889vw;
+    font-weight: 600;
+}
+
+.add_button {
+    max-width: fit-content;
+    height: 3.47222vw;
+    border-radius: 3vw;
+    border: 0.2vw solid #000;
+    font-size: 1.38889vw;
+    color: #000;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0vw;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 0 1vw;
+}
+
+.add_button:hover {
+    background-color: #000;
+    color: #FFF;
+}
+
+/* Nút Cancel xám hơn */
+.add_button.cancel {
+    background-color: #b9b9b9;
+    color: #000;
+    border-color: #000000;
+}
+
+.add_button.cancel:hover {
+    border: solid #ca1f1f;
+    background-color: #ca1f1f;
+    color: #fff;
+}
+
+/* Hàng nút */
+.button-row {
+    display: flex;
+    gap: 2vw;
+    margin-top: 2vw;
+
+}
+
+/* Select box đồng bộ với input */
+.infor select.text_box {
+    border: none;
+    border-bottom: 0.2vw solid #000;
+    background-color: #f2f2f2;
+    font-size: 1.38889vw;
+    font-weight: 600;
+    padding: 0.4vw 0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+
+/* ---------------------------KẾT THÚC CSS PAYMENT METHOD--------------------------- */
+
+/* ---------------------------BẮT ĐẦU CSS ACCOUNT SETTING--------------------------- */
+
+.details {
+    width: 75%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #f2f2f2FF;
+    padding: 2.4305556vw 5.9027778vw 0 5.9027778vw;
+    box-sizing: border-box;
+}
+
+.details p {
+    margin: 0;
+}
+
+.details h2 {
+    margin: 0;
+    font-size: 2.2222vw;
+    font-weight: 700;
+}
+
+.content_and_edit {
+    margin-top: 5.5556vw;
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content_and_edit p {
+    font-size: 1.388889vw;
+    font-weight: normal;
+}
+
+.content {
+    width: 95%;
+    height: 100%;
+    line-height: 4vw;
+
+}
+
+
+.country {
+    display: flex;
+    font-size: 1.388889vw;
+    align-items: center;
+    gap: 3vw;
+
+}
+
+
+.country option {
+    width: fit-content;
+}
+
+select {
+    width: 9.02788vw;
+    padding: 0.5556vw;
+    box-sizing: border-box;
+    font-size: 1.1111vw;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+}
+
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0.347222vw rgba(0, 123, 255, 0.5);
+}
+
+.email,
+.password,
+.pincode,
+.device {
+    display: flex;
+    gap: 3vw;
+    align-items: center;
+}
+
+.country input,
+.email input,
+.password input,
+.pincode input,
+.device input {
+    width: 20vw;
+    font-size: 1.2vw;
+    font-weight: normal;
+    background-color: #f2f2f2;
+    border: 0;
+    outline: none;
+}
+
+.deletd_account {
+    margin-top: 4vw;
+    width: 18.75vw;
+    height: 4.16667vw;
+    background-color: #000;
+    border-radius: 6vw;
+    color: #FFF;
+    font-size: 1.527778vw;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+}
+
+.deletd_account:hover {
+    background-color: #ca1f1f;
+}
+
+
+
+.edit_container {
+    width: 5%;
+    height: 100%;
+    display: flex;
+    justify-content: right;
+}
+
+.custom-edit {
+    width: fit-content;
+    height: fit-content;
+    font-size: 2vw;
+    color: #909090;
+    cursor: pointer;
+}
+
+.custom-edit:hover {
+    color: #000;
+}
+
+/* ---------------------------KẾT THÚC CSS ACCOUNT SETTING--------------------------- */
+
+/* ----------------------------BẮT ĐẦU CSS HISTORY ORDER---------------------------- */
+
+.searchbox_wrapper {
+    position: relative;
+    top: 3.1vw;
+    left: 25.1vw;
+    width: 13.19444vw;
+    margin: 0 auto;
+}
+
+.searchbox {
+    width: 100%;
+    height: 2.5vw;
+    border: none;
+    border-radius: 2.0833vw;
+    background-color: #EBEBEB;
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
+    box-sizing: border-box;
+    font-size: 1vw;
+}
+
+.searchbox:focus {
+    border: 0.13889vw solid #7ebd78;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.55vw;
+    transform: translateY(-50%);
+    width: 1.73611vw;
+    height: auto;
+    pointer-events: none;
+}
+
+
+.bag_position {
+    display: flex;
+    width: 2.15vw;
+    height: auto;
+    position: absolute;
+    top: 3.81944vw;
+    right: 15.2083vw;
+}
+
+.signin_button {
+    width: 5.8461vw;
+    height: 1.875vw;
+    background-color: #EBEBEB;
+    border-radius: 1.389vw;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 2.9vw;
+    right: 6.25vw;
+}
+
+
+.user_name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: right;
+    padding: auto;
+    color: #5c5c5c;
+    font-size: 0.90278vw;
+    position: absolute;
+    top: 3.5vw;
+    right: 5.8vw;
+}
+
+.user_position {
+    display: flex;
+    width: 1.8056vw;
+    height: auto;
+    position: absolute;
+    top: 3.9583vw;
+    right: 3.40278vw;
+}
+
+
+.option-mobile_position {
+    display: none;
+    width: 5vw;
+    height: auto;
+    position: absolute;
+    top: 9.24vw;
+    right: 6vw;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 6.944vw;
+    left: 0vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.11vw;
+    color: #000000;
+}
+
+
+
+
+.title {
+    margin-top: 0;
+    position: absolute;
+    top: 15.27778vw;
+    left: 50vw;
+    transform: translateX(-50%);
+    font-size: 2.083333vw;
+    font-weight: 700;
+}
+
+.orderhistory_table {
+    text-align: center;
+    width: 89.58333vw;
+    position: absolute;
+    top: 18.75vw;
+    left: 50vw;
+    transform: translateX(-50%);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #d9d9d9;
+    font-weight: 700;
+    font-size: 1.3889vw;
+    padding: 0.486111vw;
+    border: 0.07vw solid #cccccc;
+}
+
+tbody td {
+    background-color: #ebebeb;
+    text-align: center;
+    padding: 0.8vw 1.3889vw;
+    border: 0.07vw solid #cccccc;
+    font-size: 1.3889vw;
+}
+
+tbody td:nth-child(5) {
+    text-align: left;
+}
+
+
+/* ----------------------------BẮT ĐẦU CSS HISTORY ORDER---------------------------- */
+
+
+
+.option_bottom {
+    width: 100vw;
+    height: 14.23611vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    top: 62vw;
+    left: 0vw;
+}
+
+.text_bottom {
+    /*bo tri va tao o text */
+    white-space: nowrap;
+    /* gap: 2.778vw; */
+    font-size: 0.97222vw;
+    color: #7b7b7b;
+    line-height: 1.1vw;
+    text-align: left;
+    margin-bottom: 0.83333vw;
+    position: absolute;
+    top: 1.5vw;
+}
+
+.text_bottom span {
+    font-size: 1.18056vw;
+    color: #000;
+}
+
+.text1 {
+    position: absolute;
+    left: 23.3333vw;
+}
+
+.text2 {
+    position: absolute;
+    left: 36.1111vw;
+}
+
+.text3 {
+    position: absolute;
+    left: 51.041667vw;
+}
+
+.text4 {
+    position: absolute;
+    left: 62.361111vw;
+}
+
+
+.copyright {
+    width: 100vw;
+    height: 1.875vw;
+    background-color: #7b7b7b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.180556vw;
+    position: absolute;
+    top: 76.23611vw;
+    left: 0vw;
+    color: #FFF;
+}
