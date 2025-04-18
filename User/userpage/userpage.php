@@ -83,15 +83,37 @@ ini_set('display_errors', 1);
             if (!empty($_POST['email'])) $email = trim($_POST['email']);
             if (!empty($_POST['phone'])) $phone = $_POST['phone'];
             if (!empty($_POST['address'])) $address = $_POST['address'];
+            
+            // Tách địa chỉ thành ward, district, city nếu có
+            $ward = $district = $city = "";
+
+            if (!empty($address)) {
+            // Tìm "Phường " đến dấu ","
+                if (preg_match('/Phường\s+([^,]+)/u', $address, $matches)) {
+                    $ward = $matches[1];
+                }
+            
+            // Tìm "Quận " đến dấu ","
+                if (preg_match('/Quận\s+([^,]+)/u', $address, $matches)) {
+                    $district = $matches[1];
+                }
+            
+            // Tìm "Thành phố " đến dấu ","
+                if (preg_match('/Thành phố\s+([^,]+)/u', $address, $matches)) {
+                    $city = $matches[1];
+                }
+            }
+
 
             // Kiểm tra xem những trường tối thiểu có hợp lệ không (tuỳ chọn)
             if (empty($first_name) || empty($last_name) || empty($email) || !$date_of_birth) {
                 echo "<script>alert('Please fill in all required fields: First Name, Last Name, Date of Birth, Email');</script>";
             } else {
                 // Cập nhật vào database
-                $stmt = $conn->prepare("UPDATE customers SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=? WHERE id=?");
+                $stmt = $conn->prepare("UPDATE customers SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=?, ward=?, district=?, city=? WHERE id=?");
                 $formatted_date = $date_of_birth->format('Y-m-d');
-                $stmt->bind_param("ssssssi", $first_name, $last_name, $formatted_date, $sex, $phone, $address, $id);
+                $stmt->bind_param("sssssssssi", $first_name, $last_name, $formatted_date, $sex, $phone, $address, $ward, $district, $city, $id);
+
                 $stmt->execute();
 
                 $stmt2 = $conn->prepare("UPDATE users SET email=? WHERE id=?");
@@ -119,7 +141,7 @@ ini_set('display_errors', 1);
             $stmt->bind_param("si", $first_name, $id);
             $stmt->execute();
             $_SESSION['first_name'] = $first_name;
-            echo "<script>alert('First name updated successfully!'); location.href='';</script>";
+            // echo "<script>alert('First name updated successfully!'); location.href='';</script>";
         }
 
         if (isset($_POST['save_last_name'])) {
@@ -128,7 +150,7 @@ ini_set('display_errors', 1);
             $stmt->bind_param("si", $last_name, $id);
             $stmt->execute();
             $_SESSION['last_name'] = $last_name;
-            echo "<script>alert('Last name updated successfully!'); location.href='';</script>";
+            // echo "<script>alert('Last name updated successfully!'); location.href='';</script>";
         }
 
         if (isset($_POST['save_date_of_birth'])) {
@@ -139,7 +161,7 @@ ini_set('display_errors', 1);
                 $stmt->bind_param("si", $formatted_date, $id);
                 $stmt->execute();
                 $_SESSION['date_of_birth'] = $input_date->format('d/m/Y');
-                echo "<script>alert('Date of birth updated successfully!'); location.href='';</script>";
+                // echo "<script>alert('Date of birth updated successfully!'); location.href='';</script>";
             } else {
                 echo "<script>alert('Invalid date format. Please use yyyy/mm/dd.');</script>";
             }
@@ -151,7 +173,7 @@ ini_set('display_errors', 1);
             $stmt->bind_param("si", $sex, $id);
             $stmt->execute();
             $_SESSION['sex'] = $sex;
-            echo "<script>alert('Sex updated successfully!'); location.href='';</script>";
+            // echo "<script>alert('Sex updated successfully!'); location.href='';</script>";
         }
 
         if (isset($_POST['save_email'])) {
@@ -163,7 +185,7 @@ ini_set('display_errors', 1);
             $stmt2->bind_param("si", $email, $id);
             $stmt2->execute();
             $_SESSION['email'] = $email;
-            echo "<script>alert('Email updated successfully!'); location.href='';</script>";
+            // echo "<script>alert('Email updated successfully!'); location.href='';</script>";
         }
 
         if (isset($_POST['save_phone'])) {
@@ -172,16 +194,34 @@ ini_set('display_errors', 1);
             $stmt->bind_param("si", $phone, $id);
             $stmt->execute();
             $_SESSION['phone'] = $phone;
-            echo "<script>alert('Phone number updated successfully!'); location.href='';</script>";
+            // echo "<script>alert('Phone number updated successfully!'); location.href='';</script>";
         }
 
         if (isset($_POST['save_address'])) {
             $address = trim($_POST['address']);
-            $stmt = $conn->prepare("UPDATE customers SET address=? WHERE id=?");
-            $stmt->bind_param("si", $address, $id);
+            $ward = $district = $city = "";
+
+            if (!empty($address)) {
+                // Tách ward, district, city từ address
+                if (preg_match('/Phường\s+([^,]+)/u', $address, $matches)) {
+                    $ward = $matches[1];
+                }
+                if (preg_match('/Quận\s+([^,]+)/u', $address, $matches)) {
+                    $district = $matches[1];
+                }
+                if (preg_match('/Thành phố\s+([^,]+)/u', $address, $matches)) {
+                    $city = $matches[1];
+                }
+            }
+
+            $stmt = $conn->prepare("UPDATE customers SET address=?, ward=?, district=?, city=? WHERE id=?");
+            $stmt->bind_param("ssssi", $address, $ward, $district, $city, $id);
             $stmt->execute();
+
             $_SESSION['address'] = $address;
-            echo "<script>alert('Address updated successfully!'); location.href='';</script>";
+            $_SESSION['ward'] = $ward;
+            $_SESSION['district'] = $district;
+            $_SESSION['city'] = $city;
         }
 
     ?>
@@ -427,7 +467,12 @@ ini_set('display_errors', 1);
                                 <button class="edit-button" type="button"><i class="fas fa-edit"></i></button>
                             </div>
                             <form method="POST" class="set-container edit-form" style="display: none;">
-                                <input type="text" class="address" name="address" value="<?= $_SESSION['address'] ?>">
+                                <input type="text" id="address" name="address" placeholder="ENTER ADDRESS..." autocomplete="off">
+                                <ul id="suggestions" style="border:1px solid #ccc; max-height:200px; overflow:auto;"></ul>
+                                <input type="hidden" name="ward" id="ward">
+                                <input type="hidden" name="district" id="district">
+                                <input type="hidden" name="city" id="city">
+
                                 <button type="submit" name="save_address" class="save-button">Save</button>
                             </form>
                         </div>
@@ -441,6 +486,8 @@ ini_set('display_errors', 1);
             
 
         </div>
+
+        <!-- Gợi ý địa chỉ -->
         <script>
         document.querySelectorAll('.edit-button').forEach(button => {
             button.addEventListener('click', () => {
@@ -449,58 +496,40 @@ ini_set('display_errors', 1);
                 block.querySelector('.edit-form').style.display = 'flex';
             });
         });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("address");
+            const suggestions = document.getElementById("suggestions");
+
+            input.addEventListener("input", function () {
+                const query = this.value;
+                if (query.length < 3) {
+                    suggestions.innerHTML = "";
+                    return;
+                }
+
+                fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&addressdetails=1`)
+                    .then(res => res.json())
+                    .then(data => {
+                        suggestions.innerHTML = "";
+                        data.forEach(item => {
+                            const li = document.createElement("li");
+                            li.textContent = item.display_name;
+                            li.style.cursor = "pointer";
+                            li.onclick = () => {
+                                input.value = item.display_name;
+                                suggestions.innerHTML = "";
+
+                                const addr = item.address;
+                            };
+
+                            suggestions.appendChild(li);
+                        });
+                    });
+            });
+        });
         </script>
 
-
-
-
-
-
-
-        <!-- <div class="option_bottom">
-            <div class="text_bottom">
-                <div class="text1">
-                    <span>BRAND</span>
-                    <p>ADIDAS</p>
-                    <p>NIKE</p>
-                    <p>YEEZY</p>
-                    <p>VANS</p>
-                    <p>BALENCIAGA</p>
-                </div>
-
-                <div class="text2">
-                    <span>ABOUT US</span>
-                    <p>OVERVIEW</p>
-                    <p>HISTORY</p>
-                    <p>FOUNDERS</p>
-                    <p>OBJECTIVES</p>
-                </div>
-
-                <div class="text3">
-                    <span>HELP</span>
-                    <p>PAY</p>
-                    <p>DELIVERY</p>
-                    <p>RETURN</p>
-                    <p>OTHER</p>
-                </div>
-
-                <div class="text4">
-                    <span>CONTACT US</span>
-                    <p>HOTLINE</p>
-                    <p>FACEBOOK</p>
-                    <p>INSTAGRAM</p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="copyright">
-            <p>© 2024 HSH STORE</p>
-        </div> -->
-
-
-
-    </body>
 
     </html>
 

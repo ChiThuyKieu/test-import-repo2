@@ -374,6 +374,14 @@ input[type="file"] {
     font-size: 1.66667vw;
 }
 
+#address {
+    width: 100%;
+    height: 2vw;
+    border: 0.2vw solid #2A2A2A;
+    border-radius: 0.3vw;
+
+}
+
 .edit_icon {
     width: fit-content;
     height: fit-content;
