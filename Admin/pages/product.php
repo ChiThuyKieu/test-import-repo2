@@ -27,16 +27,13 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <!--reset css-->
     <link rel="stylesheet" href="../assets/styles/reset.css">
+    <!-- font jetbrains -->
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <!--styles -->
+    <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/product.css">
-    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
-    <link rel="stylesheet" href="../assets/responsive/product-responsive.css">
 </head>
 
 <body>
@@ -68,7 +65,7 @@
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/admin/assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="/assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
@@ -120,43 +117,43 @@
     </div>
     <!-- PC -->
     <div class="Container">
-        <nav class="container__sidebar">
+        <nav class="sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='overview.php'">
+                    <a href="overview.php" class="button-option">
                         <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
+                        <span>Overview</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='customer.php'">
+                    <a href="customer.php" class="button-option">
                         <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
+                        <span>Customer</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='product.php'">
+                    <a href="product.php" class="button-option">
                         <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
+                        <span>Product</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='order.php'">
+                    <a href="order.php" class="button-option">
                         <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
+                        <span>Order</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='statistic.php'">
+                    <a href="statistic.php" class="button-option">
                         <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
+                        <span>Statistic</span>
+                    </a>
                 </div>
             </div>
             <div class="sidebar__account">
@@ -165,25 +162,25 @@
                         <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-menu--group-redirect">
-                            <li><a href="#!">Detail</a></li>
+                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
                             <li>
                                 <form action="" method="post">
                                     <button name="log-out">log out</button>
                                 </form>
                                 <?php
-                                    if(isset($_POST['log-out'])) {
-                                            session_destroy();
-                                            echo '<script>window.location.href = "../index.php";</script>';
-                                            exit();
-                                        }
-                                    ?>
+                                if(isset($_POST['log-out'])) {
+                                    session_destroy();
+                                    echo '<script>window.location.href = "../index.php";</script>';
+                                    exit();
+                                }
+                                ?>
                             </li>
                         </ul>
                     </li>
                 </ul>
             </div>
         </nav>
-        <div class="container__content">
+        <div class="content">
             <div class="container-product">
                 <div class="toolbar">
                     <h1>Product Manager</h1>
@@ -194,7 +191,7 @@
                     <!-- lấy phân loại -->
                     <?php
                         // lấy phân loại người dùng đang chọn (mặc định là all = 0)
-                        $categories_id;
+                        // $categories_id;
                         if(isset($_GET['categories'])) $categories_id = (int)$_GET['categories'];
                         else $categories_id = 0;
                         // truy vấn lấy các loại phân loại hiện có trong db
@@ -467,23 +464,6 @@
             echo "<script>alert('Đã xoá sản phẩm.'); window.location.href = window.location.href;</script>";
         }
     ?>
-
-    <!-- Delete Product Modal -->
-    <!-- <div class="modal modal-delete-product">
-        <div class="modal-content modal__delete-product">
-            <h2 class="title">Delete Product</h2>
-            <span class="close-btn close-btn-delete">x</span>
-
-            <p>Are you sure you want to delete this product?</p>
-
-            <form action="delete-product.php" method="POST">
-                <input type="hidden" id="delete-product-id" name="product_id">
-                <button type="submit">Yes, Delete</button>
-                <button type="button" class="cancel-btn">Cancel</button>
-            </form>
-        </div>
-    </div> -->
-
     <!-- script -->
     <script src="../assets/script/product.js"></script>
 </body>

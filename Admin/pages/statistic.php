@@ -118,11 +118,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+
+    <!--reset css-->
     <link rel="stylesheet" href="../assets/styles/reset.css">
+    <!-- font jetbrains -->
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <!--styles -->
+    <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/statistic.css">
-    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
-    <link rel="stylesheet" href="../assets/responsive/statistic-responsive.css">
 </head>
 
 <body>
@@ -152,7 +155,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
@@ -205,43 +208,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
     <!-- PC -->
     <div class="Container">
-        <nav class="container__sidebar">
+        <nav class="sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='overview.php'">
+                    <a href="overview.php" class="button-option">
                         <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
+                        <span>Overview</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='customer.php'">
+                    <a href="customer.php" class="button-option">
                         <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
+                        <span>Customer</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='product.php'">
+                    <a href="product.php" class="button-option">
                         <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
+                        <span>Product</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='order.php'">
+                    <a href="order.php" class="button-option">
                         <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
+                        <span>Order</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='statistic.php'">
+                    <a href="statistic.php" class="button-option">
                         <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
+                        <span>Statistic</span>
+                    </a>
                 </div>
             </div>
             <div class="sidebar__account">
@@ -249,15 +252,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                     <li>
                         <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="index.php">Log out</a></li>
+                        <ul class="account-menu--group-redirect">
+                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
+                            <li>
+                                <form action="" method="post">
+                                    <button name="log-out">log out</button>
+                                </form>
+                                <?php
+                                if(isset($_POST['log-out'])) {
+                                    session_destroy();
+                                    echo '<script>window.location.href = "../index.php";</script>';
+                                    exit();
+                                }
+                                ?>
+                            </li>
                         </ul>
                     </li>
                 </ul>
             </div>
         </nav>
-        <div class="container__content">
+        <div class="content">
             <div class="container-statistic">
                 <div class="tab" style="display:inline-block;">
                     <div class="title" style="text-align: center; margin-bottom: 20px;">

@@ -1,4 +1,3 @@
-<!-- check SESSION -->
 <?php
     include '../includes/admin-check.php';
 ?>
@@ -29,20 +28,16 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-
+    <!--reset css-->
     <link rel="stylesheet" href="../assets/styles/reset.css">
     <!-- font jetbrains -->
     <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <!--styles -->
+    <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/customer.css">
-    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
-    <link rel="stylesheet" href="../assets/responsive/customer-responsive.css">
 </head>
 
-<body>
+<body >
     <!-- Header Tablet & Mobile -->
     <div class="nav-small">
         <label for="menu-checkbox" class="toggle-menu">
@@ -70,39 +65,39 @@
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="/admin/assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="/assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/overview.php'">
+                    <button class="button-option" onclick="window.location.href='/admin/pages/overview.php'">
                         <img src="/admin/assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
+                        <span>Overview<span>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/customer.php'">
+                    <button class="button-option" onclick="window.location.href='/admin/pages/customer.php'">
                         <img src="/admin/assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
+                        <span>Customer<span>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/product.php'">
+                    <button class="button-option" onclick="window.location.href='/admin/pages/product.php'">
                         <img src=" ../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
+                        <span>Product</span>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/order.php'">
+                    <button class="button-option" onclick="window.location.href='/admin/pages/order.php'">
                         <img src="/admin/assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
+                        <span>Order</span>
                     </button>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/statistic.php'">
+                    <button class="button-option" onclick="window.location.href='/admin/pages/statistic.php'">
                         <img src="/admin/assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
+                        <span>Statistics</span>
                     </button>
                 </div>
             </div>
@@ -111,10 +106,6 @@
                     <li>
                         <img src="/admin/assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/admin/index.html">Log out</a></li>
-                        </ul>
                     </li>
                 </ul>
             </div>
@@ -122,44 +113,44 @@
         </div>
     </div>
     <!-- PC -->
-    <div class="Container">
-        <div class="container__sidebar">
+    <div class="container">
+        <nav class="sidebar">
             <div class="sidebar__logo">
-                <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                <a href="#!">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='overview.php'">
+                    <a href="overview.php" class="button-option">
                         <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
+                        <span>Overview</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='customer.php'">
+                    <a href="customer.php" class="button-option">
                         <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
+                        <span>Customer</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='product.php'">
-                        <img src=" ../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
+                    <a href="product.php" class="button-option">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                        <span>Product</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='order.php'">
+                    <a href="order.php" class="button-option">
                         <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
+                        <span>Order</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='statistic.php'">
+                    <a href="statistic.php" class="button-option">
                         <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
+                        <span>Statistic</span>
+                    </a>
                 </div>
             </div>
             <div class="sidebar__account">
@@ -167,9 +158,6 @@
                     <li>
                         <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <?php
-            
-                        ?>
                         <ul class="account-menu--group-redirect">
                             <li><a href="sub-page/detail-admin.php">Detail</a></li>
                             <li>
@@ -177,19 +165,19 @@
                                     <button name="log-out">log out</button>
                                 </form>
                                 <?php
-                                    if(isset($_POST['log-out'])) {
-                                            session_destroy();
-                                            echo '<script>window.location.href = "../index.php";</script>';
-                                            exit();
-                                        }
-                                    ?>
+                                if(isset($_POST['log-out'])) {
+                                    session_destroy();
+                                    echo '<script>window.location.href = "../index.php";</script>';
+                                    exit();
+                                }
+                                ?>
                             </li>
                         </ul>
                     </li>
                 </ul>
             </div>
-        </div>
-        <div class="container__content">
+        </nav>
+        <div class="content">
             <div class="toolbar">
                 <h1>Customer Manager</h1>
                 <button id="modal-add-customer">Add Customer</button>
@@ -233,16 +221,16 @@
 
                         if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit-customer'])) {
                             include '../includes/connect.php';
-                        
+
                             $firstName = $_POST['first_name'];
                             $lastName = $_POST['last_name'];
                             $phone = $_POST['phone'];
                             $customer_id = $_POST['customer_id'];
                             $status = $_POST['status'];
-                        
+
                             $stmt = $conn->prepare('UPDATE customers SET first_name = ?, last_name = ?, phone = ?, status = ? WHERE id = ?');
                             $stmt->bind_param('sssss', $firstName, $lastName, $phone, $status, $customer_id);
-                        
+
                             if ($stmt->execute()) {
                                 echo '<script>
                                         window.location.href = window.location.href;
@@ -251,7 +239,7 @@
                                 echo "Error: " . $stmt->error;
                             }
                         }
-                        
+
                     ?>
                 </table>
             </div>
@@ -300,13 +288,13 @@
                     <span class="close-btn-edit">x</span>
                     <form action='' method="POST" class="edit-customer-form">
                         <input type="text" name="customer_id" id="edit-id" hidden>
-                        <label>First Name:</label>
+                        <label for="edit-firstname">First Name:</label>
                         <input type="text" name="first_name" id="edit-firstname" required>
-                        <label>Last Name:</label>
+                        <label for="edit-lastname">Last Name:</label>
                         <input type="text" name="last_name" id="edit-lastname" required>
-                        <label>Phone:</label>
+                        <label for="edit-phone">Phone:</label>
                         <input type="tel" name="phone" id="edit-phone" required>
-                        <label>Status</label>
+                        <label for="edit-status">Status</label>
                         <select name="status" id="edit-status">
                             <option value="active">Active</option>
                             <option value="block">Block</option>

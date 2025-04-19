@@ -24,16 +24,13 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../assets/fonts/stylesheet.css">
+    <!--reset css-->
     <link rel="stylesheet" href="../assets/styles/reset.css">
+    <!-- font jetbrains -->
+    <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
+    <!--styles -->
+    <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/overview.css">
-    <link rel="stylesheet" href="../assets/responsive/mobile-tablet-responsive.css">
-    <link rel="stylesheet" href="../assets/responsive/overview-responsive.css">
-    <!-- <link rel="stylesheet" href="/admin/assets/styles/snow.css"> -->
 </head>
 
 <body>
@@ -65,7 +62,7 @@
         <div class="menu-drawer">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
@@ -117,183 +114,71 @@
     </div>
     <!-- PC -->
     <div class="Container">
-        <nav class="container__sidebar">
+        <nav class="sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
             <div class="sidebar__option">
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
-                        <img src="/admin/assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
+                    <a href="overview.php" class="button-option">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                        <span>Overview</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/customer.php'">
-                        <img src="/admin/assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
+                    <a href="customer.php" class="button-option">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                        <span>Customer</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/product.php'">
-                        <img src="/admin/assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
+                    <a href="product.php" class="button-option">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                        <span>Product</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/order.php'">
-                        <img src="/admin/assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
+                    <a href="order.php" class="button-option">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
+                        <span>Order</span>
+                    </a>
                 </div>
                 <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='/admin/pages/statistic.php'">
-                        <img src="/admin/assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
+                    <a href="statistic.php" class="button-option">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <span>Statistic</span>
+                    </a>
                 </div>
             </div>
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="/admin/assets/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages//profile.html">Profile</a></li>
-                            <li><a href="/admin/index.html">Log out</a></li>
+                        <ul class="account-menu--group-redirect">
+                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
+                            <li>
+                                <form action="" method="post">
+                                    <button name="log-out">log out</button>
+                                </form>
+                                <?php
+                                if(isset($_POST['log-out'])) {
+                                    session_destroy();
+                                    echo '<script>window.location.href = "../index.php";</script>';
+                                    exit();
+                                }
+                                ?>
+                            </li>
                         </ul>
                     </li>
                 </ul>
             </div>
         </nav>
-        <div class="container__content">
-            <div class="detail">
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/admin/assets/images/overview_page/revenue.png" alt="Total Revenue">
-                    <p class="grid-item-2">Total Revenue</p>
-                    <p class="grid-item-3">$10,995,456</p>
-                    <img class="grid-item-4" src="/admin/assets/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">16%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/admin/assets/images/overview_page/customer-review.png"
-                        alt="Total Customer">
-                    <p class="grid-item-2">Total Customer</p>
-                    <p class="grid-item-3">122,582,624</p>
-                    <img class="grid-item-4" src="/admin/assets/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">30%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/admin/assets/images/overview_page/transaction.png"
-                        alt="Total Transaction">
-                    <p class="grid-item-2">Total Transaction</p>
-                    <p class="grid-item-3">956,789,109</p>
-                    <img class="grid-item-4" src="/admin/assets/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">26%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-                <div class="detail__items">
-                    <img class="grid-item-1" src="/admin/assets/images/overview_page/products.png" alt="">
-                    <p class="grid-item-2">Total Product</p>
-                    <p class="grid-item-3">$92,895,456</p>
-                    <img class="grid-item-4" src="/admin/assets/images/overview_page/increase.png" alt="up">
-                    <p class="grid-item-5">16%</p>
-                    <p class="grid-item-6">last 7 days</p>
-                </div>
-            </div>
-            <div class="chart">
-                <div class="chart__items-1">
-                    <iframe title="Revenue Growth (USD)" aria-label="Grouped Columns" id="datawrapper-chart-85HsH"
-                        src="https://datawrapper.dwcdn.net/85HsH/6/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="400" data-external="1"></iframe>
-                    <script type="text/javascript">
-                    ! function() {
-                        "use strict";
-                        window.addEventListener("message", (function(a) {
-                            if (void 0 !== a.data["datawrapper-height"]) {
-                                var e = document.querySelectorAll("iframe");
-                                for (var t in a.data["datawrapper-height"])
-                                    for (var r = 0; r < e.length; r++)
-                                        if (e[r].contentWindow === a.source) {
-                                            var i = a.data["datawrapper-height"][t] + "px";
-                                            e[r].style.height = i
-                                        }
-                            }
-                        }))
-                    }();
-                    </script>
-                </div>
-                <div class="chart__items-3">
-                    <iframe title="Top Transaction" aria-label="Table" id="datawrapper-chart-nFISj"
-                        src="https://datawrapper.dwcdn.net/nFISj/2/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100%; border: none;" height="442" data-external="1"></iframe>
-                    <script type="text/javascript">
-                    ! function() {
-                        "use strict";
-                        window.addEventListener("message", (function(a) {
-                            if (void 0 !== a.data["datawrapper-height"]) {
-                                var e = document.querySelectorAll("iframe");
-                                for (var t in a.data["datawrapper-height"])
-                                    for (var r = 0; r < e.length; r++)
-                                        if (e[r].contentWindow === a.source) {
-                                            var i = a.data["datawrapper-height"][t] + "px";
-                                            e[r].style.height = i
-                                        }
-                            }
-                        }))
-                    }();
-                    </script>
-                </div>
-                <div class="chart__items-2">
-                    <iframe title="Customer Growth" aria-label="Map" id="datawrapper-chart-vDFBP"
-                        src="https://datawrapper.dwcdn.net/vDFBP/2/" scrolling="no" frameborder="0"
-                        style="width: 0; min-width: 100% !important; border: none;" height="553"
-                        data-external="1"></iframe>
-                    <script type="text/javascript">
-                    ! function() {
-                        "use strict";
-                        window.addEventListener("message", (function(a) {
-                            if (void 0 !== a.data["datawrapper-height"]) {
-                                var e = document.querySelectorAll("iframe");
-                                for (var t in a.data["datawrapper-height"])
-                                    for (var r = 0; r < e.length; r++)
-                                        if (e[r].contentWindow === a.source) {
-                                            var i = a.data["datawrapper-height"][t] + "px";
-                                            e[r].style.height = i
-                                        }
-                            }
-                        }))
-                    }();
-                    </script>
-                </div>
-                <div class="chart__items-4">
-                    <p>Top Product</p>
-                    <p>Top 3 of the week based on total sold</p>
-                    <figure class="product rank1">
-                        <img class="rankicon" src="/admin/assets/images/overview_page/badge_1.png" alt="top1">
-                        <img src="/admin/assets/images/overview_page/shoes1-removebg-preview.png" alt="shoes1">
-                        <figcaption>JORDAN 1 MID POLLEN
-                            BLACK</figcaption>
-                    </figure>
-                    <figure class="product rank2">
-                        <img class="rankicon" src="/admin/assets/images/overview_page/winner.png" alt="top1">
-                        <img src="/admin/assets/images/overview_page/shoes2-removebg-preview.png" alt="shoes2">
-                        <figcaption>AIR MAX 97 SEAN
-                            WOTHERSPOON</figcaption>
-                    </figure>
-                    <figure class="product rank3">
-                        <img class="rankicon" src="/admin/assets/images/overview_page/medal.png" alt="top1">
-                        <img src="/admin/assets/images/overview_page/shoes3-removebg-preview.png" alt="shoes3">
-                        <figcaption>Ultra Boost 5 DNA CORE
-                            BLACK</figcaption>
-                    </figure>
-                </div>
-            </div>
+        <div class="content">
+
         </div>
     </div>
 </body>

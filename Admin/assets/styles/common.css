@@ -1,0 +1,376 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'JetBrains Mono', serif;
+    font-display: swap; /* để text hiển thị ngay, không đợi load */
+    font-size: 62.5%;
+}
+
+body {
+    font-size: 1.6rem;
+}
+
+/* ========= scrollbar tiktok======= */
+html *::-webkit-scrollbar {
+    border-radius: 0;
+    width: 8px;
+}
+
+html *::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(22, 24, 35, .06);
+}
+
+html *::-webkit-scrollbar-track {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* =========== side bar ==========*/
+a {
+    text-decoration: none;
+}
+.sidebar {
+    position: fixed;
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-basis: 0;
+    width: 12%;
+    min-height: 100vh;
+    padding: 2vh 1rem;
+    background: #edeeef;
+}
+
+/* ----logo------ */
+.sidebar__logo {
+    margin-bottom: 10vh;
+}
+
+.sidebar__logo img {
+    width: 2.5em;
+    height: 2.5em;
+    object-fit: contain; /* đảm bảo không méo */
+}
+
+.sidebar__logo a {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.sidebar__logo p {
+    display: inline-block;
+    /* white-space: nowrap; */
+    font-size: 1em;
+}
+
+/* ------- option -------- */
+.sidebar__option {
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.itemTab {
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.button-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: #f8f9fa;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
+}
+
+.button-option {
+    font-size: 1.5rem;
+}
+
+.button-option span {
+    display: block;
+    margin-left: 20px;
+    color: #343232;
+}
+
+.button-option img {
+    margin-left: 10px;
+    width: 25px;
+}
+
+.sidebar__option {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+/* -------account------- */
+.sidebar__account {
+    flex-grow: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.account-menu {
+    position: relative;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.account-menu img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4facfe;
+    margin-bottom: 10px;
+}
+
+.account-menu p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.account-menu--group-redirect {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding-left: 0;
+    margin: 0;
+}
+
+.account-menu--group-redirect a {
+    text-decoration: none;
+    color: #4facfe;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.account-menu--group-redirect a:hover {
+    background-color: #e6f4ff;
+    color: #10375c;
+}
+
+.account-menu--group-redirect form button {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.account-menu--group-redirect form button:hover {
+    background-color: #e60000;
+}
+
+
+/* ============ responsive ==============*/
+/* PC */
+@media screen and (min-width: 992px) {
+    .nav-small {
+        display: none;
+    }
+
+    .mobile-header {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    /* .button-16 img{
+        width: 1vw;
+        height: auto;
+    }
+
+    .button-16 p{
+        font-size: 1vw;
+    } */
+
+    .grid-item-3 {
+        font-size: 1.5vw;
+    }
+
+    .grid-item-4 {
+        width: 50%;
+    }
+}
+
+/* Tablet & Mobile */
+@media screen and (max-width: 991px) {
+    .container__sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: #FFF;
+    }
+
+    .container__content {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Button */
+    .menu-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s ease;
+    }
+
+    .menu-drawer {
+        position: fixed;
+        inset: 0 40% 0 0;
+        background: #fff;
+        z-index: 2;
+        transform: translateX(-100%);
+        transition: 0.5s ease;
+        background-color: #FFDEE9;
+        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
+    }
+
+    .menu-checkbox:checked~.menu-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-checkbox:checked~.menu-drawer {
+        transform: translateX(0%);
+    }
+
+    .mobile-header .sidebar__logo a {
+        margin-top: 1em;
+    }
+
+    .mobile-header .sidebar__logo p {
+        margin-left: 1.5em;
+    }
+
+    .button-16 p {
+        text-align: center;
+        flex-grow: 0;
+    }
+
+    .mobile-header .sidebar__account {
+        margin-top: 8em;
+    }
+
+    /* ===========navbar small========= */
+    .nav-small {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 0.5em;
+        background-color: #FFDEE9;
+        background-image: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+        background-image: linear-gradient(45deg, #93a5cf 0%, #e4efe9 100%);
+
+    }
+
+    /* -------toggle------ */
+    .nav-small .toggle-menu {
+        align-self: center;
+    }
+
+    .nav-small svg {
+        width: 24px;
+        color: #666;
+    }
+
+    /* -----logo HSH----- */
+    .nav-small .sidebar__logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    .nav-small .sidebar__logo img {
+        width: 1.5em;
+        border-radius: 100%;
+        margin: 0.5em;
+    }
+
+    .nav-small .sidebar__logo p {
+        font-size: 16px;
+    }
+
+    /* ------account------ */
+    .nav-small .sidebar__account {
+        flex-direction: column;
+    }
+
+    .sidebar__account img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #4facfe;
+    }
+
+    .sidebar__account p {
+        margin: 1em 0 0.5em;
+    }
+}
+
+/* Tablet */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .sidebar__account {
+        margin: 0;
+    }
+
+    /* -----------------Detail----------- */
+    .detail {
+        gap: 0;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+
+    /* -----logo HSH----- */
+    .nav-small .sidebar__logo p {
+        font-size: 16px;
+    }
+
+    /* ------account------ */
+    .nav-small .sidebar__account {
+        margin: 0;
+    }
+
+    .nav-small .sidebar__account p {
+        font-size: 0.6em;
+    }
+
+    .account-sub-menu {
+        left: 10em;
+    }
+}

@@ -536,7 +536,7 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
         <nav class="container__sidebar">
             <div class="sidebar__logo">
                 <a href="">
-                    <img src="../assets/images/logo/cirlce_white.PNG" alt="logo">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
                     <p>HSH Store</p>
                 </a>
             </div>
