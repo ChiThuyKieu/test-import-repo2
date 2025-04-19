@@ -43,24 +43,44 @@ ini_set('display_errors', 1);
     // XỬ LÝ THÊM WALLET MỚI
     if (isset($_POST['add_wallet'])) {
         $type_name = trim($_POST['type_name']);
-        $number = trim($_POST['number']); // Bạn cần thêm input này vào form (chưa có)
+        $number = trim($_POST['number']);
         $balance = floatval($_POST['balance']);
         $customer_id = $_SESSION['id'];
 
+        // Kiểm tra số điện thoại hợp lệ
+        if (!preg_match('/^(0[3|5|7|8|9])[0-9]{8}$/', $number)) {
+            echo json_encode(['status' => 'error', 'message' => 'Invalid phone number. Please enter a valid 10-digit phone number.']);
+            exit;
+        }
+
+        // Kiểm tra các trường khác
         if (!empty($type_name) && !empty($number) && $balance >= 0) {
+            // Kiểm tra ví đã tồn tại
+            $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_id = ? AND type_name = ? AND number = ?");
+            $stmt->bind_param("iss", $customer_id, $type_name, $number);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if ($result->num_rows > 0) {
+                echo json_encode(['status' => 'error', 'message' => 'The wallet already exists.']);
+                exit;
+            }
+
+            // Thêm ví vào cơ sở dữ liệu
             $stmt = $conn->prepare("INSERT INTO payments (customer_id, type, type_name, number, balance) VALUES (?, 'wallet', ?, ?, ?)");
             $stmt->bind_param("issd", $customer_id, $type_name, $number, $balance);
             $stmt->execute();
 
-            echo "<form id='redirectForm' method='POST' action=''>";
-            echo "<input type='hidden' name='payment' value='1'>";
-            echo "<input type='hidden' name='wallets' value='1'>";
-            echo "</form>";
-            echo "<script>document.getElementById('redirectForm').submit();</script>";
+            // Lưu URL hiện tại vào session
+            $_SESSION['return_to'] = $_SERVER['HTTP_REFERER'] ?? $_SERVER['REQUEST_URI'];
+
+            // Chuyển hướng sang trang xác thực
+            echo json_encode(['status' => 'success', 'redirect' => 'verification.php']);
             exit;
         } else {
-            echo "<script>alert('Vui lòng điền đầy đủ thông tin ví.');</script>";
+            echo json_encode(['status' => 'error', 'message' => 'Please fill in all wallet details.']);
         }
+        exit;
     }
 
     // XOÁ THẺ
@@ -198,7 +218,7 @@ ini_set('display_errors', 1);
                         <?php endforeach; ?>
                     <?php endif; ?>
 
-                    <?php if ($card < 3): ?>
+                    <?php if ($wallet < 3): ?>
                         <div class="each_card add">
                             <i class="fa-solid fa-circle-plus custom-add" style="font-size: 32px; color: #007bff;"></i>
                         </div>
@@ -209,9 +229,9 @@ ini_set('display_errors', 1);
                 <div class="infor" id="infoView">
                                     <p>USING WALLET:</p>
                                     <img id="card-logo" src="" alt="">
-                                    <p>PHONE NUMBER: </p>
+                                    <p>PHONE NUMBER:</p>
                                     <input type="text" class="text_box" id="card-number" readonly>
-                                    <p>NAME: </p>
+                                    <p>NAME:</p>
                                     <input type="text" class="text_box" id="card-name" readonly>
                                     <!-- <p>EXPIRATION DATE: </p>
                                     <input type="text" class="text_box" id="card-exp" readonly>
@@ -221,22 +241,16 @@ ini_set('display_errors', 1);
 
                 <!-- Form thêm thẻ -->
                 <form method="POST" action="" id="addCardForm" class="infor" style="display: none; margin-right: 10%;">
-                    <p>TYPE NAME:</p>
+                    <div id="messageBox" style="display: none; margin-bottom: 10px;"></div> <!-- Thông báo lỗi -->
+                    <p>USING WALLET:</p>
                     <select name="type_name" class="text_box" style="box-shadow:none" required>
-                        <option value="">-- Choose Card Type --</option>
+                        <option value="">-- Choose Wallet Type --</option>
                         <option value="MOMO">MOMO</option>
                         <option value="VNPAY">VNPAY</option>
-                        <!-- <option value="NAPAS">NAPAS</option> -->
                     </select>
 
-                    <p>CARD NUMBER:</p>
-                    <input type="text" name="number" class="text_box" required>
-
-                    <!-- <p>EXPIRATION DATE</p>
-                    <input type="text" name="expiration_date" class="text_box" required placeholder="dd/mm">
-
-                    <p>CVV:</p>
-                    <input type="text" name="cvv" class="text_box" required> -->
+                    <p>PHONE NUMBER:</p>
+                    <input type="text" name="number" class="text_box" required placeholder="Enter phone number">
 
                     <p>BALANCE:</p>
                     <input type="number" name="balance" class="text_box" step="0.01" required>
@@ -244,7 +258,7 @@ ini_set('display_errors', 1);
                     <input type="hidden" name="add_wallet" value="1">
 
                     <div class="button-row">
-                        <button type="submit" class="add_button">Add Card</button>
+                        <button type="submit" class="add_button">Add Wallet</button>
                         <button type="button" id="cancelAdd" class="add_button cancel">Cancel</button>
                     </div>
                 </form>
@@ -327,6 +341,33 @@ ini_set('display_errors', 1);
                             console.error('Lỗi khi xóa thẻ:', err);
                             alert('Đã xảy ra lỗi. Vui lòng thử lại.');
                         });
+                    });
+                });
+
+                document.getElementById('addCardForm').addEventListener('submit', function (e) {
+                    e.preventDefault(); // Ngăn form gửi đi theo cách thông thường
+
+                    const formData = new FormData(this);
+
+                    fetch('payment(wallets).php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const messageBox = document.getElementById('messageBox');
+                        if (data.status === 'error') {
+                            // Hiển thị thông báo lỗi
+                            messageBox.textContent = data.message;
+                            messageBox.style.color = 'red';
+                            messageBox.style.display = 'block';
+                        } else if (data.status === 'success') {
+                            // Chuyển hướng sang trang xác thực
+                            window.location.href = data.redirect;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Lỗi:', error);
                     });
                 });
             </script>

@@ -49,24 +49,56 @@ ini_set('display_errors', 1);
             $balance = floatval($_POST['balance']);
             $customer_id = $_SESSION['id'];
 
-            // Validate đơn giản (bạn có thể thêm kiểm tra số hợp lệ, định dạng ngày,...)
-            if (!empty($type_name) && !empty($number) && !empty($expiration_date) && !empty($cvv) && $balance >= 0) {
-                // Chuẩn bị truy vấn thêm thẻ
-                $stmt = $conn->prepare("INSERT INTO payments (customer_id, type, type_name, number, expiration_date, cvv, balance) VALUES (?, 'card', ?, ?, ?, ?, ?)");
-                $stmt->bind_param("issssd", $customer_id, $type_name, $number, $expiration_date, $cvv, $balance);
-                $stmt->execute();
-                
-                echo "<form id='redirectForm' method='POST' action=''>";
-                echo "<input type='hidden' name='payment' value='1'>";
-                echo "<input type='hidden' name='cards' value='1'>"; 
-                echo "</form>";
-                echo "<script>
-                    document.getElementById('redirectForm').submit();
-                </script>";
+            // Kiểm tra thẻ đã tồn tại
+            $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_id = ? AND type_name = ? AND number = ?");
+            $stmt->bind_param("iss", $customer_id, $type_name, $number);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if ($result->num_rows > 0) {
+                echo json_encode(['status' => 'error', 'message' => 'The card already exists.']);
                 exit;
-            } else {
-                echo "<script>alert('Vui lòng điền đầy đủ thông tin thẻ.');</script>";
             }
+
+            // Kiểm tra định dạng ngày/tháng
+            if (preg_match('/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])$/', $expiration_date)) {
+                list($day, $month) = explode('/', $expiration_date);
+
+                if (!checkdate($month, $day, date('Y'))) {
+                    echo json_encode(['status' => 'error', 'message' => 'Invalid day or month.']);
+                    exit;
+                }
+            } else {
+                echo json_encode(['status' => 'error', 'message' => 'Invalid date format. Please use DD/MM.']);
+                exit;
+            }
+
+            // Kiểm tra CVV
+            if (!preg_match('/^\d{3}$/', $cvv)) {
+                echo json_encode(['status' => 'error', 'message' => 'CVV must be exactly 3 digits.']);
+                exit;
+            }
+
+            // Thêm thẻ vào cơ sở dữ liệu
+            if (!empty($type_name) && !empty($number) && !empty($expiration_date) && !empty($cvv) && $balance >= 0) {
+                if (preg_match('/^\d{16}$/', $number)) {
+                    $stmt = $conn->prepare("INSERT INTO payments (customer_id, type, type_name, number, expiration_date, cvv, balance) VALUES (?, 'card', ?, ?, ?, ?, ?)");
+                    $stmt->bind_param("issssd", $customer_id, $type_name, $number, $expiration_date, $cvv, $balance);
+                    $stmt->execute();
+
+                    // Lưu đường dẫn hiện tại vào session
+                    $_SESSION['return_to'] = $_SERVER['HTTP_REFERER'] ?? $_SERVER['REQUEST_URI'];
+
+                    // Chuyển hướng sang trang xác thực
+                    echo json_encode(['status' => 'success', 'redirect' => 'verification.php']);
+                    exit;
+                } else {
+                    echo json_encode(['status' => 'error', 'message' => 'The card number must be exactly 16 digits.']);
+                }
+            } else {
+                echo json_encode(['status' => 'error', 'message' => 'Please fill in all card details.']);
+            }
+            exit;
         } 
     // XOÁ THẺ
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
@@ -225,6 +257,7 @@ ini_set('display_errors', 1);
 
                 <!-- Form thêm thẻ -->
                 <form method="POST" action="" id="addCardForm" class="infor" style="display: none; margin-right: 10%;">
+                    <div id="messageBox" style="display: none; margin-bottom: 10px;"></div> <!-- Thông báo lỗi -->
                     <p>TYPE NAME:</p>
                     <select name="type_name" class="text_box" style="box-shadow:none" required>
                         <option value="">-- Choose Card Type --</option>
@@ -236,8 +269,8 @@ ini_set('display_errors', 1);
                     <p>CARD NUMBER:</p>
                     <input type="text" name="number" class="text_box" required>
 
-                    <p>EXPIRATION DATE</p>
-                    <input type="text" name="expiration_date" class="text_box" required placeholder="dd/mm">
+                    <p>EXPIRATION DATE:</p>
+                    <input type="text" name="expiration_date" class="text_box" required placeholder="DD/MM" maxlength="5">
 
                     <p>CVV:</p>
                     <input type="text" name="cvv" class="text_box" required>
@@ -252,7 +285,7 @@ ini_set('display_errors', 1);
                         <button type="button" id="cancelAdd" class="add_button cancel">Cancel</button>
                     </div>
                 </form>
-
+                <div id="messageBox" style="display: none;"></div>
             </div>
 
             <script>
@@ -300,7 +333,7 @@ ini_set('display_errors', 1);
                 document.querySelectorAll('.delete-card-btn').forEach(btn => {
                     btn.addEventListener('click', function () {
                         const cardId = this.dataset.id;
-                        if (!confirm("Bạn có chắc muốn xóa thẻ này?")) return;
+                        if (!confirm("Are you sure you want to delete this card?")) return;
 
                         fetch('payment(cards).php', {
                             method: 'POST',
@@ -324,14 +357,56 @@ ini_set('display_errors', 1);
                                 // alert('Thẻ đã được xóa thành công!');
                                 location.reload(); // Reload lại trang sau khi thông báo
                             } else {
-                                alert('Xóa thất bại');
+                                alert('Failed to delete the card.');
                             }
                         })
                         .catch(err => {
-                            console.error('Lỗi khi xóa thẻ:', err);
-                            alert('Đã xảy ra lỗi. Vui lòng thử lại.');
+                            console.error('Error while deleting the card:', err);
+                            alert('An error occurred. Please try again.');
                         });
                     });
+                });
+
+                document.getElementById('addCardForm').addEventListener('submit', function (e) {
+                    e.preventDefault(); // Ngăn form gửi đi theo cách thông thường
+
+                    const formData = new FormData(this);
+
+                    fetch('payment(cards).php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const messageBox = document.getElementById('messageBox');
+                        if (data.status === 'error') {
+                            // Hiển thị thông báo lỗi
+                            messageBox.textContent = data.message;
+                            messageBox.style.color = 'red';
+                            messageBox.style.display = 'block';
+                        } else if (data.status === 'success') {
+                            // Chuyển hướng sang trang xác thực
+                            window.location.href = data.redirect;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Lỗi:', error);
+                    });
+                });
+
+                // Hàm kiểm tra ngày hợp lệ
+                function checkDate(day, month, year) {
+                    const date = new Date(year, month - 1, day);
+                    return date.getMonth() + 1 === month && date.getDate() === day;
+                }
+
+                document.querySelector('input[name="expiration_date"]').addEventListener('input', function (e) {
+                    const value = this.value.replace(/\D/g, ''); // Loại bỏ ký tự không phải số
+                    if (value.length >= 2) {
+                        this.value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                    } else {
+                        this.value = value;
+                    }
                 });
             </script>
 
