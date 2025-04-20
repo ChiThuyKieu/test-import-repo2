@@ -1,0 +1,11 @@
+ID INT
+name VARCHAR
+brand VARCHAR
+color VARCHAR
+price DECIMAL(10,2) (giống float mà chính xác hơn, hay lưu số tiền)
+discount_price DECIMAL(10,2)
+size INT
+sex VARCHAR
+category VARCHAR (running,basketball,fashion,…)
+quantity INT
+image_url VARCHAR
