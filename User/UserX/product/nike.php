@@ -179,11 +179,11 @@
                     $search_condition = "WHERE (name LIKE '%$search_term%' OR description LIKE '%$search_term%')";
                     $current_search = $_GET['search'];
                     
-                    // Thêm điều kiện chỉ hiển thị sản phẩm YEEZY khi đang ở trang YEEZY
-                    $search_condition .= " AND brand = 'YEEZY'";
+                    // Thêm điều kiện chỉ hiển thị sản phẩm NIKE khi đang ở trang NIKE
+                    $search_condition .= " AND brand = 'NIKE'";
                 } else {
-                    // Nếu không có tìm kiếm, chỉ hiển thị sản phẩm YEEZY
-                    $search_condition = "WHERE brand = 'YEEZY'";
+                    // Nếu không có tìm kiếm, chỉ hiển thị sản phẩm NIKE
+                    $search_condition = "WHERE brand = 'NIKE'";
                 }
 
                 // Truy vấn sản phẩm
