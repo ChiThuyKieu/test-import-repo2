@@ -156,12 +156,11 @@ ini_set('display_errors', 1);
         if (isset($_POST['save_date_of_birth'])) {
             $input_date = DateTime::createFromFormat('Y/m/d', $_POST['date_of_birth']);
             if ($input_date) {
-                $formatted_date = $input_date->format('Y-m-d');
+                $formatted_date = $input_date->format('Y-m-d'); // Định dạng lưu vào database
                 $stmt = $conn->prepare("UPDATE customers SET date_of_birth=? WHERE id=?");
                 $stmt->bind_param("si", $formatted_date, $id);
                 $stmt->execute();
-                $_SESSION['date_of_birth'] = $input_date->format('d/m/Y');
-                // echo "<script>alert('Date of birth updated successfully!'); location.href='';</script>";
+                $_SESSION['date_of_birth'] = $input_date->format('Y/m/d'); // Lưu vào session với định dạng yyyy/mm/dd
             } else {
                 echo "<script>alert('Invalid date format. Please use yyyy/mm/dd.');</script>";
             }
@@ -407,11 +406,11 @@ ini_set('display_errors', 1);
                         <div class="info-block">
                             <p class="label">DATE OF BIRTH:</p>
                             <div class="info-display">
-                                <span><?= $date ?></span>
+                                <span><?= $_SESSION['date_of_birth'] ?></span>
                                 <button class="edit-button" type="button"><i class="fas fa-edit"></i></button>
                             </div>
                             <form method="POST" class="set-container edit-form" style="display: none;">
-                                <input type="text" class="birth" name="date_of_birth" value="<?= $date ?>" placeholder="yyyy/mm/dd">
+                                <input type="text" class="birth" name="date_of_birth" value="<?= $_SESSION['date_of_birth'] ?>" placeholder="yyyy/mm/dd">
                                 <button type="submit" name="save_date_of_birth" class="save-button">Save</button>
                             </form>
                         </div>
@@ -526,6 +525,76 @@ ini_set('display_errors', 1);
                             suggestions.appendChild(li);
                         });
                     });
+            });
+        });
+
+        //Kiểm tra First & Last name
+        document.addEventListener("DOMContentLoaded", function () {
+            const forms = document.querySelectorAll(".edit-form");
+
+            forms.forEach(form => {
+                form.addEventListener("submit", function (e) {
+                    const firstNameInput = form.querySelector(".first_name");
+                    const lastNameInput = form.querySelector(".last_name");
+
+                    // Regex cho phép chữ cái, khoảng trắng và dấu tiếng Việt
+                    const specialCharRegex = /[^a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸỳỵỷỹ\s]/;
+
+                    if (firstNameInput && specialCharRegex.test(firstNameInput.value)) {
+                        alert("First Name cannot contain special characters like @, -, etc.");
+                        e.preventDefault();
+                    }
+
+                    if (lastNameInput && specialCharRegex.test(lastNameInput.value)) {
+                        alert("Last Name cannot contain special characters like @, -, etc.");
+                        e.preventDefault();
+                    }
+
+                    const dateInput = form.querySelector(".birth");
+
+                    if (dateInput) {
+                        const dateRegex = /^\d{4}\/\d{2}\/\d{2}$/; // Định dạng yyyy/mm/dd
+                        if (!dateRegex.test(dateInput.value)) {
+                            alert("Date of Birth must be in the format yyyy/mm/dd.");
+                            e.preventDefault(); // Ngăn form submit
+                            return;
+                        }
+
+                        const [year, month, day] = dateInput.value.split("/").map(Number);
+                        const isValidDate = (y, m, d) => {
+                            const date = new Date(y, m - 1, d);
+                            return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+                        };
+
+                        if (!isValidDate(year, month, day)) {
+                            alert("Invalid Date of Birth. Please enter a valid date.");
+                            e.preventDefault(); // Ngăn form submit
+                        }
+                    }
+
+                    const phoneInput = form.querySelector(".phone");
+
+                    if (phoneInput) {
+                        const phoneRegex = /^(03|05|07|08|09)\d{8}$/; // Định dạng: bắt đầu bằng 03, 05, 07, 08, 09 và có 10 chữ số
+                        if (!phoneRegex.test(phoneInput.value)) {
+                            alert("Invalid phone number.");
+                            e.preventDefault(); // Ngăn form submit
+                            return;
+                        }
+                    }
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Ngăn sửa email
+            const emailEditButton = document.querySelector('.info-block:nth-child(5) .edit-button'); // Chọn nút "Edit" của phần email
+            emailEditButton.addEventListener('click', function (e) {
+                alert("Email can only be edited in the ACCOUNT SETTING page.");
+                e.preventDefault(); // Ngăn không cho thực hiện hành động mặc định
+                const block = emailEditButton.closest('.info-block');
+                block.querySelector('.info-display').style.display = 'block'; // Đảm bảo hiển thị trạng thái bình thường
+                block.querySelector('.edit-form').style.display = 'none'; // Ẩn form chỉnh sửa
             });
         });
         </script>

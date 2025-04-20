@@ -16,15 +16,6 @@ ini_set('display_errors', 1);
                 $_SESSION['password']  = $row['password'] ?? NULL;
                 $_SESSION['pin_code']  = $row['pin_code'] ?? NULL;
                 
-        
-        //         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "../IMG_VID/icon/user2.png";
-        //         $_SESSION['last_name']   = $row['last_name'] ?? NULL;
-        //         $_SESSION['first_name']  = $row['first_name'] ?? NULL;
-        //         $_SESSION['date_of_birth'] = $row['date_of_birth'] ?? NULL;
-        //         $_SESSION['sex']         = $row['sex'] ?? NULL;
-        //         $_SESSION['email']       = $row['email'] ?? NULL;
-        //         $_SESSION['phone']       = $row['phone'] ?? NULL;
-        //         $_SESSION['address']     = $row['address'] ?? NULL;
             }
         }
         
@@ -213,7 +204,7 @@ ini_set('display_errors', 1);
                             </div>
                             <div class="device">
                                 <p>ACCESS DEVICE:</p>
-                                <input type="text" value="Macbook Pro M1" readonly>
+                                <input type="text" name="access_device" value="Macbook Pro M1" readonly>
                             </div>
 
                             <button type="submit" name="save_changes" class="save-button" style="display:none;">Save Changes</button>
@@ -254,58 +245,75 @@ ini_set('display_errors', 1);
             // Ẩn icon edit
             this.style.display = 'none';
         });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("editProfileForm");
+
+            form.addEventListener("submit", function (e) {
+                let hasError = false;
+
+                // Xóa các thông báo lỗi cũ
+                document.querySelectorAll(".error-message").forEach(el => el.remove());
+
+                // Kiểm tra Email
+                const emailInput = form.querySelector("input[name='email']");
+                if (emailInput) {
+                    const emailValue = emailInput.value.trim();
+                    if (!emailValue) {
+                        showError(emailInput, "Email cannot be empty.");
+                        hasError = true;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                        showError(emailInput, "Invalid email format.");
+                        hasError = true;
+                    }
+                }
+
+                // Kiểm tra Password
+                const passwordInput = form.querySelector("input[name='password']");
+                if (passwordInput) {
+                    const passwordValue = passwordInput.value.trim();
+                    if (!passwordValue) {
+                        showError(passwordInput, "Password cannot be empty.");
+                        hasError = true;
+                    } else if (passwordValue.length <= 5) {
+                        showError(passwordInput, "More than 5 characters.");
+                        hasError = true;
+                    }
+                }
+
+                // Kiểm tra PIN Code
+                const pinCodeInput = form.querySelector("input[name='pin_code']");
+                if (pinCodeInput) {
+                    const pinCodeValue = pinCodeInput.value.trim();
+                    if (!/^\d{6}$/.test(pinCodeValue)) {
+                        showError(pinCodeInput, "Only 6 digits.");
+                        hasError = true;
+                    }
+                }
+
+                // Ngăn submit nếu có lỗi
+                if (hasError) {
+                    e.preventDefault();
+                }
+            });
+
+            // Không cho sửa ACCESS DEVICE
+            const accessDeviceInput = form.querySelector("input[name='access_device']");
+            if (accessDeviceInput) {
+                accessDeviceInput.setAttribute("readonly", "true");
+            }
+
+            // Hàm hiển thị lỗi
+            function showError(input, message) {
+                const error = document.createElement("p");
+                error.className = "error-message";
+                error.style.color = "red";
+                error.style.margin = "5px 0";
+                error.textContent = message;
+                input.insertAdjacentElement("afterend", error);
+            }
+        });
         </script>
-
-
-
-
-
-
-
-
-
-
-        <!-- <div class="option_bottom">
-            <div class="text_bottom">
-                <div class="text1">
-                    <span>BRAND</span>
-                    <p>ADIDAS</p>
-                    <p>NIKE</p>
-                    <p>YEEZY</p>
-                    <p>VANS</p>
-                    <p>BALENCIAGA</p>
-                </div>
-
-                <div class="text2">
-                    <span>ABOUT US</span>
-                    <p>OVERVIEW</p>
-                    <p>HISTORY</p>
-                    <p>FOUNDERS</p>
-                    <p>OBJECTIVES</p>
-                </div>
-
-                <div class="text3">
-                    <span>HELP</span>
-                    <p>PAY</p>
-                    <p>DELIVERY</p>
-                    <p>RETURN</p>
-                    <p>OTHER</p>
-                </div>
-
-                <div class="text4">
-                    <span>CONTACT US</span>
-                    <p>HOTLINE</p>
-                    <p>FACEBOOK</p>
-                    <p>INSTAGRAM</p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="copyright">
-            <p>© 2024 HSH STORE</p>
-        </div> -->
-
 
 
     </body>
