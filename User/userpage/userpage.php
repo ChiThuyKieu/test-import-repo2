@@ -597,6 +597,19 @@ ini_set('display_errors', 1);
                 block.querySelector('.edit-form').style.display = 'none'; // Ẩn form chỉnh sửa
             });
         });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateInputs = document.querySelectorAll(".birth");
+
+            dateInputs.forEach(dateInput => {
+                dateInput.addEventListener("input", function () {
+                    let value = this.value.replace(/[^0-9]/g, ""); // Loại bỏ ký tự không phải số
+                    if (value.length > 4 && value[4] !== "/") value = value.slice(0, 4) + "/" + value.slice(4);
+                    if (value.length > 7 && value[7] !== "/") value = value.slice(0, 7) + "/" + value.slice(7);
+                    this.value = value;
+                });
+            });
+        });
         </script>
 
 

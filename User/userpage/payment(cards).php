@@ -61,15 +61,20 @@ ini_set('display_errors', 1);
             }
 
             // Kiểm tra định dạng ngày/tháng
-            if (preg_match('/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])$/', $expiration_date)) {
-                list($day, $month) = explode('/', $expiration_date);
+            if (preg_match('/^(0[1-9]|1[0-2])\/(\d{2})$/', $expiration_date)) {
+                list($month, $year) = explode('/', $expiration_date);
 
-                if (!checkdate($month, $day, date('Y'))) {
-                    echo json_encode(['status' => 'error', 'message' => 'Invalid day or month.']);
+                // Chuyển đổi năm thành định dạng đầy đủ (20YY)
+                $currentYear = intval(date('y')); // Lấy 2 chữ số cuối của năm hiện tại
+                $currentMonth = intval(date('m')); // Lấy tháng hiện tại
+                $year = intval($year);
+
+                if ($year < $currentYear || ($year === $currentYear && intval($month) < $currentMonth)) {
+                    echo json_encode(['status' => 'error', 'message' => 'Expiration date must be in the future.']);
                     exit;
                 }
             } else {
-                echo json_encode(['status' => 'error', 'message' => 'Invalid date format. Please use DD/MM.']);
+                echo json_encode(['status' => 'error', 'message' => 'Invalid date format. Please use MM/YY.']);
                 exit;
             }
 
@@ -270,7 +275,7 @@ ini_set('display_errors', 1);
                     <input type="text" name="number" class="text_box" required>
 
                     <p>EXPIRATION DATE:</p>
-                    <input type="text" name="expiration_date" class="text_box" required placeholder="DD/MM" maxlength="5">
+                    <input type="text" name="expiration_date" class="text_box" required placeholder="MM/YY" maxlength="5">
 
                     <p>CVV:</p>
                     <input type="text" name="cvv" class="text_box" required>
@@ -406,6 +411,21 @@ ini_set('display_errors', 1);
                         this.value = value.slice(0, 2) + '/' + value.slice(2, 4);
                     } else {
                         this.value = value;
+                    }
+                });
+
+                document.addEventListener("DOMContentLoaded", function () {
+                    const expirationInput = document.querySelector('input[name="expiration_date"]');
+
+                    if (expirationInput) {
+                        expirationInput.addEventListener("input", function () {
+                            let value = this.value.replace(/\D/g, ""); // Loại bỏ ký tự không phải số
+                            if (value.length >= 2) {
+                                this.value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                            } else {
+                                this.value = value;
+                            }
+                        });
                     }
                 });
             </script>

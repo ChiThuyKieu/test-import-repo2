@@ -36,6 +36,20 @@ ini_set('display_errors', 1);
                 $hashed_password = $_SESSION['password'];
             }
             
+
+            // Kiểm tra email đã tồn tại chưa (ngoại trừ chính user hiện tại)
+            $stmt_check_email = $conn->prepare("SELECT COUNT(*) FROM users WHERE email = ? AND id != ?");
+            $stmt_check_email->bind_param("si", $email, $id);
+            $stmt_check_email->execute();
+            $stmt_check_email->bind_result($email_count);
+            $stmt_check_email->fetch();
+            $stmt_check_email->close();
+
+            if ($email_count > 0) {
+                echo "<script>alert('This email already exists. Please choose another email.'); window.history.back();</script>";
+                exit;
+            }
+
             // Cập nhật bảng customers
             $stmt1 = $conn->prepare("UPDATE customers SET country = ? WHERE id = ?");
             $stmt1->bind_param("si", $country, $id);
@@ -53,10 +67,10 @@ ini_set('display_errors', 1);
                 $_SESSION['password'] = $hashed_password; // Hoặc bạn có thể không lưu mật khẩu vào session
                 $_SESSION['pin_code'] = $pin_code;
                 
-                echo "<script>alert('Cập nhật thành công!'); location.href='setting.php';</script>";
+                echo "<script>alert('Update successful!'); location.href='setting.php';</script>";
                 exit;
             } else {
-                echo "<script>alert('Có lỗi xảy ra khi cập nhật: " . $conn->error . "');</script>";
+                echo "<script>alert('An error occurred while updating: " . $conn->error . "');</script>";
             }
         }
         
@@ -82,7 +96,7 @@ ini_set('display_errors', 1);
         
             // Xóa session và chuyển hướng
             session_destroy();
-            echo "<script>alert('Tài khoản của bạn đã được xóa.'); window.location.href='../../index.php';</script>";
+            echo "<script>alert('Your account has been deleted.'); window.location.href='../../index.php';</script>";
             exit;
         }
         
