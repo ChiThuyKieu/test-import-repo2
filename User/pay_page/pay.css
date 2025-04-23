@@ -30,6 +30,17 @@ body a {
 
 /* KET THUC THEM CSS */
 
+/* Thông báo lỗi nhỏ */
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block;
+}
+
+.error {
+    border: 2px solid red;
+}
 
 .box_top {
     width: 100vw;
@@ -532,7 +543,7 @@ body a {
     border: 0.1vw solid #000;
 }
 
-.room_number2 {
+/* .room_number2 {
     width: 100%;
     height: 2.7778vw;
     border: 0.1vw solid #000;
@@ -562,20 +573,22 @@ body a {
 .building_name2:focus {
     outline: none;
     border: 0.1vw solid #000;
-}
+} */
 
-.street2 {
+.detail_address2 {
     width: 100%;
-    height: 2.7778vw;
+    height: fit-content;
     border: 0.1vw solid #000;
     padding: 0.69444vw;
     box-sizing: border-box;
     font-size: 1.0416667vw;
     margin: 0 0 1.3889vw 0;
     background-color: #EBEBEB;
+    white-space: nowrap;
+    overflow-x: auto;
 }
 
-.street2:focus {
+.detail_address2:focus {
     outline: none;
     border: 0.1vw solid #000;
 }
@@ -589,6 +602,7 @@ body a {
     font-size: 1.0416667vw;
     margin: 0 0.625vw 1.3889vw 0;
     background-color: #EBEBEB;
+    display: none;
 }
 
 .ward2:focus {
@@ -605,6 +619,7 @@ body a {
     font-size: 1.0416667vw;
     margin: 0 0 1.3889vw 0;
     background-color: #EBEBEB;
+    display: none;
 }
 
 .district2:focus {
@@ -621,6 +636,7 @@ body a {
     font-size: 1.0416667vw;
     margin: 0 0.625vw 1.3889vw 0;
     background-color: #EBEBEB;
+    display: none;
 }
 
 .city2:focus {
@@ -629,13 +645,13 @@ body a {
 }
 
 .postal_code2 {
-    width: 14.652777vw;
+    width: fit-content;
     height: 2.7778vw;
     border: 0.1vw solid #000;
     padding: 0.69444vw;
     box-sizing: border-box;
     font-size: 1.0416667vw;
-    margin: 0 0 1.3889vw 0;
+    margin: 0 10vw 1.3889vw 0;
     background-color: #EBEBEB;
 }
 
@@ -646,10 +662,10 @@ body a {
 
 
 .phone_number2 {
-    width: 23vw;
+    width: fit-content;
     height: 2.7778vw;
     border: 0.1vw solid #000;
-    padding: 0.69444vw 2.5vw 0.69444vw 0.69444vw;
+    padding: 0.69444vw 3vw 0.69444vw 0.69444vw;
     /* Tạo khoảng trống cho icon */
     box-sizing: border-box;
     font-size: 1.0416667vw;
@@ -693,14 +709,36 @@ body a {
     display: flex;
     justify-content: center;
     align-items: center;
+    border: none;
+    /* Đảm bảo không có viền mặc định của button */
+    cursor: pointer;
+    /* Thêm hiệu ứng con trỏ */
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .complete_button:hover {
-    background-color: #000000;
+    background-color: #333;
+    transform: scale(1.05);
 }
 
+.complete_button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+input:invalid {
+    border: 2px solid red;
+}
+
+/* 
+input {
+    /* transition: border 0.3s ease; */
+/* Hiệu ứng mượt khi đổi màu viền */
 
 
+.required-field {
+    border: 2px solid red;
+}
 
 
 
@@ -888,4 +926,45 @@ body a {
     top: 99.23611vw;
     left: 0vw;
     color: #FFF;
+}
+
+#suggestions {
+    display: none;
+    /* Ẩn mặc định */
+    position: relative;
+    /* Đặt vị trí tuyệt đối */
+    z-index: 1000;
+    /* Đảm bảo nằm trên các phần tử khác */
+    background-color: white;
+    /* Màu nền trắng */
+    border: 1px solid #ccc;
+    /* Viền */
+    max-height: 200px;
+    /* Giới hạn chiều cao */
+    overflow-y: auto;
+    /* Cuộn dọc nếu danh sách quá dài */
+    width: calc(100% - 2px);
+    /* Đảm bảo chiều rộng khớp với ô nhập liệu */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    /* Đổ bóng nhẹ */
+    border-radius: 4px;
+    /* Bo góc */
+    padding: 0;
+    /* Loại bỏ padding mặc định */
+    margin: 0;
+    /* Loại bỏ margin mặc định */
+    list-style: none;
+    /* Loại bỏ dấu đầu dòng */
+}
+
+#suggestions li {
+    padding: 8px 12px;
+    /* Khoảng cách bên trong */
+    cursor: pointer;
+    /* Con trỏ chuột khi hover */
+}
+
+#suggestions li:hover {
+    background-color: #f0f0f0;
+    /* Màu nền khi hover */
 }
