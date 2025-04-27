@@ -183,7 +183,7 @@
         <div class="content">
             <div class="container-product">
                 <div class="toolbar">
-                    <h1>Product Manager</h1>
+                    <h1>Product Management</h1>
                     <button id="modal-add-product-btn">Add Product</button>
                 </div>
                 <!-- product list -->

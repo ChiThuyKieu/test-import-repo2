@@ -4,21 +4,79 @@
     color: #fff;
 }
 
-/* ========== Nam ========= */
-.form-control,
-.dropdown-item,
-.btn,
-label,
-select,
-option {
-    font-size: 18px !important;
-    /* Tăng kích thước chữ */
+/*========== content ==========*/
+.content {
+    overflow: auto;
+    margin-left: 12%;
+    flex-grow: 9;
+    flex-basis: 0;
+    background: #f7fbff;
 }
 
-/* Nếu bạn muốn tiêu đề "Cập nhật trạng thái đơn hàng" to hơn */
-.form-header,
-h1,
-h2,
-h3 {
-    font-size: 24px !important;
+/* -------- toolbar --------*/
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    background: #f6f6f6;
+    position: sticky;
+    top: -5px;
+    z-index: 1;
+}
+
+.toolbar h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    margin-left: 30px;
+    color: #10375c;
+}
+
+.filter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* -------- table order --------*/
+.list-order {
+    padding: 0 10px 0 30px;
+}
+
+.table-order {
+    width: 100%;
+    text-align: center;
+}
+
+.list-order th,
+.list-order td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.list-order th {
+    background-color: #f6f6f6;
+}
+
+.list-order tr:hover {
+    background-color: #f1f1f1;
+}
+
+.list-order button {
+    width: 70px;
+    height: 20px;
+    border-radius: 5px;
+    font-family: inherit;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 2px 2px 4px #d1d1d1,
+    -2px -2px 4px #f9f9f9;
+}
+
+.list-order button:hover {
+    opacity: 0.9;
+    cursor: pointer;
 }
