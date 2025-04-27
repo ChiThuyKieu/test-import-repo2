@@ -270,14 +270,20 @@ ini_set('display_errors', 1);
                 const cardElements = document.querySelectorAll('.selectable-card');
                 const infoView = document.getElementById('infoView');
                 const addCardForm = document.getElementById('addCardForm');
+                const cardLogo = document.getElementById('card-logo');
 
                 function updateCardInfo(cardDiv) {
-                    const data = JSON.parse(cardDiv.dataset.card);
-                    document.getElementById('card-logo').src = "../IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
-                    document.getElementById('card-number').value = data.number;
-                    document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
-                    // document.getElementById('card-exp').value = data.expiration_date;
-                    // document.getElementById('card-cvv').value = data.cvv;
+                    if (cardDiv) {
+                        const data = JSON.parse(cardDiv.dataset.card);
+                        cardLogo.src = "../IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
+                        document.getElementById('card-number').value = data.number;
+                        document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
+                    } else {
+                        // Hiển thị hình ảnh mặc định khi không có ví
+                        cardLogo.src = "../IMG_VID/icon/card_no_information.png";
+                        document.getElementById('card-number').value = "";
+                        document.getElementById('card-name').value = "";
+                    }
                 }
 
                 cardElements.forEach((el, i) => {
@@ -290,6 +296,10 @@ ini_set('display_errors', 1);
                         updateCardInfo(el);
                     }
                 });
+
+                if (cardElements.length === 0) {
+                    updateCardInfo(null); // Không có ví nào, hiển thị hình mặc định
+                }
 
                 const addBtn = document.querySelector('.custom-add');
                 if (addBtn) {

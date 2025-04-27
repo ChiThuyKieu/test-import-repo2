@@ -3,6 +3,17 @@ session_start();
 include_once("../config.php");
 
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
+$username = "Guest";
+$image_url = "../../User/IMG_VID/icon/user.png"; // Hình ảnh mặc định
+
+if (!empty($id)) {
+    $query = $conn->query("SELECT u.username, c.image_url FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+    if ($query && $query->num_rows > 0) {
+        $row = $query->fetch_assoc();
+        $username = $row['username'] ?? "Guest";
+        $image_url = !empty($row['image_url']) ? "../../User/IMG_VID/" . $row['image_url'] : "../../User/IMG_VID/icon/user.png";
+    }
+}
 
 $first_name = $last_name = $address = $ward = $district = $city = $phone = $postal_code = "";
 $errors = [];
@@ -162,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <div>
-        <a href="/home(user).html"><img class="logo_position" src="../IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
+        <a href="../../index.php"><img class="logo_position" src="../IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
         <div class="arrange_textbox">
             <!-- <p>SALES</p>
         <p>NEW PRODUCT</p>
@@ -191,18 +202,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form action="../product-result_of_searching/result_1(user).html">
             <div class="searchbox_wrapper">
                 <input type="text" class="searchbox" placeholder="SEARCH">
-                <img class="search-icon" src="/User/IMG_VID/icon/search.png" alt="search icon">
+                <img class="search-icon" src="../IMG_VID/icon/search.png" alt="search icon">
             </div>
         </form>
         <a href="../bag_page/bag(user).html"><img class="bag_position" src="../IMG_VID/icon/gio_hang.png" alt="bag"></a>
-        <a href="../userpage(profile)/profile(NOEDIT).html">
-            <p class="user_name">NGUYEN VAN A</p>
-            <img class="user_position" src="/User/IMG_VID/icon/user2.png" alt="../_img">
-        </a>
-
-
-        <label for="menu-checkbox"><img class="option-mobile_position" src="../IMG_VID/icon/baque.png"
-                alt="option"></label>
+        <?php if (!empty($id)): ?>
+            <a href="../../User/userpage/userpage.php">
+                <p class="user_name"><?= htmlspecialchars($username) ?></p>
+                <img class="user_position" src="<?= htmlspecialchars($image_url) ?>" alt="user_img">
+            </a>
+        <?php else: ?>
+            <a href="../../User/signin_page/signin.php" style="text-decoration: none;">
+                <p class="signin_button">SIGN IN</p>
+                <img class="user_position" src="../../User/IMG_VID/icon/user.png" alt="user_img">
+            </a>
+        <?php endif; ?>
+        <label for="menu-checkbox"><img class="option-mobile_position" src="../IMG_VID/icon/baque.png" alt="option"></label>
     </div>
     <div class="box_top2">
         <p><u>25% OFF ON NEW PRODUCTS</u><br><b>BUY NOW!</b></p>
@@ -409,6 +424,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 suggestions.style.display = "none";
             }
         });
+    });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const addressInput = document.getElementById("address");
+        const cityInput = document.getElementById("city");
+        const postalCodeInput = document.getElementById("postal_code");
+
+        // Hàm lấy postal code dựa trên thành phố
+        function fetchPostalCode(city) {
+            fetch("postal_code.php?city=" + encodeURIComponent(city))
+                .then(res => res.json())
+                .then(data => {
+                    postalCodeInput.value = data.postal_code || "Unknown";
+                })
+                .catch(() => {
+                    postalCodeInput.value = "Unknown";
+                });
+        }
+
+        // Kiểm tra nếu address đã có sẵn khi tải trang
+        if (addressInput.value.trim() !== "" && cityInput.value.trim() !== "") {
+            fetchPostalCode(cityInput.value.trim());
+        }
     });
     </script>
 

@@ -88,18 +88,18 @@ ini_set('display_errors', 1);
             $ward = $district = $city = "";
 
             if (!empty($address)) {
-            // Tìm "Phường " đến dấu ","
-                if (preg_match('/Phường\s+([^,]+)/u', $address, $matches)) {
+                // Tìm "Phường " hoặc "Xã " hoặc giá trị trước "ward" đến dấu ","
+                if (preg_match('/(?:Phường|Xã)\s+([^,]+)/iu', $address, $matches) || preg_match('/([^,]+)\s+ward/iu', $address, $matches)) {
                     $ward = $matches[1];
                 }
-            
-            // Tìm "Quận " đến dấu ","
-                if (preg_match('/Quận\s+([^,]+)/u', $address, $matches)) {
+
+                // Tìm "Quận " hoặc "Huyện " hoặc giá trị trước "district" đến dấu ","
+                if (preg_match('/(?:Quận|Huyện)\s+([^,]+)/iu', $address, $matches) || preg_match('/([^,]+)\s+district/iu', $address, $matches)) {
                     $district = $matches[1];
                 }
-            
-            // Tìm "Thành phố " đến dấu ","
-                if (preg_match('/Thành phố\s+([^,]+)/u', $address, $matches)) {
+
+                // Tìm "Thành phố " hoặc "Tỉnh " hoặc giá trị trước "city" đến dấu ","
+                if (preg_match('/(?:Thành phố|Tỉnh)\s+([^,]+)/iu', $address, $matches) || preg_match('/([^,]+)\s+city/iu', $address, $matches)) {
                     $city = $matches[1];
                 }
             }

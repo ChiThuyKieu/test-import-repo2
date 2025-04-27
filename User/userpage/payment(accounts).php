@@ -270,28 +270,39 @@
                 </div>
 
                 <script>
-                    
                     const cardElements = document.querySelectorAll('.selectable-card');
                     const infoView = document.getElementById('infoView');
-                    const addAccountForm = document.getElementById('addAccountForm'); // Đúng tên biến
+                    const addAccountForm = document.getElementById('addAccountForm');
+                    const cardLogo = document.getElementById('card-logo');
 
                     function updateCardInfo(cardDiv) {
-                        const data = JSON.parse(cardDiv.dataset.card);
-                        document.getElementById('card-logo').src = "../IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
-                        document.getElementById('card-number').value = data.number;
-                        document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
+                        if (cardDiv) {
+                            const data = JSON.parse(cardDiv.dataset.card);
+                            cardLogo.src = "../IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
+                            document.getElementById('card-number').value = data.number;
+                            document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
+                        } else {
+                            // Hiển thị hình ảnh mặc định khi không có tài khoản
+                            cardLogo.src = "../IMG_VID/icon/card_no_information.png";
+                            document.getElementById('card-number').value = "";
+                            document.getElementById('card-name').value = "";
+                        }
                     }
 
                     cardElements.forEach((el, i) => {
                         el.addEventListener('click', () => {
                             updateCardInfo(el);
                             infoView.style.display = 'block';
-                            addAccountForm.style.display = 'none'; // Sửa từ addCardForm thành addAccountForm
+                            addAccountForm.style.display = 'none';
                         });
                         if (i === 0) {
                             updateCardInfo(el);
                         }
                     });
+
+                    if (cardElements.length === 0) {
+                        updateCardInfo(null); // Không có tài khoản nào, hiển thị hình mặc định
+                    }
 
                     const addBtn = document.querySelector('.custom-add');
                     if (addBtn) {
