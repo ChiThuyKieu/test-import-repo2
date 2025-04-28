@@ -369,19 +369,26 @@ body a {
 
 .select_button {
     width: 2.0833vw;
+    /* Đảm bảo chiều rộng */
     height: 2.0833vw;
+    /* Đảm bảo chiều cao bằng chiều rộng */
     border: 0.173611vw solid #000;
     border-radius: 50%;
+    /* Tạo hình tròn */
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
-.selected {
-    width: 75%;
-    height: 75%;
+.select_button .selected {
+    width: 1vw;
+    /* Kích thước bên trong nút */
+    height: 1vw;
+    /* Đảm bảo hình tròn bên trong */
     background-color: #000;
     border-radius: 50%;
+    /* Tạo hình tròn */
 }
 
 .tool img {
@@ -406,50 +413,77 @@ body a {
     margin: 0 0 1.875vw 0;
     font-size: 2.08333vw;
     font-weight: 700;
+}
 
+.list p {
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .infor {
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    /* Hiển thị theo hàng dọc */
+    gap: 1vw;
+    /* Khoảng cách giữa các dòng */
 }
 
 .start {
     display: flex;
-}
-
-.end {
-    display: flex;
+    justify-content: space-between;
+    /* Căn đều 3 thông tin */
+    align-items: center;
+    /* Căn giữa theo chiều dọc */
+    width: 100%;
 }
 
 .quantityinList {
-    flex-direction: column;
+    flex: 1;
+    /* Chiếm không gian cố định */
+    text-align: center;
+    /* Căn giữa số lượng */
     font-size: 1.25vw;
-}
-
-.quantityinList p {
-    margin: 0 2.638889vw 0.69444vw 0;
 }
 
 .product {
-    flex-direction: column;
+    flex: 3;
+    /* Chiếm không gian lớn hơn */
+    text-align: left;
+    /* Căn trái tên sản phẩm */
     font-size: 1.25vw;
+    white-space: nowrap;
+    /* Không xuống dòng */
+    overflow: hidden;
+    /* Ẩn phần dư */
+    text-overflow: ellipsis;
+    /* Hiển thị dấu "..." nếu quá dài */
+    cursor: pointer;
+    /* Thêm con trỏ chuột để gợi ý người dùng */
 }
 
-.product p {
-    margin: 0 0 0.69444vw 0;
+.product:hover {
+    overflow-x: auto;
+    /* Cho phép vuốt ngang khi hover */
+    white-space: nowrap;
+    /* Không xuống dòng */
+    /* background-color: #f9f9f9; */
+    /* Tùy chọn: thêm nền để dễ nhìn */
+    z-index: 10;
+    /* Đảm bảo phần hover hiển thị trên các phần khác */
+    position: relative;
+    /* Đảm bảo hover không bị cắt */
+    /* padding-right: 1vw; */
+    /* Thêm khoảng trống để vuốt dễ dàng */
 }
-
 
 .price2 {
-    flex-direction: column;
+    flex: 1;
+    /* Chiếm không gian cố định */
+    text-align: right;
+    /* Căn phải giá */
     font-size: 1.25vw;
     color: #CB0000;
-}
-
-.price2 p {
-    margin: 0 0 0.69444vw 0;
 }
 
 .line {
@@ -498,6 +532,10 @@ body a {
     width: 3vw;
     height: auto;
     object-fit: cover;
+}
+
+.pay_box:hover {
+    transform: scale(1.03);
 }
 
 
@@ -573,4 +611,48 @@ body a {
     top: 107.98611vw;
     left: 0vw;
     color: #FFF;
+}
+
+/* Bỏ viền và nền của nút */
+button {
+    border: none;
+    /* Bỏ viền */
+    background: none;
+    /* Bỏ nền */
+    outline: none;
+    /* Bỏ viền khi nhấn */
+    cursor: pointer;
+    /* Thay đổi con trỏ chuột khi hover */
+    font-size: 1.5vw;
+    /* Kích thước chữ của nút */
+    color: black;
+    /* Màu chữ */
+}
+
+/* Tùy chỉnh thêm khi hover */
+button:hover {
+    color: #CB0000;
+    /* Đổi màu chữ khi hover */
+    transform: scale(1.1);
+    /* Phóng to nhẹ khi hover */
+    transition: all 0.2s ease-in-out;
+    /* Hiệu ứng mượt */
+}
+
+.delete_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.delete_button img {
+    width: 1.5vw;
+    height: auto;
+    transition: transform 0.2s ease-in-out;
+}
+
+.delete_button:hover img {
+    transform: scale(1.2);
+    /* Phóng to khi hover */
 }
