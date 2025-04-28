@@ -107,11 +107,13 @@ include '../includes/admin-check.php'
     <div class="content">
         <div class="toolbar">
             <h1>Order Management</h1>
-            <form class="filter">
+            <form class="filter" method="GET">
                 <!-- lọc theo tình trạng đơn hàng -->
                 <div>
+                    <label for="filter-status"></label>
                     <select id="filter-status" class="form-select" name="status">
-                        <option selected value="pending">Pending</option>
+                        <option selected value="All">All</option>
+                        <option value="pending">Pending</option>
                         <option value="processing">Processing</option>
                         <option value="delivered">Delivered</option>
                         <option value="shipped">Shipped</option>
@@ -119,56 +121,108 @@ include '../includes/admin-check.php'
                     </select>
                 </div>
                 <!-- lọc theo khoảng thời gian giao hàng-->
-                <div class="fiter-date-range">
+                <div class="filter-date-range">
+                    <label for="from_date"></label>
                     <input type="date" name="from_date" id="from_date">
+                    <label for="to_date"></label>
                     <input type="date" class="form-control" name="to_date" id="to_date">
                 </div>
-
                 <!-- lọc theo địa điểm giao hàng-->
                 <div class="filter-location">
-                    <input type="text" class="form-control" name="address" placeholder="Search by address...">
+                    <label for="filter-location"></label>
+                    <input type="text" id="filter-location" class="form-control" name="address"
+                           placeholder="Search by address...">
                 </div>
                 <button type="submit">Filter</button>
+            </form>
         </div>
         <div class="list-order">
             <?php
-            $result = $conn->query("SELECT * FROM orders");
+            // Nhận dữ liệu lọc từ URL
+            $status = $_GET['status'] ?? 'All';
+            $from_date = $_GET['from_date'] ?? '';
+            $to_date = $_GET['to_date'] ?? '';
+            $address = $_GET['address'] ?? '';
+
+            $sql = "SELECT * FROM orders WHERE 1";
+            if ($status !== 'All') {
+                $sql .= " AND status = '$status'";
+            }
+            if (!empty($from_date) && !empty($to_date)) {
+                $sql .= " AND order_date BETWEEN '$from_date' AND '$to_date'";
+            }
+            if (!empty($address)) {
+                $sql .= " AND shipping_address LIKE '%$address%'";
+            }
+            $result = $conn->query($sql);
+
+            // In bảng
             echo '
-                    <table class="table-order">
-                        <tr>
-                            <th>Name</th>
-                            <th>Date</th>
-                            <th>Shipping Address</th>
-                            <th>Total</th>
-                            <th>Status</th>
-                        </tr>
-                ';
+                <table class="table-order">
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Shipping Address</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>';
+
+            // prepare để lấy tên khách
+            $stmt = $conn->prepare("SELECT first_name, last_name FROM customers WHERE id = ?");
+            $stmt->bind_param("i", $customerId);
             while ($row = $result->fetch_assoc()) {
-                echo <<< HTML
-                <tr>
-                <td>{$row['customer_id']}</td>
-                <td>{$row['order_date']}</td>
-                <td>{$row['shipping_address']}</td>
-                <td>{$row['total_amount']}</td>
-                <td>
-                    <select name="" id="">
-                        <option selected value="{$row['status']}"> {$row['status']}</option>
-HTML;
-                //lấy các trạng thái khác của tình trạng đơn hàng hiện tại
+                $customerId = $row['customer_id'];
+                $stmt->execute();
+                $name = '';
+                $stmt->bind_result($firstName, $lastName);
+                $stmt->fetch();
+                echo '
+                    <tr>
+                    <td>' . $lastName . ' ' . $firstName . '</td>
+                    <td>' . $row['order_date'] . '</td>
+                    <td>' . $row['shipping_address'] . '</td>
+                    <td>' . $row['total_amount'] . '</td>
+                    <td>
+                        <form action="order.php" method="POST">
+                            <input type="hidden" name="id" value="' . $row['id'] . '">
+                            <select name="status" onchange="this.form.submit()">
+                                <option selected value="' . $row['status'] . '">' . $row['status'] . '</option>';
+                // in ra các option còn lại
                 $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
                 $otherStatus = array_filter($allStatus, function ($value) use ($row) {
                     return $value !== $row['status'];
                 });
                 foreach ($otherStatus as $value) {
-                    echo '<option value="' . $value . '"> ' . $value . '</option>';
-                };
+                    echo '<option value="' . $value . '">' . $value . '</option>';
+                }
                 echo '
-                        </select>
+                            </select>
+                        </form>
                     </td>
                 </tr>
                 ';
             }
             echo '</table>';
+            $stmt->close();
+            // cập nhật trạng thái order
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
+                $orderId = intval($_POST['id']);
+                $status = $_POST['status'];
+                $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
+//                echo '<script>window.location.href = window.location.href;</script>';
+                // Lấy lại các tham số GET cũ
+                $query = $_SERVER['QUERY_STRING']; // Các tham số GET cũ từ URL
+                echo '<script>
+                        console.log("' . $query . '");
+                        </script>
+                    ';
+                // Điều hướng lại trang và giữ nguyên các tham số GET
+                echo '<script>
+            // Reload trang và giữ nguyên các tham số GET cũ
+            window.location.href = window.location.pathname + "?" + "' . $query . '";
+          </script>';
+                exit();
+            }
             ?>
         </div>
     </div>
