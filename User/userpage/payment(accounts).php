@@ -7,7 +7,7 @@
 
     $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     if (!empty($id)) {
-        $query = $conn->query("SELECT * FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+        $query = $conn->query("SELECT * FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
     
         if ($query && $query->num_rows > 0) {
             $row = $query->fetch_assoc();
@@ -31,7 +31,7 @@
     $wallet = 0;
     $account = 0;
     if (!empty($customer_id)) {
-    $query = $conn->query("SELECT * FROM customers c JOIN payments p ON c.id = p.customer_id WHERE c.id = $customer_id");
+    $query = $conn->query("SELECT * FROM customers_info_detail c JOIN payments p ON c.id = p.customer_id WHERE c.id = $customer_id");
 
         if ($query && $query->num_rows > 0) {
             $_SESSION['payment_methods'] = []; // reset session trước

@@ -8,7 +8,7 @@ ini_set('display_errors', 1);
         $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
         if (!empty($id)) {
-            $query = $conn->query("SELECT * FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+            $query = $conn->query("SELECT * FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
         
             if ($query && $query->num_rows > 0) {
                 $row = $query->fetch_assoc();
@@ -38,7 +38,7 @@ ini_set('display_errors', 1);
             
 
             // Kiểm tra email đã tồn tại chưa (ngoại trừ chính user hiện tại)
-            $stmt_check_email = $conn->prepare("SELECT COUNT(*) FROM users WHERE email = ? AND id != ?");
+            $stmt_check_email = $conn->prepare("SELECT COUNT(*) FROM customer_account WHERE email = ? AND id != ?");
             $stmt_check_email->bind_param("si", $email, $id);
             $stmt_check_email->execute();
             $stmt_check_email->bind_result($email_count);
@@ -50,13 +50,13 @@ ini_set('display_errors', 1);
                 exit;
             }
 
-            // Cập nhật bảng customers
-            $stmt1 = $conn->prepare("UPDATE customers SET country = ? WHERE id = ?");
+            // Cập nhật bảng customers_info_detail
+            $stmt1 = $conn->prepare("UPDATE customers_info_detail SET country = ? WHERE id = ?");
             $stmt1->bind_param("si", $country, $id);
             $result1 = $stmt1->execute();
             
-            // Cập nhật bảng users với email, mật khẩu đã mã hóa và pin_code
-            $stmt2 = $conn->prepare("UPDATE users SET email = ?, password = ?, pin_code = ? WHERE id = ?");
+            // Cập nhật bảng customer_account với email, mật khẩu đã mã hóa và pin_code
+            $stmt2 = $conn->prepare("UPDATE customer_account SET email = ?, password = ?, pin_code = ? WHERE id = ?");
             $stmt2->bind_param("sssi", $email, $hashed_password, $pin_code, $id);
             $result2 = $stmt2->execute();
         
@@ -84,13 +84,13 @@ ini_set('display_errors', 1);
             $stmt0->bind_param("i", $id);
             $stmt0->execute();
         
-            // Xóa customers
-            $stmt1 = $conn->prepare("DELETE FROM customers WHERE id = ?");
+            // Xóa customers_info_detail
+            $stmt1 = $conn->prepare("DELETE FROM customers_info_detail WHERE id = ?");
             $stmt1->bind_param("i", $id);
             $stmt1->execute();
         
-            // Xóa users
-            $stmt2 = $conn->prepare("DELETE FROM users WHERE id = ?");
+            // Xóa customer_account
+            $stmt2 = $conn->prepare("DELETE FROM customer_account WHERE id = ?");
             $stmt2->bind_param("i", $id);
             $stmt2->execute();
         

@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Lấy thông tin người dùng
 if (!empty($id)) {
-    $query = $conn->query("SELECT u.username, c.image_url FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT u.username, c.image_url FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
@@ -249,63 +249,67 @@ $_SESSION['checkout_products'] = $selectedProducts;
     <p class="title">YOUR BAG</p>
 
     <div class="container">
-        <div class="order_box">
-            <?php foreach ($cartItems as $item): ?>
-                <div class="box">
-                    <img src="<?= htmlspecialchars($item['image_url']) ?>" alt="product">
-                    <div class="text">
-                        <div class="top">
-                            <h2><?= htmlspecialchars($item['product_name']) ?></h2>
-                            <p class="price">
-                                <?php if (!empty($item['discount_price'])): ?>
-                                    <span style="text-decoration: line-through;">$<?= number_format($item['price'], 2) ?></span>
-                                    <span>$<?= number_format($item['discount_price'], 2) ?></span>
+        <?php if (empty($cartItems)): ?>
+            <p style="font-size: 1.3vw; color: #CB0000;"><b>YOUR BAG IS EMPTY!</b></p>
+        <?php else: ?>
+            <div class="order_box">
+                <?php foreach ($cartItems as $item): ?>
+                    <div class="box">
+                        <img src="<?= htmlspecialchars($item['image_url']) ?>" alt="product">
+                        <div class="text">
+                            <div class="top">
+                                <h2><?= htmlspecialchars($item['product_name']) ?></h2>
+                                <p class="price">
+                                    <?php if (!empty($item['discount_price'])): ?>
+                                        <span style="text-decoration: line-through;">$<?= number_format($item['price'], 2) ?></span>
+                                        <span>$<?= number_format($item['discount_price'], 2) ?></span>
+                                    <?php else: ?>
+                                        $<?= number_format($item['price'], 2) ?>
+                                    <?php endif; ?>
+                                </p>
+                                <p class="size">SIZE: EU <?= htmlspecialchars($item['size']) ?></p>
+                            </div>
+                            <div class="bottom">
+                                <?php if ($item['product_quantity'] > 0): ?>
+                                    <p class="available"><u>Products available</u></p>
                                 <?php else: ?>
-                                    $<?= number_format($item['price'], 2) ?>
+                                    <p class="available" style="color: red;"><u>Product is out of stock</u></p>
                                 <?php endif; ?>
-                            </p>
-                            <p class="size">SIZE: EU <?= htmlspecialchars($item['size']) ?></p>
-                        </div>
-                        <div class="bottom">
-                            <?php if ($item['product_quantity'] > 0): ?>
-                                <p class="available"><u>Products available</u></p>
-                            <?php else: ?>
-                                <p class="available" style="color: red;"><u>Product is out of stock</u></p>
-                            <?php endif; ?>
-                            <div class="quantity_box">
-                                <form method="POST" action="bag.php" style="display: inline;">
-                                    <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
-                                    <input type="hidden" name="action" value="decrease">
-                                    <button type="submit" class="arrow-left" <?= $item['cart_quantity'] <= 1 ? 'disabled' : '' ?>>&lt;</button>
-                                </form>
-                                <p><?= htmlspecialchars($item['cart_quantity']) ?></p>
-                                <form method="POST" action="bag.php" style="display: inline;">
-                                    <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
-                                    <input type="hidden" name="action" value="increase">
-                                    <button type="submit" class="arrow-right">&gt;</button>
-                                </form>
+                                <div class="quantity_box">
+                                    <form method="POST" action="bag.php" style="display: inline;">
+                                        <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
+                                        <input type="hidden" name="action" value="decrease">
+                                        <button type="submit" class="arrow-left" <?= $item['cart_quantity'] <= 1 ? 'disabled' : '' ?>>&lt;</button>
+                                    </form>
+                                    <p><?= htmlspecialchars($item['cart_quantity']) ?></p>
+                                    <form method="POST" action="bag.php" style="display: inline;">
+                                        <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
+                                        <input type="hidden" name="action" value="increase">
+                                        <button type="submit" class="arrow-right">&gt;</button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
+                        <div class="tool">
+                            <form method="POST" action="bag.php">
+                                <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
+                                <input type="hidden" name="select_action" value="<?= in_array($item['bag_id'], $_SESSION['selected_products']) ? 'deselect' : 'select' ?>">
+                                <button type="submit" class="select_button">
+                                    <div class="<?= in_array($item['bag_id'], $_SESSION['selected_products']) ? 'selected' : '' ?>"></div>
+                                </button>
+                            </form>
+                            <form method="POST" action="bag.php">
+                                <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
+                                <input type="hidden" name="action" value="delete">
+                                <button type="submit" class="delete_button">
+                                    <img src="../IMG_VID/icon/trash.png" alt="trash">
+                                </button>
+                            </form>
+                        </div>
                     </div>
-                    <div class="tool">
-                        <form method="POST" action="bag.php">
-                            <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
-                            <input type="hidden" name="select_action" value="<?= in_array($item['bag_id'], $_SESSION['selected_products']) ? 'deselect' : 'select' ?>">
-                            <button type="submit" class="select_button">
-                                <div class="<?= in_array($item['bag_id'], $_SESSION['selected_products']) ? 'selected' : '' ?>"></div>
-                            </button>
-                        </form>
-                        <form method="POST" action="bag.php">
-                            <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
-                            <input type="hidden" name="action" value="delete">
-                            <button type="submit" class="delete_button">
-                                <img src="../IMG_VID/icon/trash.png" alt="trash">
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
         <div class="list">
             <h2><?= count($selectedProducts) ?> SELECTED PRODUCTS</h2>

@@ -8,7 +8,7 @@ ini_set('display_errors', 1);
         $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
         if (!empty($id)) {
-            $query = $conn->query("SELECT * FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+            $query = $conn->query("SELECT * FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
         
             if ($query && $query->num_rows > 0) {
                 $row = $query->fetch_assoc();
@@ -47,7 +47,7 @@ ini_set('display_errors', 1);
             file_put_contents($uploadPath, $data);
         
             // Cập nhật database
-            $conn->query("UPDATE customers SET image_url = '$uploadPath' WHERE id = '$id'");
+            $conn->query("UPDATE customers_info_detail SET image_url = '$uploadPath' WHERE id = '$id'");
         
             // Cập nhật session
             $_SESSION['image_url'] = $uploadPath;
@@ -110,13 +110,13 @@ ini_set('display_errors', 1);
                 echo "<script>alert('Please fill in all required fields: First Name, Last Name, Date of Birth, Email');</script>";
             } else {
                 // Cập nhật vào database
-                $stmt = $conn->prepare("UPDATE customers SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=?, ward=?, district=?, city=? WHERE id=?");
+                $stmt = $conn->prepare("UPDATE customers_info_detail SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=?, ward=?, district=?, city=? WHERE id=?");
                 $formatted_date = $date_of_birth->format('Y-m-d');
                 $stmt->bind_param("sssssssssi", $first_name, $last_name, $formatted_date, $sex, $phone, $address, $ward, $district, $city, $id);
 
                 $stmt->execute();
 
-                $stmt2 = $conn->prepare("UPDATE users SET email=? WHERE id=?");
+                $stmt2 = $conn->prepare("UPDATE customer_account SET email=? WHERE id=?");
                 $stmt2->bind_param("si", $email, $id);
                 $stmt2->execute();
 
@@ -137,7 +137,7 @@ ini_set('display_errors', 1);
     // Xử lý cập nhật từng trường riêng lẻ
         if (isset($_POST['save_first_name'])) {
             $first_name = trim($_POST['first_name']);
-            $stmt = $conn->prepare("UPDATE customers SET first_name=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET first_name=? WHERE id=?");
             $stmt->bind_param("si", $first_name, $id);
             $stmt->execute();
             $_SESSION['first_name'] = $first_name;
@@ -146,7 +146,7 @@ ini_set('display_errors', 1);
 
         if (isset($_POST['save_last_name'])) {
             $last_name = trim($_POST['last_name']);
-            $stmt = $conn->prepare("UPDATE customers SET last_name=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET last_name=? WHERE id=?");
             $stmt->bind_param("si", $last_name, $id);
             $stmt->execute();
             $_SESSION['last_name'] = $last_name;
@@ -157,7 +157,7 @@ ini_set('display_errors', 1);
             $input_date = DateTime::createFromFormat('Y/m/d', $_POST['date_of_birth']);
             if ($input_date) {
                 $formatted_date = $input_date->format('Y-m-d'); // Định dạng lưu vào database
-                $stmt = $conn->prepare("UPDATE customers SET date_of_birth=? WHERE id=?");
+                $stmt = $conn->prepare("UPDATE customers_info_detail SET date_of_birth=? WHERE id=?");
                 $stmt->bind_param("si", $formatted_date, $id);
                 $stmt->execute();
                 $_SESSION['date_of_birth'] = $input_date->format('Y/m/d'); // Lưu vào session với định dạng yyyy/mm/dd
@@ -168,7 +168,7 @@ ini_set('display_errors', 1);
 
         if (isset($_POST['save_sex'])) {
             $sex = $_POST['sex'];
-            $stmt = $conn->prepare("UPDATE customers SET sex=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET sex=? WHERE id=?");
             $stmt->bind_param("si", $sex, $id);
             $stmt->execute();
             $_SESSION['sex'] = $sex;
@@ -177,10 +177,10 @@ ini_set('display_errors', 1);
 
         if (isset($_POST['save_email'])) {
             $email = trim($_POST['email']);
-            $stmt = $conn->prepare("UPDATE customers SET email=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET email=? WHERE id=?");
             $stmt->bind_param("si", $email, $id);
             $stmt->execute();
-            $stmt2 = $conn->prepare("UPDATE users SET email=? WHERE id=?");
+            $stmt2 = $conn->prepare("UPDATE customer_account SET email=? WHERE id=?");
             $stmt2->bind_param("si", $email, $id);
             $stmt2->execute();
             $_SESSION['email'] = $email;
@@ -189,7 +189,7 @@ ini_set('display_errors', 1);
 
         if (isset($_POST['save_phone'])) {
             $phone = trim($_POST['phone']);
-            $stmt = $conn->prepare("UPDATE customers SET phone=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET phone=? WHERE id=?");
             $stmt->bind_param("si", $phone, $id);
             $stmt->execute();
             $_SESSION['phone'] = $phone;
@@ -213,7 +213,7 @@ ini_set('display_errors', 1);
                 }
             }
 
-            $stmt = $conn->prepare("UPDATE customers SET address=?, ward=?, district=?, city=? WHERE id=?");
+            $stmt = $conn->prepare("UPDATE customers_info_detail SET address=?, ward=?, district=?, city=? WHERE id=?");
             $stmt->bind_param("ssssi", $address, $ward, $district, $city, $id);
             $stmt->execute();
 

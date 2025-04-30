@@ -7,7 +7,7 @@ $username = "Guest";
 $image_url = "../../User/IMG_VID/icon/user.png"; // Hình ảnh mặc định
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT u.username, c.image_url FROM users u JOIN customers c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT u.username, c.image_url FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
@@ -33,7 +33,7 @@ if (!empty($id)) {
 array_unshift($payment_methods, ['type_name' => 'CAST', 'number' => '']);
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT * FROM customers WHERE id = '$id'");
+    $query = $conn->query("SELECT * FROM customers_info_detail WHERE id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $first_name = $row['first_name'] ?? "";
@@ -254,7 +254,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <ul id="suggestions" style="border:1px solid #ccc; max-height:200px; overflow:auto;"></ul>
 
                 <!-- Postal Code -->
-                <input type="text" id="postal_code" name="postal_code" class="postal_code2 <?= empty($postal_code) ? 'error' : '' ?>" placeholder="Postal Code" value="<?= htmlspecialchars($postal_code ?? '') ?>" readonly>
+                <input type="text" id="postal_code" name="postal_code" 
+                       class="postal_code2 <?= (empty($city) || !isset($postal_codes[$city])) ? 'error' : '' ?>" 
+                       placeholder="Postal Code" 
+                       value="<?= htmlspecialchars($postal_code ?? '') ?>" 
+                       readonly>
 
                 <!-- Hidden fields for ward, district, city -->
                 <input type="hidden" name="ward" id="ward" value="<?= htmlspecialchars($ward) ?>">
@@ -449,6 +453,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (addressInput.value.trim() !== "" && cityInput.value.trim() !== "") {
             fetchPostalCode(cityInput.value.trim());
         }
+    });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const cityInput = document.getElementById("city");
+        const postalCodeInput = document.getElementById("postal_code");
+
+        // Hàm kiểm tra và cập nhật lớp 'error' cho postal_code
+        function validatePostalCode() {
+            if (cityInput.value.trim() === "" || postalCodeInput.value === "Unknown") {
+                postalCodeInput.classList.add("error");
+            } else {
+                postalCodeInput.classList.remove("error");
+            }
+        }
+
+        // Kiểm tra khi tải trang
+        validatePostalCode();
+
+        // Kiểm tra khi giá trị city thay đổi
+        cityInput.addEventListener("input", function () {
+            validatePostalCode();
+        });
     });
     </script>
 

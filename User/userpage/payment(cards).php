@@ -16,7 +16,7 @@ ini_set('display_errors', 1);
         $wallet = 0;
         $account = 0;
         if (!empty($customer_id)) {
-        $query = $conn->query("SELECT * FROM customers c JOIN payments p ON c.id = p.customer_id WHERE c.id = $customer_id");
+        $query = $conn->query("SELECT * FROM customers_info_detail c JOIN payments p ON c.id = p.customer_id WHERE c.id = $customer_id");
 
             if ($query && $query->num_rows > 0) {
                 $_SESSION['payment_methods'] = []; // reset session trước

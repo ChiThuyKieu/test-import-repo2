@@ -16,8 +16,8 @@
         $dodai_username = strlen($username);
         $dodai_password = strlen($password);
 
-        $checkusername = $conn->query("SELECT * FROM `users` WHERE  `username` = '$username'");
-        $checkemail = $conn->query("SELECT * FROM `users` WHERE `email` = '$email'");
+        $checkusername = $conn->query("SELECT * FROM `customer_account` WHERE  `username` = '$username'");
+        $checkemail = $conn->query("SELECT * FROM `customer_account` WHERE `email` = '$email'");
         
         if (empty($username) || empty($password) || empty($repassword) || empty($email)) {
             $thongbao = "Please fill in all fields!";
@@ -39,12 +39,12 @@
             $hashed_password = password_hash($password, PASSWORD_BCRYPT);
     
             // Thêm vào database
-            $thongtin = $conn->query("INSERT INTO `users` (`username`, `password`, `email`,`time`) VALUES ('$username', '$hashed_password', '$email','$time')");
+            $thongtin = $conn->query("INSERT INTO `customer_account` (`username`, `password`, `email`,`time`) VALUES ('$username', '$hashed_password', '$email','$time')");
     
             if ($thongtin) {
                 $_SESSION['username'] = $username;
-                $id_recent = $conn->insert_id; // Lấy ID vừa insert vào bảng `users`
-                $conn->query("INSERT INTO `customers` (`id`) VALUES ('$id_recent')");
+                $id_recent = $conn->insert_id; // Lấy ID vừa insert vào bảng `customer_account`
+                $conn->query("INSERT INTO `customers_info_detail` (`id`) VALUES ('$id_recent')");
 
 
 
