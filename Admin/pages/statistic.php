@@ -25,9 +25,10 @@ function getTopCustomers($startDate, $endDate)
             c.first_name,
             c.last_name,
             c.phone,
-            SUM(o.total_amount) as total_purchase
-            FROM customers c
+            SUM(oi.subtotal) as total_purchase
+            FROM customers_info_detail c
             JOIN orders o ON c.id = o.customer_id
+            Join order_items oi ON o.id = oi.order_id
             WHERE o.order_date BETWEEN ? AND ?
             GROUP BY c.id, c.first_name, c.last_name, c.phone
             ORDER BY total_purchase DESC
@@ -44,17 +45,18 @@ function getCustomerOrders($customerId, $startDate, $endDate){
     global $pdo;
 
     $sql = "SELECT 
-                 id,
-                order_date,
-                total_amount,
-                status
+                 o.id,
+                o.order_date,
+                oi.subtotal as total_amount,
+                o.status
             FROM 
-                orders
+                orders o
+                JOIN order_items oi ON o.id = oi.order_id
             WHERE 
-                customer_id = ? AND
-                order_date BETWEEN ? AND ?
+                o.customer_id = ? AND
+                o.order_date BETWEEN ? AND ?
             ORDER BY 
-                order_date DESC";
+                o.order_date DESC";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$customerId, $startDate, $endDate]);
@@ -197,7 +199,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                         <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
+                            <li><a href="sub_pages/1_1_profile.php">Profile</a></li>
                             <li><a href="/sgu-coursework-web/admin/index.php">Log out</a></li>
                         </ul>
                     </li>
@@ -337,7 +339,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                             <tr class="order-detail">
                                 <td><?php echo htmlspecialchars($order['id']); ?></td>
                                 <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
-                                <td><?php echo number_format($order['total_amount'], 0, ',', '.'); ?> đ</td>
+                                <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
                                 <td><?php echo htmlspecialchars($order['status']); ?></td>
                                 <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
                                         details</a></td>
@@ -345,8 +347,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                             <?php endforeach; ?>
 
                             <tr class="total-row">
-                                <td colspan="3">Total</td>
-                                <td><?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?> đ</td>
+                                <td colspan="4">Total</td>
+                                <td>$<?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?></td>
                                 <td colspan="2"></td>
                             </tr>
                             <?php endforeach; ?>

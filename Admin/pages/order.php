@@ -1,7 +1,7 @@
 <?php
 global $conn;
 include '../includes/connect.php';
-include '../includes/admin-check.php'
+include '../includes/admin-check.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -143,54 +143,86 @@ include '../includes/admin-check.php'
             $from_date = $_GET['from_date'] ?? '';
             $to_date = $_GET['to_date'] ?? '';
             $address = $_GET['address'] ?? '';
+            $sql = "SELECT *, o.id as orderid, o.status as order_status,d.subtotal as total , c.phone as phonee 
+        FROM orders o 
+        JOIN customers_info_detail c ON o.customer_id = c.id
+        Join order_items d ON o.id = d.order_id
+        WHERE 1";
 
-            $sql = "SELECT * FROM orders WHERE 1";
-            if ($status !== 'All') {
-                $sql .= " AND status = '$status'";
-            }
-            if (!empty($from_date) && !empty($to_date)) {
-                $sql .= " AND order_date BETWEEN '$from_date' AND '$to_date'";
-            }
-            if (!empty($address)) {
-                $sql .= " AND shipping_address LIKE '%$address%'";
-            }
-            $result = $conn->query($sql);
+$params = [];
+$types = "";
+$name = [];
+$phonee=[];
+
+
+if ($status !== 'All') {
+    $sql .= " AND o.status = ?";
+    $params[] = $status;
+    $types .= "s";
+}
+if (!empty($from_date) && !empty($to_date)) {
+    $sql .= " AND o.order_date BETWEEN ? AND ?";
+    $params[] = $from_date;
+    $params[] = $to_date;
+    $types .= "ss";
+}
+if (!empty($address)) {
+    $sql .= " AND o.shipping_address LIKE ?";
+    $params[] = "%$address%";
+    $types .= "s";
+}
+
+// Chuẩn bị và bind
+$stmt = $conn->prepare($sql);
+if (!$stmt) {
+    die("Lỗi prepare: " . $conn->error);
+}
+
+if (!empty($params)) {
+    // bind_param chỉ chấp nhận biến rời, không phải mảng → dùng unpack (...)
+    $stmt->bind_param($types, ...$params);
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
 
             // In bảng
             echo '
                 <table class="table-order">
                     <tr>
                         <th>Name</th>
-                        <th>Date</th>
+                        <th>Phone</th>
+                        <th>Order Date</th>
                         <th>Shipping Address</th>
                         <th>Total</th>
                         <th>Status</th>
                     </tr>';
-
-            // prepare để lấy tên khách
-            $stmt = $conn->prepare("SELECT first_name, last_name FROM customers WHERE id = ?");
-            $stmt->bind_param("i", $customerId);
             while ($row = $result->fetch_assoc()) {
-                $customerId = $row['customer_id'];
-                $stmt->execute();
-                $name = '';
-                $stmt->bind_result($firstName, $lastName);
-                $stmt->fetch();
+                if (empty($row['name'])) {
+                    $name = $row['first_name'] . ' ' . $row['last_name'];
+                    $phonee = $row['phone'];
+                }
+                else{
+                    $name =$row['name'];
+                    $phonee = $row['phonee'];
+                }
+           
                 echo '
                     <tr>
-                    <td>' . $lastName . ' ' . $firstName . '</td>
+                    <td>' .$name. '</td>
+                    <td>' . $phonee . '</td>
                     <td>' . $row['order_date'] . '</td>
                     <td>' . $row['shipping_address'] . '</td>
-                    <td>' . $row['total_amount'] . '</td>
+                    <td>$ ' . $row['total'] . '</td>
                     <td>
                         <form action="order.php" method="POST">
-                            <input type="hidden" name="id" value="' . $row['id'] . '">
+                            <input type="hidden" name="id" value="' . $row['orderid'] . '">
                             <select name="status" onchange="this.form.submit()">
-                                <option selected value="' . $row['status'] . '">' . $row['status'] . '</option>';
+                                <option selected value="' . $row['order_status'] . '">' . $row['order_status'] . '</option>';
                 // in ra các option còn lại
                 $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
                 $otherStatus = array_filter($allStatus, function ($value) use ($row) {
-                    return $value !== $row['status'];
+                    return $value !== $row['order_status'];
                 });
                 foreach ($otherStatus as $value) {
                     echo '<option value="' . $value . '">' . $value . '</option>';
@@ -203,26 +235,25 @@ include '../includes/admin-check.php'
                 ';
             }
             echo '</table>';
-            $stmt->close();
+            // Đóng kết nối
+            
             // cập nhật trạng thái order
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
                 $orderId = intval($_POST['id']);
                 $status = $_POST['status'];
+            
+                // Cập nhật đơn hàng
+                $conn = new mysqli("localhost", "root", "", "shoe_store"); // đảm bảo bạn có kết nối lại nếu đã đóng
                 $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
-//                echo '<script>window.location.href = window.location.href;</script>';
-                // Lấy lại các tham số GET cũ
-                $query = $_SERVER['QUERY_STRING']; // Các tham số GET cũ từ URL
-                echo '<script>
-                        console.log("' . $query . '");
-                        </script>
-                    ';
-                // Điều hướng lại trang và giữ nguyên các tham số GET
-                echo '<script>
-            // Reload trang và giữ nguyên các tham số GET cũ
-            window.location.href = window.location.pathname + "?" + "' . $query . '";
-          </script>';
+                $conn->close();
+                // Reload lại trang và giữ nguyên các filter
+                $query = $_SERVER['QUERY_STRING'];
+                echo '<script>window.location.href = window.location.pathname + "?" + "' . $query . '";</script>';
                 exit();
             }
+            
+                exit();
+               
             ?>
         </div>
     </div>
