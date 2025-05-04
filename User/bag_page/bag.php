@@ -27,23 +27,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Xử lý tăng/giảm số lượng sản phẩm
     if (!empty($bag_id) && in_array($action, ['increase', 'decrease'])) {
-        // Lấy số lượng hiện tại từ bảng `bag`
-        $query = $conn->prepare("SELECT quantity FROM bag WHERE id = ?");
+        // Lấy số lượng hiện tại từ bảng `bag` và số lượng tồn kho từ bảng `products`
+        $query = $conn->prepare("
+            SELECT b.quantity AS cart_quantity, p.inventory AS product_quantity 
+            FROM bag b 
+            JOIN products p ON b.product_id = p.id 
+            WHERE b.id = ?
+        ");
         $query->bind_param("i", $bag_id);
         $query->execute();
         $result = $query->get_result();
         $row = $result->fetch_assoc();
 
         if ($row) {
-            $current_quantity = intval($row['quantity']);
+            $current_quantity = intval($row['cart_quantity']);
+            $product_quantity = intval($row['product_quantity']);
 
             // Tăng hoặc giảm số lượng
-            if ($action === 'increase') {
+            if ($action === 'increase' && $current_quantity < $product_quantity) {
                 $new_quantity = $current_quantity + 1;
             } elseif ($action === 'decrease' && $current_quantity > 1) {
                 $new_quantity = $current_quantity - 1;
             } else {
-                $new_quantity = $current_quantity; // Không thay đổi nếu giảm dưới 1
+                $new_quantity = $current_quantity; // Không thay đổi nếu vượt quá giới hạn
             }
 
             // Cập nhật số lượng trong bảng `bag`
@@ -89,25 +95,26 @@ if (!empty($id)) {
 
     // Lấy dữ liệu giỏ hàng từ bảng `bag` và `products`, kết hợp với bảng `product_images` để lấy hình ảnh
     $cartQuery = $conn->prepare("
-        SELECT 
-            b.id AS bag_id, 
-            p.name AS product_name, 
-            p.price, 
-            p.discount_price, 
-            b.size, 
-            b.quantity AS cart_quantity, 
-            p.inventory AS product_quantity, 
-            pi.image_url 
-        FROM 
-            bag b 
-        JOIN 
-            products p ON b.product_id = p.id 
-        LEFT JOIN 
-            product_images pi ON p.id = pi.product_id 
-        WHERE 
-            b.user_id = ?
-        GROUP BY 
-            b.id
+    SELECT 
+        b.id AS bag_id, 
+        p.id AS product_id, -- Thêm product_id
+        p.name AS product_name, 
+        p.price, 
+        p.discount_price, 
+        b.size, 
+        b.quantity AS cart_quantity, 
+        p.inventory AS product_quantity, 
+        pi.image_url 
+    FROM 
+        bag b 
+    JOIN 
+        products p ON b.product_id = p.id 
+    LEFT JOIN 
+        product_images pi ON p.id = pi.product_id 
+    WHERE 
+        b.user_id = ?
+    GROUP BY 
+        b.id
     ");
     $cartQuery->bind_param("i", $id);
     $cartQuery->execute();
@@ -228,7 +235,7 @@ $_SESSION['checkout_products'] = $selectedProducts;
         <?php if (!empty($id)): ?>
             <a href="../userpage/userpage.php">
                 <p class="user_name"><?= htmlspecialchars($username) ?></p>
-                <img class="user_position" src="<?= htmlspecialchars($image_url) ?>" alt="user_img">
+                <img class="user_position" style="border-radius: 50%; border: 0.17vw solid#6b6b6b;" src="<?= htmlspecialchars($image_url) ?>" alt="user_img">
             </a>
         <?php else: ?>
             <a href="../signin_page/signin.php" style="text-decoration: none;">
@@ -255,7 +262,7 @@ $_SESSION['checkout_products'] = $selectedProducts;
             <div class="order_box">
                 <?php foreach ($cartItems as $item): ?>
                     <div class="box">
-                        <img src="<?= htmlspecialchars($item['image_url']) ?>" alt="product">
+                        <img src="../../assets/shoes-img/<?= htmlspecialchars($item['image_url']) ?>" alt="product">
                         <div class="text">
                             <div class="top">
                                 <h2><?= htmlspecialchars($item['product_name']) ?></h2>
@@ -285,7 +292,7 @@ $_SESSION['checkout_products'] = $selectedProducts;
                                     <form method="POST" action="bag.php" style="display: inline;">
                                         <input type="hidden" name="bag_id" value="<?= $item['bag_id'] ?>">
                                         <input type="hidden" name="action" value="increase">
-                                        <button type="submit" class="arrow-right">&gt;</button>
+                                        <button type="submit" class="arrow-right" <?= $item['cart_quantity'] >= $item['product_quantity'] ? 'disabled' : '' ?>>&gt;</button>
                                     </form>
                                 </div>
                             </div>
@@ -337,12 +344,19 @@ $_SESSION['checkout_products'] = $selectedProducts;
                     }, 0), 2) ?>
                 </p>
             </div>
-            <a href="../pay_page/pay.php">
-                <div class="pay_box">
+            <?php if (count($selectedProducts) > 0): ?>
+                <a href="../pay_page/pay.php">
+                    <div class="pay_box">
+                        <p>PAY NOW</p>
+                        <img src="../IMG_VID/icon/mui_ten.png" alt="pay">
+                    </div>
+                </a>
+            <?php else: ?>
+                <div class="pay_box" style="background-color: #ccc; cursor: not-allowed;">
                     <p>PAY NOW</p>
                     <img src="../IMG_VID/icon/mui_ten.png" alt="pay">
                 </div>
-            </a>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -418,6 +432,21 @@ $_SESSION['checkout_products'] = $selectedProducts;
         <p>© 2024 HSH STORE</p>
     </div>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const payNowButton = document.querySelector(".pay_box");
+            const selectedProductsCount = <?= count($selectedProducts) ?>;
+
+            if (selectedProductsCount === 0) {
+                payNowButton.style.backgroundColor = "#ccc";
+                payNowButton.style.cursor = "not-allowed";
+                payNowButton.onclick = function (e) {
+                    e.preventDefault(); // Ngăn chặn hành động chuyển trang
+                    alert("Please select at least one product to proceed to payment.");
+                };
+            }
+        });
+    </script>
 
 </body>
 

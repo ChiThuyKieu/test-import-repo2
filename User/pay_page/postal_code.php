@@ -1,6 +1,7 @@
 <?php
 include_once("../config.php");
 
+
 if (isset($_GET['city'])) {
     $city = trim($_GET['city']);
 
