@@ -5,27 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Admin/assets/script/loading.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Admin/assets/styles/common.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/assets/logo/circle_white.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/project.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/assets/images/logo/cirlce_white.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/assets/styles/customer.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/customer.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/assets/styles/order.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/order.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/assets/styles/overview.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/overview.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/assets/styles/product.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/product.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/includes/login.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/includes/login.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/order-detail.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/order-detail.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/order.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/order.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/pages/overview.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/overview.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/pages/product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/product.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Admin/pages/statistic.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/statistic.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/config.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/config.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,6 +34,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="admin-statistic-minhsang" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="PhpDebugGeneral" listening_started="true" />
@@ -65,6 +60,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "D:/source/language-foundation/web/basic/html-css-F8/project/project-2",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
@@ -88,8 +84,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-f27c65a3e318-JavaScript-PS-251.23774.436" />
-        <option value="bundled-php-predefined-a98d8de5180a-aaeaa8632555-com.jetbrains.php.sharedIndexes-PS-251.23774.436" />
+        <option value="bundled-js-predefined-d6986cc7102b-f27c65a3e318-JavaScript-WS-251.23774.424" />
       </set>
     </attachedChunks>
   </component>
@@ -108,6 +103,8 @@
       <workItem from="1744899163007" duration="270000" />
       <workItem from="1745028840636" duration="24000" />
       <workItem from="1745028925134" duration="8760000" />
+      <workItem from="1746175484860" duration="5051000" />
+      <workItem from="1746277646502" duration="8000" />
     </task>
     <servers />
   </component>

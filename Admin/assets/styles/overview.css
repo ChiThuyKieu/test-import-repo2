@@ -4,11 +4,29 @@
     color: #fff;
 }
 
+.sidebar__option .itemTab:nth-child(1) .button-option span {
+    color: #fff;
+}
 /*========== content ==========*/
 .content {
-    overflow: auto;
+    display: flex;
+    gap: 10px;
     margin-left: 12%;
-    flex-grow: 9;
-    flex-basis: 0;
-    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
+}
+
+.item {
+    background-color: #d6d4d4;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.amount{
+    display: flex;
+    justify-content: center;
+
 }

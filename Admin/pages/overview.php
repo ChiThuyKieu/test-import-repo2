@@ -1,3 +1,9 @@
+<?php
+    include "../includes/admin-check.php";
+    include "../includes/connect.php";
+    global $conn;
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -178,7 +184,15 @@
             </div>
         </nav>
         <div class="content">
-
+            <div class="item">
+                <?php
+                    echo '<h2 class="title">Amount Customer </h2>';
+                    echo '<p class="amount">';
+                    $amountCustomer = $conn->query("SELECT COUNT(*) AS amount FROM customer_account");
+                    $amountCustomerRow = $amountCustomer->fetch_assoc();
+                    echo $amountCustomerRow['amount'] . '</p>';
+                ?>
+            </div>
         </div>
     </div>
 </body>

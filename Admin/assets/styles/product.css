@@ -4,6 +4,9 @@
     color: #fff;
 }
 
+.sidebar__option .itemTab:nth-child(3) .button-option span {
+    color: #fff;
+}
 /*========== content ==========*/
 .content {
     overflow: auto;

@@ -4,6 +4,10 @@
     color: #fff;
 }
 
+.sidebar__option .itemTab:nth-child(4) .button-option span {
+    color: #fff;
+}
+
 /* ========== Nam ========= */
 .form-control,
 .dropdown-item,

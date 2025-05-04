@@ -337,7 +337,7 @@
                     $productId = $conn->insert_id; // lấy id sản phẩm vừa thêm
 
                     // Upload ảnh
-                    $uploadDir = "../../assets/";
+                    $uploadDir = "../../assets/shoes-img";
                     $totalFiles = count($_FILES['img_prod']['name']);
 
                     for ($i = 0; $i < $totalFiles; $i++) {
