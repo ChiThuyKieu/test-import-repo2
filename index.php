@@ -121,7 +121,7 @@
                 <img class="search-icon" src="User/IMG_VID/icon/search.png" alt="search icon">
             </div>
         </form>
-        <a href="User/bag_page/bag(no user).html"><img class="bag_position" src="User/IMG_VID/icon/gio_hang.png" alt="bag"></a>
+        <a href="User/bag_page/bag.php"><img class="bag_position" src="User/IMG_VID/icon/gio_hang.png" alt="bag"></a>
         
         <?php
             if($id == NULL){?>
