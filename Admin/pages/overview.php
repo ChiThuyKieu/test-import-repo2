@@ -188,7 +188,7 @@
                 <?php
                     echo '<h2 class="title">Amount Customer </h2>';
                     echo '<p class="amount">';
-                    $amountCustomer = $conn->query("SELECT COUNT(*) AS amount FROM customer_account");
+                    $amountCustomer = $conn->query("SELECT COUNT(*) AS amount FROM customers_account");
                     $amountCustomerRow = $amountCustomer->fetch_assoc();
                     echo $amountCustomerRow['amount'] . '</p>';
                 ?>

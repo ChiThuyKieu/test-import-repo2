@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.vscode/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/.vscode/settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/includes/login.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/includes/login.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/order.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/order.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/overview.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/overview.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/product.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,7 +51,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "admin-order-minhsang",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "D:/source/language-foundation/web/basic/html-css-F8/project/project-2",
@@ -97,6 +101,7 @@
       <workItem from="1745238898722" duration="737000" />
       <workItem from="1745717380078" duration="144000" />
       <workItem from="1745805661537" duration="10679000" />
+      <workItem from="1746344582917" duration="153000" />
     </task>
     <servers />
   </component>

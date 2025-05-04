@@ -219,7 +219,7 @@
                                 // lấy 1 hình làm thumbnail
                                 $thumb = $conn->query(
                                     'SELECT pi.image_url
-                                    FROM products p JOIN product_images pi ON p.id = pi.product_id
+                                    FROM products p JOIN products_image pi ON p.id = pi.product_id
                                     WHERE pi.product_id = ' . $row['id'] . ' 
                                     LIMIT 1'
                                 );
@@ -351,7 +351,7 @@
                         }
 
                         if (move_uploaded_file($_FILES['img_prod']['tmp_name'][$i], $targetFile)) {
-                            $stmtImg = $conn->prepare("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)");
+                            $stmtImg = $conn->prepare("INSERT INTO products_image (product_id, image_url) VALUES (?, ?)");
                             $stmtImg->bind_param("is", $productId, $targetFile);
                             $stmtImg->execute();
                             $stmtImg->close();
