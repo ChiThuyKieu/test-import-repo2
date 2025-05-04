@@ -1,71 +1,7 @@
 <?php
-// Kết nối đến database
-$host= 'localhost';
-$db='shoe_store';
-$user='root';
-$pass='';
-$charset='utf8mb4';
-$dsn="mysql:host=$host;dbname=$db;charset=$charset";
-$options=[
-    PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
-];
-try {
-    $pdo=new PDO($dsn,$user,$pass,$options);
-} catch (PDOException $e) {
-    echo "Connection failed: ".$e->getMessage();
-    exit;
-}
-
-$sql = "SELECT * FROM orders";
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-$order_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-// Xử lý cập nhật trạng thái đơn hàng
-if (isset($_POST['update_status'])){
-    $order_id = $_POST['order_id'];
-    $status =$_POST['status'];
-   $sql= "UPDATE orders SET status =? WHERE id =?";
-   $stmt =$pdo->prepare($sql);
-    if ($stmt->execute([$status, $order_id])){
-        echo "<script>alert('Trạng thái đơn hàng đã cập nhật!'); window.location.href='4_order.php';</script>";
-    }
-    else{
-        echo "<script>alert('Lỗi cập nhật đơn hàng!');</script>";
-    }
-}
-// Lọc đơn hàng
-$filter_query ="SELECT o.id as order_id, o.customer_id as id_cus, o.order_date, o.status as order_status, o.total_amount, o.shipping_address, c.first_name, c.last_name 
- FROM orders o 
-LEFT JOIN customers c ON o.customer_id = c.id WHERE 1=1";
-$params =[];
-if (!empty($_GET['status']))
-{
-    $filter_query .=" AND o.status = ?";
-    $params[] = $_GET['status'];
-
-}
-if (!empty($_GET['from_date']) && !empty($_GET['to_date'])){
-    $filter_query .=" AND order_date BETWEEN ? AND ?";
-    $params[]= $_GET['from_date'];
-    $params[]= $_GET['to_date'];
-}
-else if (!empty($_GET['from_date'])){
-    $filter_query .=" AND order_date = ?";
-    $params[]= $_GET['from_date'];
-}
-if (!empty($_GET['address']))
-{
-    $filter_query .=" AND shipping_address LIKE ? ";
-    $params[]= "%".$_GET['address']."%";
-}
-$stmt = $pdo->prepare($filter_query);
-$stmt->execute($params);
-$orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-
-
+global $conn;
+include '../includes/connect.php';
+include '../includes/admin-check.php'
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -103,246 +39,194 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 
 <body>
-    <!-- Header Tablet & Mobile -->
-    <div class="nav-small">
-        <label for="menu-checkbox" class="toggle-menu">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                <path fill="currentColor"
-                    d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
-            </svg>
-        </label>
+<!-- PC -->
+<div class="container">
+    <nav class="sidebar">
         <div class="sidebar__logo">
             <a href="">
-                <img src="../assets/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
+                <img src="../../assets/logo/circle_white.png" alt="logo">
                 <p>HSH Store</p>
             </a>
         </div>
-        <div class="sidebar__account">
-            <!-- <img src="../assets/images/icon/admin_icon.png" alt="admin_icon">
-            <p>Nguyen Van A</p> -->
-
-        </div>
-    </div>
-    <!-- Menu Tablet & Mobile -->
-    <div class="mobile-header">
-        <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
-        <label for="menu-checkbox" class="menu-overlay"></label>
-        <div class="menu-drawer">
-            <div class="sidebar__logo">
-                <a href="">
-                    <img src="../../assets/logo/circle_white.png" alt="logo">
-                    <p>HSH Store</p>
+        <div class="sidebar__option">
+            <div class="itemTab">
+                <a href="overview.php" class="button-option">
+                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                    <span>Overview</span>
                 </a>
             </div>
-            <div class="sidebar__option">
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='overview.php'">
-                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='customer.php'">
-                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='product.php'">
-                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
-                </div>
+            <div class="itemTab">
+                <a href="customer.php" class="button-option">
+                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                    <span>Customer</span>
+                </a>
             </div>
             <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='order.php'">
+                <a href="product.php" class="button-option">
+                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                    <span>Product</span>
+                </a>
+            </div>
+            <div class="itemTab">
+                <a href="order.php" class="button-option">
                     <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                    <p>Order</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='statistic.php'">
-                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <p>Statistic</p>
-                </button>
-            </div>
-            <div class="sidebar__account">
-                <ul class="account-menu">
-                    <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                        <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/admin/index.html">Log out</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- PC -->
-    <div class="container">
-        <nav class="sidebar">
-            <div class="sidebar__logo">
-                <a href="">
-                    <img src="../../assets/logo/circle_white.png" alt="logo">
-                    <p>HSH Store</p>
+                    <span>Order</span>
                 </a>
             </div>
-            <div class="sidebar__option">
-                <div class="itemTab">
-                    <a href="overview.php" class="button-option">
-                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <span>Overview</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="customer.php" class="button-option">
-                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <span>Customer</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="product.php" class="button-option">
-                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <span>Product</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="order.php" class="button-option">
-                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <span>Order</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="statistic.php" class="button-option">
-                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <span>Statistic</span>
-                    </a>
-                </div>
-            </div>
-            <div class="sidebar__account">
-                <ul class="account-menu">
-                    <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                        <p>Nguyen Van A</p>
-                        <ul class="account-menu--group-redirect">
-                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                            <li>
-                                <form action="" method="post">
-                                    <button name="log-out">log out</button>
-                                </form>
-                                <?php
-                                if(isset($_POST['log-out'])) {
-                                    session_destroy();
-                                    echo '<script>window.location.href = "../index.php";</script>';
-                                    exit();
-                                }
-                                ?>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-        <!-- Cập nhật trạng thái -->
-        <div class="card mb-4" style="margin-left: 12%; padding: 20px; font-size: 24px;">
-            <div class="card-header bg-primary text-white">Update order</div>
-            <div class="card-body">
-                <form method="POST" class="row g-3">
-                    <div class="col-md-6" style="height: 50px;">
-                        <select class="form-select" name="order_id" required>
-                            <option value="">-- Select order --</option>
-                            <?php foreach ($orders as $order) { ?>
-                            <option value="<?php echo $order['order_id']; ?>">
-                                ĐH#<?php echo $order['order_id']; ?> - KH#<?php echo $order['id_cus']; ?>
-                                (<?php echo $order['order_status']; ?>)
-                            </option>
-                            <?php } ?>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <select class="form-select" name="status">
-                            <option value="pending">Pending</option>
-                            <option value="processing">Processing</option>
-                            <option value="delivered">Delivered</option>
-                            <option value="shipped">Shipped</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
-                    </div>
-                    <div class="col-md-2" style="margin-top: 5px;">
-                        <button type="submit" name="update_status" class="btn btn-success w-100">Update</button>
-                    </div>
-                </form>
-            </div>
-            <!-- Bộ lọc -->
-            <div class="card mb-4" style="padding: 20px; font-size: 24px;">
-                <div class="card-header bg-secondary text-white">Filter orders</div>
-                <div class="card-body">
-                    <form method="GET" class="row g-3">
-                        <div class="col-md-3">
-                            <label class="form-label">&nbsp;</label>
-                            <select class="form-select" name="status">
-                                <option value="">-- Status --</option>
-                                <option value="pending">Pending</option>
-                                <option value="processing">Processing</option>
-                                <option value="delivered">Delivered</option>
-                                <option value="shipped">Shipped</option>
-                                <option value="cancelled">Cancelled</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label for="from_date" class="form-label">From -></label>
-                            <input type="date" class="form-control" name="from_date" id="from_date">
-                        </div>
-                        <div class="col-md-3">
-                            <label for="to_date" class="form-label">To</label>
-                            <input type="date" class="form-control" name="to_date" id="to_date">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">&nbsp;</label>
-                            <input type="text" class="form-control" name="address" placeholder="Search by address...">
-                        </div>
-                        <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-primary">Filter</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <!-- bảng hóa đơn -->
-            <div class="card mb-4">
-                <div class="card-header bg-info text-white">Invoice table</div>
-                <div class="card-body table-responsive">
-                    <table class="table table-bordered table-hover">
-                        <thead class="table-light" style="font-weight: bold; text-align: center;">
-                            <tr>
-                                <th>Invoice id</th>
-                                <th>Customer id</th>
-                                <th>Customer name</th>
-                                <th>Date of booking</th>
-                                <th>Status</th>
-                                <th>Price</th>
-                                <th>Address</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($orders as $order) { ?>
-                            <tr>
-                                <td><?php echo $order['order_id']; ?></td>
-                                <td><?php echo $order['id_cus']; ?></td>
-                                <td><?php echo $order['last_name']. $order['first_name']; ?></td>
-                                <td><?php echo $order['order_date']; ?></td>
-                                <td><?php echo $order['order_status']; ?></td>
-                                <td>$<?php echo number_format($order['total_amount'], 0, ',', '.') ; ?></td>
-                                <td><?php echo $order['shipping_address']; ?></td>
-                            </tr>
-                            <?php } ?>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="itemTab">
+                <a href="statistic.php" class="button-option">
+                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <span>Statistic</span>
+                </a>
             </div>
         </div>
+        <div class="sidebar__account">
+            <ul class="account-menu">
+                <li>
+                    <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
+                    <p>Nguyen Van A</p>
+                    <ul class="account-menu--group-redirect">
+                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
+                        <li>
+                            <form action="" method="post">
+                                <button name="log-out">log out</button>
+                            </form>
+                            <?php
+                            if (isset($_POST['log-out'])) {
+                                session_destroy();
+                                echo '<script>window.location.href = "../index.php";</script>';
+                                exit();
+                            }
+                            ?>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="content">
+        <div class="toolbar">
+            <h1>Order Management</h1>
+            <form class="filter" method="GET">
+                <!-- lọc theo tình trạng đơn hàng -->
+                <div>
+                    <label for="filter-status"></label>
+                    <select id="filter-status" class="form-select" name="status">
+                        <option selected value="All">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <!-- lọc theo khoảng thời gian giao hàng-->
+                <div class="filter-date-range">
+                    <label for="from_date"></label>
+                    <input type="date" name="from_date" id="from_date">
+                    <label for="to_date"></label>
+                    <input type="date" class="form-control" name="to_date" id="to_date">
+                </div>
+                <!-- lọc theo địa điểm giao hàng-->
+                <div class="filter-location">
+                    <label for="filter-location"></label>
+                    <input type="text" id="filter-location" class="form-control" name="address"
+                           placeholder="Search by address...">
+                </div>
+                <button type="submit">Filter</button>
+            </form>
+        </div>
+        <div class="list-order">
+            <?php
+            // Nhận dữ liệu lọc từ URL
+            $status = $_GET['status'] ?? 'All';
+            $from_date = $_GET['from_date'] ?? '';
+            $to_date = $_GET['to_date'] ?? '';
+            $address = $_GET['address'] ?? '';
+
+            $sql = "SELECT * FROM orders WHERE 1";
+            if ($status !== 'All') {
+                $sql .= " AND status = '$status'";
+            }
+            if (!empty($from_date) && !empty($to_date)) {
+                $sql .= " AND order_date BETWEEN '$from_date' AND '$to_date'";
+            }
+            if (!empty($address)) {
+                $sql .= " AND shipping_address LIKE '%$address%'";
+            }
+            $result = $conn->query($sql);
+
+            // In bảng
+            echo '
+                <table class="table-order">
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Shipping Address</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>';
+
+            // prepare để lấy tên khách
+            $stmt = $conn->prepare("SELECT first_name, last_name FROM customers WHERE id = ?");
+            $stmt->bind_param("i", $customerId);
+            while ($row = $result->fetch_assoc()) {
+                $customerId = $row['customer_id'];
+                $stmt->execute();
+                $name = '';
+                $stmt->bind_result($firstName, $lastName);
+                $stmt->fetch();
+                echo '
+                    <tr>
+                    <td>' . $lastName . ' ' . $firstName . '</td>
+                    <td>' . $row['order_date'] . '</td>
+                    <td>' . $row['shipping_address'] . '</td>
+                    <td>' . $row['total_amount'] . '</td>
+                    <td>
+                        <form action="order.php" method="POST">
+                            <input type="hidden" name="id" value="' . $row['id'] . '">
+                            <select name="status" onchange="this.form.submit()">
+                                <option selected value="' . $row['status'] . '">' . $row['status'] . '</option>';
+                // in ra các option còn lại
+                $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
+                $otherStatus = array_filter($allStatus, function ($value) use ($row) {
+                    return $value !== $row['status'];
+                });
+                foreach ($otherStatus as $value) {
+                    echo '<option value="' . $value . '">' . $value . '</option>';
+                }
+                echo '
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+                ';
+            }
+            echo '</table>';
+            $stmt->close();
+            // cập nhật trạng thái order
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
+                $orderId = intval($_POST['id']);
+                $status = $_POST['status'];
+                $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
+//                echo '<script>window.location.href = window.location.href;</script>';
+                // Lấy lại các tham số GET cũ
+                $query = $_SERVER['QUERY_STRING']; // Các tham số GET cũ từ URL
+                echo '<script>
+                        console.log("' . $query . '");
+                        </script>
+                    ';
+                // Điều hướng lại trang và giữ nguyên các tham số GET
+                echo '<script>
+            // Reload trang và giữ nguyên các tham số GET cũ
+            window.location.href = window.location.pathname + "?" + "' . $query . '";
+          </script>';
+                exit();
+            }
+            ?>
+        </div>
+    </div>
+</div>
 </body>
 
 </html>

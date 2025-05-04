@@ -16,18 +16,7 @@
     background: #f7fbff;
 }
 
-.detail {
-    display: flex;
-    justify-content: space-evenly;
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    gap: 1em;
-}
-
-.detail>.detail__items {
-    border-radius: 4px;
-}
-
+/* -------- toolbar --------*/
 .toolbar {
     display: flex;
     align-items: center;
@@ -36,6 +25,13 @@
     position: sticky;
     top: -5px;
     z-index: 1;
+}
+
+.toolbar h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    margin-left: 30px;
+    color: #10375c;
 }
 
 #modal-add-customer {
@@ -55,15 +51,7 @@
     cursor: pointer;
 }
 
-.toolbar h1 {
-    font-weight: 600;
-    font-size: 3rem;
-    margin-left: 30px;
-    color: #10375c;
-
-}
-
-/* ======== table customer ======= */
+/* -------- table customer -------- */
 .list-customer {
     padding: 0 10px 0 30px;
 }
@@ -89,23 +77,15 @@
 }
 
 .list-customer button {
-    /* padding: 6px 12px;
-    background-color: #2e80ce;
-    color: white;
-    border: none;
-    cursor: pointer;
-    border-radius: 4px; */
     width: 70px;
     height: 20px;
     border-radius: 5px;
-    /* font-size: 15px; */
     font-family: inherit;
     border: none;
     position: relative;
     overflow: hidden;
-    /* z-index: 1; */
     box-shadow: 2px 2px 4px #d1d1d1,
-        -2px -2px 4px #f9f9f9;
+    -2px -2px 4px #f9f9f9;
 }
 
 .list-customer button:hover {
