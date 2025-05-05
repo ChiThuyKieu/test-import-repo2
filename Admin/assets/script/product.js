@@ -22,15 +22,15 @@ document.querySelector(".close-btn-add").addEventListener("click", function () {
 // Modal Edit Product
 document.querySelectorAll(".modal-edit-product-btn").forEach((button) => {
   button.addEventListener("click", function () {
-    // let productId = this.getAttribute("data-id");
-    // let productName = this.getAttribute("data-name");
-    // let productPrice = this.getAttribute("data-price");
-    // let productCategory = this.getAttribute("data-category");
+    let productId = this.getAttribute("data-id");
+    let productName = this.getAttribute("data-name");
+    let productPrice = this.getAttribute("data-price");
+    let productCategory = this.getAttribute("data-category");
 
-    // document.getElementById("edit-id").value = productId;
-    // document.getElementById("edit-name").value = productName;
-    // document.getElementById("edit-price").value = productPrice;
-    // document.getElementById("edit-category").value = productCategory;
+    document.getElementById("edit-id").value = productId;
+    document.getElementById("edit-name").value = productName;
+    document.getElementById("edit-price").value = productPrice;
+    document.getElementById("edit-category").value = productCategory;
 
     openModal(".modal-edit-product");
   });

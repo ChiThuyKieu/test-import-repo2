@@ -3,8 +3,9 @@
 }
 
 html {
-    font-family: 'JetBrains Mono', serif;
-    font-display: swap; /* để text hiển thị ngay, không đợi load */
+    font-family: Arial, serif, 'JetBrains Mono';
+    font-display: swap;
+    /* để text hiển thị ngay, không đợi load */
     font-size: 62.5%;
 }
 
@@ -32,6 +33,7 @@ html *::-webkit-scrollbar-track {
 a {
     text-decoration: none;
 }
+
 .sidebar {
     position: fixed;
     display: flex;
@@ -53,7 +55,8 @@ a {
 .sidebar__logo img {
     width: 2.5em;
     height: 2.5em;
-    object-fit: contain; /* đảm bảo không méo */
+    object-fit: contain;
+    /* đảm bảo không méo */
 }
 
 .sidebar__logo a {

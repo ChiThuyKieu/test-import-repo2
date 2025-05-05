@@ -1,5 +1,6 @@
 <?php
     include '../includes/admin-check.php';
+    include '../includes/connect.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,85 +38,6 @@
 </head>
 
 <body>
-    <!-- Header Tablet & Mobile -->
-    <div class="nav-small">
-        <label for="menu-checkbox" class="toggle-menu">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                <path fill="currentColor"
-                    d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
-            </svg>
-        </label>
-        <div class="sidebar__logo">
-            <a href="">
-                <img src="/admin/assets/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
-                <p>HSH Store</p>
-            </a>
-        </div>
-        <div class="sidebar__account">
-            <!-- <img src="../assets/images/icon/admin_icon.png" alt="admin_icon">
-            <p>Nguyen Van A</p> -->
-
-        </div>
-    </div>
-    <!-- Menu Tablet & Mobile -->
-    <div class="mobile-header">
-        <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
-        <label for="menu-checkbox" class="menu-overlay"></label>
-        <div class="menu-drawer">
-            <div class="sidebar__logo">
-                <a href="">
-                    <img src="/assets/logo/circle_white.png" alt="logo">
-                    <p>HSH Store</p>
-                </a>
-            </div>
-            <div class="sidebar__option">
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='overview.php'">
-                        <img src="/admin/assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='customer.php'">
-                        <img src="/admin/assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-option" onclick="window.location.href='product.php'">
-                        <img src="/admin/assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
-                </div>
-            </div>
-            <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='order.php'">
-                    <img src="/admin/assets/images/icon/order_icon.png" alt="order_icon">
-                    <p>Order</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-option" onclick="window.location.href='statistic.php'">
-                    <img src="/admin/assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <p>Statistic</p>
-                </button>
-            </div>
-            <div class="sidebar__account">
-                <ul class="account-menu">
-                    <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                        <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="/admin/index.html">Log out</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- PC -->
     <div class="Container">
         <nav class="sidebar">
             <div class="sidebar__logo">
@@ -195,7 +117,6 @@
                         if(isset($_GET['categories'])) $categories_id = (int)$_GET['categories'];
                         else $categories_id = 0;
                         // truy vấn lấy các loại phân loại hiện có trong db
-                        include '../includes/connect.php';
                         $categories_db = $conn->query('select * from categories');
                         // lưu sản phẩm theo phân loại vào biến
                         if($categories_id == 0) {
@@ -231,17 +152,19 @@
                                     <a href="sub-page/detail-product.php?id='. $row['id'] .' ">
                                         <article>
                                             <img src="' . $img_url .'" alt="thumb" class="img_item">
-                                            <p class="product-id">' . $row['id'] . '</p>
-                                            <p class="product-name">' . $row['name'] . '</p>
-                                            <p class="product-price">' . $row['price'] . '$</p>
+                                            <div class="row1">
+                                            <span class="product-name">' . $row['name'] . '</span>
+                                            </div>
+                                            <div class="row2">
+                                                <span class="product-brand">' . $row['brand'] . '</span>
+                                            </div>
+                                            
+                                            <div class="row3">
+                                                <span class="product-price">' . $row['price'] . '$</span>
+                                                <span class="product-sold">Sold ' . $row['sold'] . '</span>
+                                            </div>
                                         </article>
                                     </a>
-                                    <div class="action">
-                                        <form method="POST">
-                                            <input type="hidden" name="product_id" value="' . $row['id'] . '">
-                                            <button type="submit" name="delete_prod" class="modal-delete-product-btn">Delete</button>
-                                        </form>
-                                    </div>
                                 </div>
                                 ';
                             }
@@ -253,9 +176,6 @@
             </div>
         </div>
     </div>
-
-    <!-- modal -->
-    <!-- add product modal -->
     <!-- Add Product Modal -->
     <div class="modal modal-add-product">
         <div class="modal-content modal__add-product">
@@ -281,7 +201,31 @@
                 </select><br>
 
                 <label for="img_prod">Image</label>
-                <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple><br>
+                <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple>
+                <div id="preview"></div>
+
+                <script>
+                // Lắng nghe khi người dùng chọn file
+                document.getElementById('img_prod').addEventListener('change', function(e) {
+                    const preview = document.getElementById('preview');
+                    preview.innerHTML = ''; // Xóa ảnh cũ nếu có
+                    const files = e.target.files;
+
+                    // Lặp qua từng file được chọn
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+
+                        // Chỉ xử lý file ảnh
+                        if (file.type.startsWith('image/')) {
+                            const img = document.createElement('img');
+                            img.src = URL.createObjectURL(file); // Tạo URL tạm để hiển thị
+                            img.style.width = '200px';
+                            img.style.margin = '10px';
+                            preview.appendChild(img);
+                        }
+                    }
+                });
+                </script>
 
                 <label for="price_prod">Price</label>
                 <input type="number" id="price_prod" name="price_prod"><br>
@@ -337,14 +281,14 @@
                     $productId = $conn->insert_id; // lấy id sản phẩm vừa thêm
 
                     // Upload ảnh
-                    $uploadDir = "../../assets/shoes-img";
+                    $uploadDir = "../../assets/shoes-img/";
                     $totalFiles = count($_FILES['img_prod']['name']);
 
                     for ($i = 0; $i < $totalFiles; $i++) {
                         $originalName = basename($_FILES['img_prod']['name'][$i]);
                         $targetFile = $uploadDir . uniqid() . "_" . $originalName;
                         $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-                        $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+                        $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'avif'];
 
                         if (!in_array($imageFileType, $allowedTypes)) {
                             die("File type không hợp lệ: $imageFileType");
@@ -366,104 +310,6 @@
                 ?>
         </div>
     </div>
-
-    <!-- Edit Product Modal -->
-    <div class="modal modal-edit-product">
-        <div class="modal-content modal__edit-product">
-            <h2 class="title">Edit Product</h2>
-            <span class="close-btn close-btn-edit">x</span>
-
-            <label for="edit-name">Name:</label>
-            <input type="text" id="edit-name" name="name" required><br>
-
-            <label for="edit-price">Price:</label>
-            <input type="number" id="edit-price" name="price" required><br>
-
-            <label for="edit-quantity">Quantity:</label>
-            <input type="number" id="edit-quantity" name="quantity" required><br>
-
-            <label for="edit-category">Category</label>
-            <select id="edit-category" name="category">
-                <?php
-                    include '../includes/connect.php';
-                    $categories_db = $conn->query('select * from categories');
-                    if($categories_db->num_rows > 0){
-                        while($row = $categories_db->fetch_assoc()){
-                            echo '<option value="'. $row['name'] .'">'. $row['name'] .'</option>';
-                        }
-                    } else {
-                        echo '<option value="not-found-category">Not found category</option>';
-                    }
-                ?>
-            </select><br>
-
-            <label for="edit-brand">Brand:</label>
-            <input type="text" id="edit-brand" name="brand"><br>
-
-            <label for="edit-color">Color:</label>
-            <input type="text" id="edit-color" name="color"><br>
-
-            <label for="edit-discount-price">Discount Price:</label>
-            <input type="number" id="edit-discount-price" name="discount_price"><br>
-
-            <label for="edit-size">Size:</label>
-            <input type="text" id="edit-size" name="size"><br>
-
-            <label for="edit-sex">Sex:</label>
-            <select id="edit-sex" name="sex">
-                <option value="unisex">Unisex</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-            </select><br>
-
-            <label for="edit-detail-url">Detail URL (slug):</label>
-            <input type="text" id="edit-detail-url" name="detail_url"><br>
-
-            <button type="submit">Save Changes</button>
-        </div>
-    </div>
-
-
-    <?php
-        if (isset($_POST['delete_prod'])) {
-            $productIDdelete = $_POST['product_id'];
-
-            $checkSoldProduct = $conn->query("SELECT sold FROM products WHERE id = $productIDdelete");
-
-            if ($checkSoldProduct && $checkSoldProduct->num_rows > 0) {
-                $row = $checkSoldProduct->fetch_assoc();
-
-                if ($row['sold'] > 0) {
-                    // Nếu đã bán -> ẩn
-                    $conn->query("UPDATE products SET hidden = 0 WHERE id = $productIDdelete");
-                    echo "<script>alert('Sản phẩm đã bán, đã được ẩn khỏi trang web.'); window.location.href = window.location.href;</script>";
-                } else {
-                    // Nếu chưa bán -> hỏi xác nhận
-                    echo "<script>
-                            if (confirm('Sản phẩm chưa được bán. Bạn có chắc chắn muốn xoá không?')) {
-                                const form = document.createElement('form');
-                                form.method = 'POST';
-                                form.action = '';
-                                const input = document.createElement('input');
-                                input.type = 'hidden';
-                                input.name = 'confirm_delete_prod';
-                                input.value = '$productIDdelete';
-                                form.appendChild(input);
-                                document.body.appendChild(form);
-                                form.submit();
-                            }
-                        </script>";
-                }
-            }
-        }
-
-        // Xử lý sau khi xác nhận xoá
-        if (isset($_POST['confirm_delete_prod'])) {
-            $id = $_POST['confirm_delete_prod'];
-            $conn->query("DELETE FROM products WHERE id = $id");
-            echo "<script>alert('Đã xoá sản phẩm.'); window.location.href = window.location.href;</script>";
-        }
-    ?>
     <!-- script -->
     <script src="../assets/script/product.js"></script>
 </body>
