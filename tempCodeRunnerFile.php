@@ -1,4 +1,3 @@
-<?php
 <form method="POST" action="" id="addCardForm" class="infor" style="display: none; margin-right: 10%;">
     <div id="messageBox" style="display: none; margin-bottom: 10px;"></div> <!-- Thông báo lỗi -->
     <p>USING WALLET:</p>

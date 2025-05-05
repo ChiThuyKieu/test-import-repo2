@@ -1,0 +1,489 @@
+/* Reponsive */
+/* PC */
+@media screen and (min-width: 64.1em) {
+    .mobile-header {
+        display: none;
+    }
+}
+
+/* Mobile & Tablet: width <= 1024 */
+@media only screen and (max-width: 64em) {
+
+    /* -----------menu-drawer (by Minh Sang)------------- */
+    .menu-drawer {
+        position: fixed;
+        inset: 0 0 0 60%;
+        background: #fff;
+        z-index: 2;
+        transform: translateX(100%);
+        transition: 0.5s ease;
+        padding: 20px;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+        overflow-y: auto;
+    }
+
+    .menu-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s ease;
+    }
+
+    .menu-checkbox:checked~.menu-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-checkbox:checked~.menu-drawer {
+        transform: translateX(0%);
+    }
+
+    .menu-drawer img {
+        display: block;
+        max-width: 80%;
+        height: auto;
+        margin: 0 auto 20px;
+    }
+
+    .option {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .item {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .item a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease;
+    }
+
+    .item a:hover {
+        color: #007bff;
+    }
+
+    .item ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+    }
+
+    .item ul li {
+        font-size: 14px;
+        font-weight: normal;
+        padding: 5px 0;
+    }
+
+    .item ul li a {
+        text-decoration: none;
+        color: #555;
+        transition: color 0.3s ease;
+    }
+
+    .item ul li a:hover {
+        color: #007bff;
+    }
+
+    /* -----------------END menu-drawer-------------- */
+    .box_top {
+        width: 100vw;
+        height: 5vw;
+        background-color: #EBEBEB;
+        position: absolute;
+        top: 0vw;
+        left: 0vw;
+        display: flex;
+        align-items: center;
+        /* Căn giữa theo trục dọc */
+        justify-content: center;
+        /* Căn giữa theo trục ngang */
+        text-align: center;
+        /* Căn giữa văn bản */
+        color: #000000;
+    }
+
+    .box_top h1 {
+        font-size: 2.5vw;
+        position: absolute;
+        margin: 2vw 0vw;
+    }
+
+
+    .arrange_textbox {
+        display: none;
+    }
+
+
+
+    .searchbox:focus {
+        border: 0.2vw solid #7ebd78;
+    }
+
+    .signin_button {
+        display: none;
+    }
+
+    .user_name {
+        display: none;
+    }
+
+    .box_top2 p {
+        visibility: hidden;
+    }
+
+}
+
+
+
+
+
+
+
+
+/* Mobile: Width < 740px */
+@media only screen and (max-width: 46.1875em) {
+
+    .logo_position {
+        width: 19vw;
+        top: 2vw;
+        height: auto;
+    }
+
+    .searchbox_wrapper {
+        top: 10.2vw;
+        left: 14.5vw;
+        width: 6.6vw;
+    }
+
+    .searchbox {
+        display: none;
+    }
+
+    .search-icon {
+        width: 100%;
+        height: auto;
+    }
+
+    .bag_position {
+        width: 6.5vw;
+        top: 8.6vw;
+        right: 23.5vw;
+    }
+
+    .user_position {
+        width: 5.5vw;
+        top: 9vw;
+        right: 15vw;
+    }
+
+    .option-mobile_position {
+        display: flex;
+    }
+
+
+
+    .box_top2 {
+        height: 8vw;
+        top: 18vw;
+    }
+
+
+
+    .title {
+        top: 35vw;
+        left: 2.5vw;
+        font-size: 5vw;
+        font-weight: 700;
+    }
+
+
+    .content_table {
+        width: 100vw;
+        padding: 3vw;
+        border-radius: 0;
+        top: 48vw;
+    }
+
+    .content_table p {
+        font-size: 3.6vw;
+    }
+
+    .content_table h6 {
+        margin: 0.5vw 0 0 0;
+        font-size: 3vw;
+    }
+
+
+    .textandlogo img {
+        display: none;
+    }
+
+    .help_box {
+        width: 100%;
+        height: 60vw;
+        font-size: 3vw;
+        padding: 1.5vw;
+        border: 0.3vw solid #000;
+        margin-top: 6vw;
+    }
+
+
+    .send {
+        width: 100%;
+    }
+
+    .send_button {
+        width: 25vw;
+        height: 7.5vw;
+        font-size: 3vw;
+        box-shadow: 1vw 1vw 1vw 0 rgb(0, 0, 0, 0.20);
+        border: 0.2vw solid #000000;
+        background-color: #cdcdcd;
+        justify-content: center;
+        align-content: center;
+        text-align: center;
+        margin-top: 3vw;
+    }
+
+
+
+
+
+    .option_bottom {
+        height: 30vw;
+        top: 223vw
+    }
+
+    .text_bottom {
+        font-size: 2.5vw;
+        line-height: 1.8vw;
+        margin-bottom: 0.83333vw;
+        position: absolute;
+        top: 3vw;
+    }
+
+    .text_bottom span {
+        font-size: 2.5vw;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .text1 {
+        position: absolute;
+        left: 10vw;
+    }
+
+    .text2 {
+        position: absolute;
+        left: 31vw;
+    }
+
+    .text3 {
+        position: absolute;
+        left: 54vw;
+    }
+
+    .text4 {
+        position: absolute;
+        left: 74vw;
+    }
+
+
+    .copyright {
+        height: 5vw;
+        top: 253vw;
+        font-size: 3vw;
+    }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/* Tablet: Width >= 740px and Width < 1024px  */
+@media only screen and (min-width: 46.25em) and (max-width: 64em) {
+
+    .logo_position {
+        width: 15vw;
+        top: 3.8vw;
+        height: auto;
+    }
+
+    .searchbox_wrapper {
+        top: 8.1vw;
+        left: 15vw;
+        width: 18vw;
+    }
+
+    .searchbox {
+        width: 100%;
+        height: 4vw;
+        border: none;
+        border-radius: 2.0833vw;
+        background-color: #EBEBEB;
+        padding-left: 4vw;
+        padding-right: 1.5vw;
+        box-sizing: border-box;
+        font-size: 1.5vw;
+    }
+
+    .search-icon {
+        width: 15%;
+        left: 1vw;
+        height: auto;
+    }
+
+    .bag_position {
+        width: 5vw;
+        top: 8.65vw;
+        right: 19.3vw;
+    }
+
+    .user_position {
+        width: 4vw;
+        top: 9vw;
+        right: 14vw;
+    }
+
+
+    .option-mobile_position {
+        display: flex;
+        width: 4vw;
+        top: 9vw;
+    }
+
+    .box_top2 {
+        height: 12vw;
+        top: 18vw;
+    }
+
+
+
+
+
+
+    .title {
+        top: 35vw;
+        left: 2.5vw;
+        font-size: 3vw;
+        font-weight: 700;
+    }
+
+    .content_table {
+        width: 95vw;
+        padding: 3vw;
+        border-radius: 0;
+        top: 40vw;
+    }
+
+    .content_table p {
+        font-size: 2vw;
+    }
+
+    .content_table h6 {
+        margin: 0.3vw 0 0 0;
+        font-size: 1.5vw;
+    }
+
+
+    .textandlogo img {
+        width: 36%;
+        height: 100%;
+        margin-right: 0vw;
+    }
+
+    .help_box {
+        width: 60%;
+        height: 40vw;
+        font-size: 1.8vw;
+        padding: 1.5vw;
+        border: 0.2vw solid #000;
+    }
+
+
+    .send {
+        width: 60%;
+    }
+
+    .send_button {
+        width: 15vw;
+        height: 5vw;
+        font-size: 2vw;
+        box-shadow: 0.6vw 0.6vw 0.8vw 0 rgb(0, 0, 0, 0.20);
+        border: 0.2vw solid #000000;
+        background-color: #cdcdcd;
+        justify-content: center;
+        align-content: center;
+        text-align: center;
+        margin-top: 3vw;
+    }
+
+
+
+
+
+    .option_bottom {
+        height: 27vw;
+        top: 120vw
+    }
+
+    .text_bottom {
+        font-size: 2vw;
+        line-height: 1.8vw;
+        margin-bottom: 0.83333vw;
+        position: absolute;
+        top: 3vw;
+    }
+
+    .text_bottom span {
+        font-size: 2.2vw;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .text1 {
+        position: absolute;
+        left: 10vw;
+    }
+
+    .text2 {
+        position: absolute;
+        left: 31vw;
+    }
+
+    .text3 {
+        position: absolute;
+        left: 54vw;
+    }
+
+    .text4 {
+        position: absolute;
+        left: 74vw;
+    }
+
+
+    .copyright {
+        height: 3vw;
+        top: 147vw;
+        font-size: 2vw;
+    }
+
+}

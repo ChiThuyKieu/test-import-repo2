@@ -1,5 +1,5 @@
 <?php
-include_once('User/config.php');
+include_once('user/config.php');
 
 
 //     echo '<pre>';
@@ -13,7 +13,7 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 //     if ($query && $query->num_rows > 0) {
 //         $row = $query->fetch_assoc();
 
-//         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "/User/IMG_VID/icon/user.png";
+//         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "/user/IMG_VID/icon/user.png";
 
 //     }
 
@@ -30,8 +30,8 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="home.css">
-    <link rel="stylesheet" href="home_reponsive.css">
+    <link rel="stylesheet" href="user/assets/styles/home.css">
+    <link rel="stylesheet" href="user/assets/styles/responsive/home_reponsive.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSH Store</title>
 
@@ -62,23 +62,23 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
     <label for="menu-checkbox" class="menu-overlay"></label>
     <div class="menu-drawer">
-        <a href="index.html"><img src="User/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
+        <a href="index.html"><img src="user/assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
 
         <div class="option">
-            <div class="item"><a href="User/product-sales/sales(no user).html">SALE</a></div>
-            <div class="item"><a href="User/product-newproduct/newproduct_1(no user).html">NEW PRODUCT</a></div>
+            <div class="item"><a href="user/product-sales/sales(no user).html">SALE</a></div>
+            <div class="item"><a href="user/product-newproduct/newproduct_1(no user).html">NEW PRODUCT</a></div>
             <div class="item">
                 <ul>
                     BRAND
-                    <li><a href="User/product-adidas/adidas_1(no user).html">ADIDAS</a></li>
-                    <li><a href="User/product-nike/nike_1(no user).html">NIKE</a></li>
-                    <li><a href="User/product-yeezy/yeezy(no user).html">YEEZY</a></li>
-                    <li><a href="User/product-vans/vans(no user).html">VANS</a></li>
-                    <li><a href="User/product-balenciaga/balen(no user).html">BALENCIAGA</a></li>
+                    <li><a href="user/product-adidas/adidas_1(no user).html">ADIDAS</a></li>
+                    <li><a href="user/product-nike/nike_1(no user).html">NIKE</a></li>
+                    <li><a href="user/product-yeezy/yeezy(no user).html">YEEZY</a></li>
+                    <li><a href="user/product-vans/vans(no user).html">VANS</a></li>
+                    <li><a href="user/product-balenciaga/balen(no user).html">BALENCIAGA</a></li>
                 </ul>
             </div>
-            <div class="item"><a href="User/product-male/male_1(no user).html">MALE</a></div>
-            <div class="item"><a href="User/product-female/female_1(no user).html">FEMALE</a></div>
+            <div class="item"><a href="user/product-male/male_1(no user).html">MALE</a></div>
+            <div class="item"><a href="user/product-female/female_1(no user).html">FEMALE</a></div>
         </div>
     </div>
 </div>
@@ -89,7 +89,7 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 </div>
 
 <div>
-    <a href="index.html"><img class="logo_position" src="User/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
+    <a href="index.html"><img class="logo_position" src="user/assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
     <div class="arrange_textbox">
         <!-- <p>SALES</p>
         <p>NEW PRODUCT</p>
@@ -97,45 +97,45 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
         <p>MALE</p>
         <p>FEMALE</p> -->
         <ul class="menu">
-            <li><a href="User/product-sales/sales(no user).html">SALES</a></li>
-            <li><a href="User/product-newproduct/newproduct_1(no user).html">NEW PRODUCT</a></li>
+            <li><a href="user/product-sales/sales(no user).html">SALES</a></li>
+            <li><a href="user/product-newproduct/newproduct_1(no user).html">NEW PRODUCT</a></li>
             <li>
                 <a href="#!">BRAND</a>
                 <ul class="sub-menu">
                     <ul>
-                        <li><a href="User/product-adidas/adidas_1(no user).html">ADIDAS</a></li>
-                        <li><a href="User/product-nike/nike_1(no user).html">NIKE</a></li>
-                        <li><a href="User/product-yeezy/yeezy(no user).html">YEEZY</a></li>
-                        <li><a href="User/product-vans/vans(no user).html">VANS</a></li>
-                        <li><a href="User/product-balenciaga/balen(no user).html">BALENCIAGA</a></li>
+                        <li><a href="user/product-adidas/adidas_1(no user).html">ADIDAS</a></li>
+                        <li><a href="user/product-nike/nike_1(no user).html">NIKE</a></li>
+                        <li><a href="user/product-yeezy/yeezy(no user).html">YEEZY</a></li>
+                        <li><a href="user/product-vans/vans(no user).html">VANS</a></li>
+                        <li><a href="user/product-balenciaga/balen(no user).html">BALENCIAGA</a></li>
                     </ul>
                 </ul>
             </li>
-            <li><a href="User/product-male/male_1(no user).html">MALE</a></li>
-            <li><a href="User/product-female/female_1(no user).html">FEMALE</a></li>
+            <li><a href="user/product-male/male_1(no user).html">MALE</a></li>
+            <li><a href="user/product-female/female_1(no user).html">FEMALE</a></li>
         </ul>
     </div>
-    <form action="User/product-result_of_searching/result_1(no user).html">
+    <form action="user/product-result_of_searching/result_1(no user).html">
         <div class="searchbox_wrapper">
             <input type="text" class="searchbox" placeholder="SEARCH">
-            <img class="search-icon" src="User/IMG_VID/icon/search.png" alt="search icon">
+            <img class="search-icon" src="user/assets/IMG_VID/icon/search.png" alt="search icon">
         </div>
     </form>
-    <a href="User/bag_page/bag.php"><img class="bag_position" src="User/IMG_VID/icon/gio_hang.png" alt="bag"></a>
+    <a href="user/pages/bag.php"><img class="bag_position" src="user/assets/IMG_VID/icon/gio_hang.png" alt="bag"></a>
 
     <?php
     if ($id == NULL) {
         ?>
-        <a href="User/signin_page/signin.php" style="text-decoration: none;">
+        <a href="user/pages/signin.php" style="text-decoration: none;">
             <p class="signin_button">SIGN IN</p>
-            <img class="user_position" src="User/IMG_VID/icon/user.png" alt="user_img">
+            <img class="user_position" src="user/assets/IMG_VID/icon/user.png" alt="user_img">
         </a> <?php
     } else { ?>
-        <a href="User/userpage/userpage.php">
+        <a href="user/userpage/userpage.php">
             <p class="user_name"><?= $_SESSION['username'] ?></p>
             <?php
             if ($_SESSION['image_url'] == NULL || $_SESSION['image_url'] == "") {
-                ?><img class="user_position" src="User/IMG_VID/icon/user2.png" alt="user_img"><?php
+                ?><img class="user_position" src="user/assets/IMG_VID/icon/user2.png" alt="user_img"><?php
             } else {
                 ?><img style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
                        class="user_position" src="User/IMG_VID/<?= $_SESSION['image_url'] ?>" alt="user_img"><?php
@@ -145,7 +145,7 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     <?php }
     ?>
 
-    <label for="menu-checkbox"><img class="option-mobile_position" src="User/IMG_VID/icon/baque.png"
+    <label for="menu-checkbox"><img class="option-mobile_position" src="user/assets/IMG_VID/icon/baque.png"
                                     alt="option"></label>
 </div>
 
@@ -153,13 +153,13 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     <p><u>25% OFF ON NEW PRODUCTS</u><br><b>BUY NOW!</b></p>
 </div>
 
-<video class="video" src="User/IMG_VID/VID/advertise.mov" autoplay loop muted></video>
+<video class="video" src="user/assets/IMG_VID/VID/advertise.mov" autoplay loop muted></video>
 
 <p class="cms_text">COMMING SOON</p>
 
 <div>
-    <img class="cms_img1" src="User/IMG_VID/IMG/1.jpeg" alt="comming soon img">
-    <img class="cms_img2" src="User/IMG_VID/IMG/2.jpeg" alt="comming soon img">
+    <img class="cms_img1" src="user/assets/IMG_VID/IMG/1.jpeg" alt="comming soon img">
+    <img class="cms_img2" src="user/assets/IMG_VID/IMG/2.jpeg" alt="comming soon img">
     <div class="cms_box">
         <p><b>NMD HU CHINA EXCLUSIVE PACK</b></p>
     </div>
@@ -169,120 +169,120 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 <div class="newproduct_box"></div>
 
 <div class="each_box">
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/350 V2/BONE/yeezy-350-v2-bone-hq6316.jpg" alt="shoes_img">
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/350 V2/BONE/yeezy-350-v2-bone-hq6316.jpg" alt="shoes_img">
             <figcaption>YEEZY BOOST 350 - BONE</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/350 V2/BLUE TINT/yeezy-350-v2-blue-tint-b37571-2.jpg"
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/350 V2/BLUE TINT/yeezy-350-v2-blue-tint-b37571-2.jpg"
                  alt="shoes_img">
             <figcaption>YEEZY BOOST 350 - BLUE TINT</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/350 V2/SLATE/yeezy-350-v2-slate-hp7870.jpg" alt="shoes_img">
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/350 V2/SLATE/yeezy-350-v2-slate-hp7870.jpg" alt="shoes_img">
             <figcaption>YEEZY BOOST 350 - SLATE</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/350 V2/ONYX/yeezy-350-v2-onyx-hq4540.jpg" alt="shoes_img">
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/350 V2/ONYX/yeezy-350-v2-onyx-hq4540.jpg" alt="shoes_img">
             <figcaption>YEEZY BOOST 350 - ONYX</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/700/STATIC/yeezy-700-static-ef2829.jpg" alt="shoes_img">
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/700/STATIC/yeezy-700-static-ef2829.jpg" alt="shoes_img">
             <figcaption>YEEZY BOOST 700 - STATIC</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/700/OG WAVE RUNNER/8204fc024834c74466a6ed55eedfa8a5.jpeg"
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/700/OG WAVE RUNNER/8204fc024834c74466a6ed55eedfa8a5.jpeg"
                  alt="shoes_img">
             <figcaption>YEEZY BOOST 700 - OG WAVE RUNNER</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/700/ENFLAME AMBER/yeezy-700-enflame-amber-gw0297-3.jpg"
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/700/ENFLAME AMBER/yeezy-700-enflame-amber-gw0297-3.jpg"
                  alt="shoes_img">
             <figcaption>YEEZY BOOST 700 - ENFLAME AMBER</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/YEEZY/700/WASH ORGANE/yeezy-700-wash-orange-gw0296.jpg" alt="shoes_img">
+            <img src="user/assets/IMG_VID/SHOES/YEEZY/700/WASH ORGANE/yeezy-700-wash-orange-gw0296.jpg" alt="shoes_img">
             <figcaption>YEEZY BOOST 700 - WASH ORGANE</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/ADIDAS/Ultra Boost/21 - CORE BLACK/adidas-ultra-boost-21-core-black-fy0378-fy0402.jpg"
+            <img src="user/assets/IMG_VID/SHOES/ADIDAS/Ultra Boost/21 - CORE BLACK/adidas-ultra-boost-21-core-black-fy0378-fy0402.jpg"
                  alt="shoes_img">
             <figcaption>Ultra Boost 21 - CORE BLACK</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/ADIDAS/Ultra Boost/5.0 DNA - CORE BLACK/adidas-ultra-boost-5-0-dna-core-black-gv8746.jpg"
+            <img src="user/assets/IMG_VID/SHOES/ADIDAS/Ultra Boost/5.0 DNA - CORE BLACK/adidas-ultra-boost-5-0-dna-core-black-gv8746.jpg"
                  alt="shoes_img">
             <figcaption>Ultra Boost 5.0 DNA - CORE BLACK</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/ADIDAS/Ultra Boost/MTL - BLACK GOLD/adidas-ultra-boost-mtl-black-gold-eg8102.jpg"
+            <img src="user/assets/IMG_VID/SHOES/ADIDAS/Ultra Boost/MTL - BLACK GOLD/adidas-ultra-boost-mtl-black-gold-eg8102.jpg"
                  alt="shoes_img">
             <figcaption>Ultra Boost MTL - BLACK GOLD</figcaption>
         </figure>
     </a>
-    <a href="/User/eachshoes_page/eachshoe(no user).html">
+    <a href="/user/eachshoes_page/eachshoe(no user).html">
         <figure tabindex="0">
-            <img src="User/IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762.jpg"
+            <img src="user/assets/IMG_VID/SHOES/ADIDAS/Ultra Boost/21 COLD.RDY - ALL BLACK/adidas-ultra-boost-21-all-black-fz2762.jpg"
                  alt="shoes_img">
             <figcaption>Ultra Boost 21 COLD.RDY - ALL BLACK</figcaption>
         </figure>
     </a>
-    <a href="User/product-newproduct/newproduct_1(no user).html">
+    <a href="user/product-newproduct/newproduct_1(no user).html">
         <div class="seemore_button"><u>SEE MORE</u></div>
     </a>
 </div>
 
 <div class="signup_table">
     <p><span class="title"><b>SIGN UP NOW</b></span><br>TO RECEIVE MORE OFFERS!</p>
-    <form action="/User/signup_page/signup.html" method="get">
+    <form action="/user/signup_page/signup.html" method="get">
         <input type="text" class="infor_box in1" placeholder="NAME" required>
         <input type="email" class="infor_box in2" placeholder="EMAIL" required>
         <input type="password" class="infor_box in3" placeholder="PASSWORD" required>
         <button type="submit" style="border: none;" class="signup_button">SIGN UP</button>
     </form>
     <!-- Liên kết đến trang đăng nhập -->
-    <a href="/User/signin_page/signin.html"><u>Already have an account</u></a>
+    <a href="/user/signin_page/signin.html"><u>Already have an account</u></a>
 </div>
 
 </div>
 <div>
     <img class="option_img"
-         src="User/IMG_VID/IMG/adidas-human-race-ac7361-chinh-hang-tphcm-king-shoes-sneaker-real-shop-tan-binh-8.jpg"
+         src="user/assets/IMG_VID/IMG/adidas-human-race-ac7361-chinh-hang-tphcm-king-shoes-sneaker-real-shop-tan-binh-8.jpg"
          alt="img">
-    <a href="User/all-shoes_page/page1(no user).html">
+    <a href="user/all-shoes_page/page1(no user).html">
         <div class="option_button box1">ALL PRODUCT</div>
     </a>
-    <a href="User/product-sales/sales(no user).html">
+    <a href="user/product-sales/sales(no user).html">
         <div class="option_button box2">ON SALE</div>
     </a>
-    <a href="User/product-limited/limited(no user).html">
+    <a href="user/product-limited/limited(no user).html">
         <div class="option_button box3">LIMITED</div>
     </a>
-    <a href="User/product-male/male_1(no user).html">
+    <a href="user/product-male/male_1(no user).html">
         <div class="option_button box4">MALE</div>
     </a>
-    <a href="User/product-female/female_1(no user).html">
+    <a href="user/product-female/female_1(no user).html">
         <div class="option_button box5">FEMALE</div>
     </a>
 
@@ -292,19 +292,19 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
     <div class="text_bottom">
         <div class="text1">
             <span>BRAND</span>
-            <a href="User/product-adidas/adidas_1(no user).html">
+            <a href="user/product-adidas/adidas_1(no user).html">
                 <p>ADIDAS</p>
             </a>
-            <a href="User/product-nike/nike_1(no user).html">
+            <a href="user/product-nike/nike_1(no user).html">
                 <p>NIKE</p>
             </a>
-            <a href="User/product-yeezy/yeezy(no user).html">
+            <a href="user/product-yeezy/yeezy(no user).html">
                 <p>YEEZY</p>
             </a>
-            <a href="User/product-vans/vans(no user).html">
+            <a href="user/product-vans/vans(no user).html">
                 <p>VANS</p>
             </a>
-            <a href="User/product-balenciaga/balen(no user).html">
+            <a href="user/product-balenciaga/balen(no user).html">
                 <p>BALENCIAGA</p>
             </a>
 
@@ -312,42 +312,42 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
         <div class="text2">
             <span>ABOUT US</span>
-            <a href="User/overview_page/overview(no user).html">
+            <a href="user/pages/overview(no user).html">
                 <p>OVERVIEW</p>
             </a>
-            <a href="User/history_page/history(no user).html">
+            <a href="user/pages/history(no user).html">
                 <p>HISTORY</p>
             </a>
-            <a href="User/founder_page/founder(no user).html">
+            <a href="user/pages/founder(no user).html">
                 <p>FOUNDERS</p>
             </a>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>OBJECTIVES</p>
             </a>
         </div>
 
         <div class="text3">
             <span>HELP</span>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>PAY</p>
             </a>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>DELIVERY</p>
             </a>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>RETURN</p>
             </a>
         </div>
 
         <div class="text4">
             <span>CONTACT US</span>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>HOTLINE</p>
             </a>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>FACEBOOK</p>
             </a>
-            <a href="User/objective_page/objective(no user).html">
+            <a href="user/pages/objective(no user).html">
                 <p>INSTAGRAM</p>
             </a>
         </div>
