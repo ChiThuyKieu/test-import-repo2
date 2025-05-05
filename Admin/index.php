@@ -32,7 +32,7 @@
 <body>
     <div class="login-container">
         <div class="login-center">
-            <img class="login-icon" src="assets/images/login_page/login_admin_icon.png" alt="Admin icon" />
+            <img class="login-icon" src="assets/images/login_admin_icon.png" alt="Admin icon" />
             <h1 class="login-title">Hello Admin!</h1>
             <form class="form" method="post" action="includes/login.php">
                 <div class="form__input-box">

@@ -81,7 +81,7 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-menu--group-redirect">
                             <li><a href="sub-page/detail-admin.php">Detail</a></li>

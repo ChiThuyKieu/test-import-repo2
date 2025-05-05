@@ -107,7 +107,7 @@
             <div class="sidebar__account">
                 <ul class="account-menu">
                     <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
+                        <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
                         <p>Nguyen Van A</p>
                         <ul class="account-sub-menu">
                             <li><a href="sub_pages/profile.html">Profile</a></li>

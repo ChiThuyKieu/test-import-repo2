@@ -26,8 +26,8 @@
     <meta name="theme-color" content="#ffffff">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 
     <!--reset css-->
@@ -40,74 +40,74 @@
 </head>
 
 <body>
-<!-- PC -->
-<div class="Container">
-    <nav class="sidebar">
-        <div class="sidebar__logo">
-            <a href="">
-                <img src="../../assets/logo/circle_white.png" alt="logo">
-                <p>HSH Store</p>
-            </a>
-        </div>
-        <div class="sidebar__option">
-            <div class="itemTab">
-                <a href="overview.php" class="button-option">
-                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                    <span>Overview</span>
+    <!-- PC -->
+    <div class="Container">
+        <nav class="sidebar">
+            <div class="sidebar__logo">
+                <a href="">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
+                    <p>HSH Store</p>
                 </a>
             </div>
-            <div class="itemTab">
-                <a href="customer.php" class="button-option">
-                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                    <span>Customer</span>
-                </a>
+            <div class="sidebar__option">
+                <div class="itemTab">
+                    <a href="overview.php" class="button-option">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                        <span>Overview</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="customer.php" class="button-option">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                        <span>Customer</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="product.php" class="button-option">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                        <span>Product</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="order.php" class="button-option">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
+                        <span>Order</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="statistic.php" class="button-option">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <span>Statistic</span>
+                    </a>
+                </div>
             </div>
-            <div class="itemTab">
-                <a href="product.php" class="button-option">
-                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                    <span>Product</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="order.php" class="button-option">
-                    <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                    <span>Order</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="statistic.php" class="button-option">
-                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <span>Statistic</span>
-                </a>
-            </div>
-        </div>
-        <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
+            <div class="sidebar__account">
+                <ul class="account-menu">
+                    <li>
+                        <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
+                        <p>Nguyen Van A</p>
+                        <ul class="account-menu--group-redirect">
+                            <li><a href="sub-page/detail-admin.php">Detail</a></li>
+                            <li>
+                                <form action="" method="post">
+                                    <button name="log-out">log out</button>
+                                </form>
+                                <?php
                             if (isset($_POST['log-out'])) {
                                 session_destroy();
                                 echo '<script>window.location.href = "../index.php";</script>';
                                 exit();
                             }
                             ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <div class="content">
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="content">
 
-    </div>
+        </div>
 </body>
 
 </html>
