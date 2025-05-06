@@ -81,37 +81,34 @@ include '../includes/admin-check.php'
             </div>
         </div>
         <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
-                            if (isset($_POST['log-out'])) {
-                                session_destroy();
-                                echo '<script>window.location.href = "../index.php";</script>';
-                                exit();
-                            }
-                            ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <?php
+            $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
+            $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
+            $row = $stmt->fetch_assoc();
+            $stmt->close();
+
+
+            echo '<p class="account-name">' . $row['username'] . '</p>';
+            echo '
+                <form class="account-action" action="" method="post">
+                    <button name="log-out">log out</button>
+                </form>';
+
+            if (isset($_POST['log-out'])) {
+                session_destroy();
+                echo '<script>window.location.href = "../index.php";</script>';
+                exit();
+            }
+            ?>
         </div>
     </nav>
     <div class="content">
         <div class="toolbar">
             <h1>Order Management</h1>
             <form class="filter" method="GET">
-                <!-- lọc theo tình trạng đơn hàng -->
-                <div>
+                <div class="filter-group">
                     <label for="filter-status"></label>
-                    <select id="filter-status" class="form-select" name="status">
+                    <select id="filter-status" class="filter-select" name="status">
                         <option selected value="All">All</option>
                         <option value="pending">Pending</option>
                         <option value="processing">Processing</option>
@@ -120,21 +117,23 @@ include '../includes/admin-check.php'
                         <option value="cancelled">Cancelled</option>
                     </select>
                 </div>
-                <!-- lọc theo khoảng thời gian giao hàng-->
-                <div class="filter-date-range">
+
+                <div class="filter-group">
                     <label for="from_date"></label>
-                    <input type="date" name="from_date" id="from_date">
+                    <input type="date" name="from_date" id="from_date" class="filter-date">
                     <label for="to_date"></label>
-                    <input type="date" class="form-control" name="to_date" id="to_date">
+                    <input type="date" name="to_date" id="to_date" class="filter-date">
                 </div>
-                <!-- lọc theo địa điểm giao hàng-->
-                <div class="filter-location">
+
+                <div class="filter-group">
                     <label for="filter-location"></label>
-                    <input type="text" id="filter-location" class="form-control" name="address"
+                    <input type="text" id="filter-location" class="filter-input" name="address"
                            placeholder="Search by address...">
                 </div>
-                <button type="submit">Filter</button>
+
+                <button type="submit" class="filter-button">Filter</button>
             </form>
+
         </div>
         <div class="list-order">
             <?php
@@ -144,10 +143,10 @@ include '../includes/admin-check.php'
             $to_date = $_GET['to_date'] ?? '';
             $address = $_GET['address'] ?? '';
 
-            $sql = "SELECT o.orders_ID, cd.first_name, o.order_date, o.shipping_address, o.total_amount, o.status
+            $sql = "SELECT o.id, cd.first_name, o.order_date, o.shipping_address, o.total_amount, o.status
                     FROM orders o
-                    JOIN customers_account c ON o.customers_account_ID = c.customers_account_ID
-                    JOIN customers_info_detail cd ON cd.customers_info_detail_ID = o.customers_account_ID
+                    JOIN customer_accounts c ON o.customer_account_ID = c.id
+                    JOIN customer_info_details cd ON cd.customer_account_id = o.id
                     WHERE 1";
 
             if ($status !== 'All') {
@@ -181,8 +180,8 @@ include '../includes/admin-check.php'
                     <td>' . $row['total_amount'] . '</td>
                     <td>
                         <form action="order.php" method="POST">
-                            <input type="hidden" name="id" value="' . $row['orders_ID'] . '">
-                            <select name="status" onchange="this.form.submit()">
+                            <input type="hidden" name="id" value="' . $row['id'] . '">
+                            <select class="' . $row['status'] . ' button-status" name="status" onchange="this.form.submit()">
                                 <option selected value="' . $row['status'] . '">' . $row['status'] . '</option>';
                 // in ra các option còn lại
                 $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
@@ -204,7 +203,7 @@ include '../includes/admin-check.php'
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
                 $orderId = intval($_POST['id']);
                 $status = $_POST['status'];
-                $conn->query("UPDATE orders SET status = '$status' WHERE orders_ID = $orderId");
+                $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
                 echo '<script>window.location.href = window.location.href;</script>';
             }
             ?>

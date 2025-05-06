@@ -40,85 +40,6 @@ global $conn;
 </head>
 
 <body>
-<!-- Header Tablet & Mobile -->
-<div class="nav-small">
-    <label for="menu-checkbox" class="toggle-menu">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-            <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-            <path fill="currentColor"
-                  d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/>
-        </svg>
-    </label>
-    <div class="sidebar__logo">
-        <a href="">
-            <img src="/admin/assets/images/logo/LOGO WHITE BACKGROUND.PNG" alt="logo">
-            <p>HSH Store</p>
-        </a>
-    </div>
-    <div class="sidebar__account">
-        <!-- <img src="../assets/images/icon/admin_icon.png" alt="admin_icon">
-        <p>Nguyen Van A</p> -->
-
-    </div>
-</div>
-<!-- Menu Tablet & Mobile -->
-<div class="mobile-header">
-    <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
-    <label for="menu-checkbox" class="menu-overlay"></label>
-    <div class="menu-drawer">
-        <div class="sidebar__logo">
-            <a href="">
-                <img src="../../assets/logo/circle_white.png" alt="logo">
-                <p>HSH Store</p>
-            </a>
-        </div>
-        <div class="sidebar__option">
-            <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='overview.php'">
-                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                    <p>Overview</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='customer.php'">
-                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                    <p>Customer</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='product.php'">
-                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                    <p>Product</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='order.php'">
-                    <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                    <p>Order</p>
-                </button>
-            </div>
-            <div class="itemTab">
-                <button class="button-16" onclick="window.location.href='statistic.php'">
-                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <p>Statistic</p>
-                </button>
-            </div>
-        </div>
-        <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-sub-menu">
-                        <li><a href="sub_pages/profile.html">Profile</a></li>
-                        <li><a href="/admin/index.html">Log out</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-    </div>
-</div>
-<!-- PC -->
 <div class="Container">
     <nav class="sidebar">
         <div class="sidebar__logo">
@@ -160,38 +81,61 @@ global $conn;
             </div>
         </div>
         <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
-                            if (isset($_POST['log-out'])) {
-                                session_destroy();
-                                echo '<script>window.location.href = "../index.php";</script>';
-                                exit();
-                            }
-                            ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <?php
+            $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
+            $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
+            $row = $stmt->fetch_assoc();
+            $stmt->close();
+
+
+            echo '<p class="account-name">' . $row['username'] . '</p>';
+            echo '
+                <form class="account-action" action="" method="post">
+                    <button name="log-out">log out</button>
+                </form>';
+
+            if (isset($_POST['log-out'])) {
+                session_destroy();
+                echo '<script>window.location.href = "../index.php";</script>';
+                exit();
+            }
+            ?>
         </div>
     </nav>
     <div class="content">
-        <div class="item">
-            <?php
-            echo '<h2 class="title">Amount Customer </h2>';
-            echo '<p class="amount">';
-            $amountCustomer = $conn->query("SELECT COUNT(*) AS amount FROM customers_account");
-            $amountCustomerRow = $amountCustomer->fetch_assoc();
-            echo $amountCustomerRow['amount'] . '</p>';
-            ?>
+        <div class="toolbar">
+            <h1 class="heading1">Overview</h1>
+        </div>
+        <div class="content__overview">
+            <div class="item">
+                <?php
+                echo '<h2 class="title">Amount Customer </h2>';
+                echo '<p class="amount">';
+                $amountCustomer = $conn->query("SELECT COUNT(*) AS amount FROM customer_accounts");
+                $amountCustomerRow = $amountCustomer->fetch_assoc();
+                echo $amountCustomerRow['amount'] . '</p>';
+                ?>
+            </div>
+            <div class="item">
+                <?php
+                // Số lượng đơn hàng
+                echo '<h2 class="title">Amount Orders</h2>';
+                echo '<p class="amount">';
+                $amountOrders = $conn->query("SELECT COUNT(*) AS amount FROM orders");
+                $amountOrdersRow = $amountOrders->fetch_assoc();
+                echo $amountOrdersRow['amount'] . '</p>';
+                ?>
+            </div>
+            <div class="item">
+                <?php
+                // Số lượng sản phẩm
+                echo '<h2 class="title">Amount Products</h2>';
+                echo '<p class="amount">';
+                $amountProducts = $conn->query("SELECT COUNT(*) AS amount FROM products");
+                $amountProductsRow = $amountProducts->fetch_assoc();
+                echo $amountProductsRow['amount'] . '</p>';
+                ?>
+            </div>
         </div>
     </div>
 </div>

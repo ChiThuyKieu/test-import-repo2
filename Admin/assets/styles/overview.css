@@ -7,14 +7,22 @@
 .sidebar__option .itemTab:nth-child(1) .button-option span {
     color: #fff;
 }
+
 /*========== content ==========*/
-.content {
+.content__overview {
     display: flex;
-    gap: 10px;
-    margin-left: 12%;
+    justify-content: space-evenly;
+}
+
+.content__title h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    margin-left: 30px;
+    color: #10375c;
 }
 
 .item {
+    display: inline-block;
     background-color: #d6d4d4;
     padding: 20px;
     border-radius: 10px;
@@ -25,8 +33,7 @@
     font-weight: 400;
 }
 
-.amount{
+.amount {
     display: flex;
     justify-content: center;
-
 }

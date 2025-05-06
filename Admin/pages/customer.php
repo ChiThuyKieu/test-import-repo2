@@ -1,7 +1,7 @@
 <?php
 include '../includes/connect.php';
-global $conn;
 include '../includes/admin-check.php';
+global $conn;
 ?>
 
 <!DOCTYPE html>
@@ -43,7 +43,7 @@ include '../includes/admin-check.php';
 <div class="container">
     <nav class="sidebar">
         <div class="sidebar__logo">
-            <a href="#!">
+            <a href="#">
                 <img src="../../assets/logo/circle_white.png" alt="logo">
                 <p>HSH Store</p>
             </a>
@@ -81,27 +81,25 @@ include '../includes/admin-check.php';
             </div>
         </div>
         <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
-                            if (isset($_POST['log-out'])) {
-                                session_destroy();
-                                echo '<script>window.location.href = "../index.php";</script>';
-                                exit();
-                            }
-                            ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <?php
+            $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
+            $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
+            $row = $stmt->fetch_assoc();
+            $stmt->close();
+
+
+            echo '<p class="account-name">' . $row['username'] . '</p>';
+            echo '
+                <form class="account-action" action="" method="post">
+                    <button name="log-out">log out</button>
+                </form>';
+
+            if (isset($_POST['log-out'])) {
+                session_destroy();
+                echo '<script>window.location.href = "../index.php";</script>';
+                exit();
+            }
+            ?>
         </div>
     </nav>
     <div class="content">
@@ -111,13 +109,41 @@ include '../includes/admin-check.php';
         </div>
         <div class="list-customer">
             <?php
-            $result = $conn->query('SELECT * FROM customers_info_detail cd JOIN customers_account c ON cd.customers_account_ID = c.customers_account_ID');
+            //            function generatePasswordHash($x)
+            //            {
+            //                return password_hash($x, PASSWORD_DEFAULT);
+            //            }
+            //
+            //            $hash = generatePasswordHash('1234');
+            //            echo $hash;
+            //            if (password_verify('1234', $hash)) {
+            //                echo 'Đúng mật khẩu';
+            //            } else {
+            //                echo 'Sai mật khẩu';
+            //            }
+            $result = $conn->query('SELECT cd.id AS cd_id, 
+                                            c.id AS c_id, 
+                                            cd.first_name,
+                                            cd.last_name,
+                                            cd.phone, 
+                                            cd.status AS cd_status, 
+                                            cd.date_of_birth, 
+                                            cd.sex, 
+                                            cd.image_url, 
+                                            cd.country, 
+                                            cd.ward, 
+                                            cd.district, 
+                                            cd.city, 
+                                            c.email, 
+                                            c.password, 
+                                            cd.status 
+                                    FROM customer_info_details cd JOIN customer_accounts c ON cd.customer_account_id = c.id');
             echo '<table class="table-customer">
                                     <tr>
                                         <th>ID</th>
-                                        <th>last name</th>
-                                        <th>First name</th>
+                                        <th>name</th>
                                         <th>Phone</th>
+                                        <th>email</th>
                                         <th>Status</th>
                                         <th>Action</th>
                                     </tr>';
@@ -125,14 +151,14 @@ include '../includes/admin-check.php';
                 while ($row = $result->fetch_assoc()) {
                     echo '
                         <tr>
-                            <td>' . $row['customers_account_ID'] . '</td>
-                            <td>' . $row['last_name'] . '</td>
-                            <td>' . $row['first_name'] . '</td>
+                            <td>' . $row['c_id'] . '</td>
+                            <td>' . $row['last_name'] . ' ' . $row['first_name'] . '</td>
                             <td>' . $row['phone'] . '</td>
+                            <td>' . $row['email'] . '</td>
                             <td>' . $row['status'] . '</td>
                             <td> 
                                 <button type="submit" name="edit-customer" class="modal-edit-customer"
-                                    data-id="' . $row['customers_account_ID'] . '"
+                                    data-id="' . $row['c_id'] . '"
                                     data-firstName="' . $row['first_name'] . '"
                                     data-lastName="' . $row['last_name'] . '"
                                     data-phone="' . $row['phone'] . '"
@@ -152,8 +178,6 @@ include '../includes/admin-check.php';
             } else {
                 echo '<tr><td colspan="5">No customers found</td></tr>';
             }
-
-
             echo '</table>';
             ?>
         </div>
@@ -166,7 +190,9 @@ include '../includes/admin-check.php';
                 <span class="close-btn-add">x</span>
                 <form action="" method="POST" class="add-customer-form">
                     <label for="username">username*</label>
-                    <input type="text" name="username" id="username" required>
+                    <input type="text" name="username" id="username" pattern="^[a-zA-Z0-9._]{5,20}$"
+                           title="Username must be 5–20 characters long and contain only letters, numbers, dots, or underscores."
+                           required>
 
                     <label for="password">password*</label>
                     <input type="password" name="password" id="password" required>
@@ -180,8 +206,9 @@ include '../includes/admin-check.php';
                     <label for="last-name">last Name</label>
                     <input type="text" name="last-name" id="last-name">
 
-                    <label for="phone">phone</label>
-                    <input type="text" name="phone" id="phone">
+                    <label for="phone">phone*</label>
+                    <input type="text" name="phone" id="phone" pattern="^0[0-9]{9}$"
+                           title="Enter a valid 10-digit phone number starting with 0" required>
 
                     <label for="date-birth">birth</label>
                     <input type="date" name="date" id="date-birth">
@@ -231,7 +258,8 @@ include '../includes/admin-check.php';
                     <input type="text" name="last_name" id="edit-lastName">
 
                     <label for="edit-phone">Phone:</label>
-                    <input type="tel" name="phone" id="edit-phone">
+                    <input type="tel" name="phone" id="edit-phone" pattern="^0[0-9]{9}$"
+                           title="Enter a valid 10-digit phone number starting with 0">
 
                     <label for="edit-email">Email:</label>
                     <input type="email" name="email" id="edit-email">
@@ -276,7 +304,7 @@ include '../includes/admin-check.php';
 // add feature
 if (isset($_POST['add-customer']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
     // kiểm tra username, email, phone có tồn tại trong db không
-    $stmt = $conn->prepare('SELECT username FROM customers_account WHERE username = ?');
+    $stmt = $conn->prepare('SELECT username FROM customer_accounts WHERE username = ?');
     $stmt->bind_param('s', $_POST['username']);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -284,8 +312,9 @@ if (isset($_POST['add-customer']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
         echo '<script> alert("username, email, phone has exist") </script>';
     } else {
         // tạo account
-        $stmt = $conn->prepare('INSERT INTO customers_account (username, password, email) VALUES (?, ?, ?)');
-        $stmt->bind_param('sss', $_POST['username'], $_POST['password'], $_POST['email']);
+        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $stmt = $conn->prepare('INSERT INTO customer_accounts (username, password, email) VALUES (?, ?, ?)');
+        $stmt->bind_param('sss', $_POST['username'], $password, $_POST['email']);
         if ($stmt->execute()) {
             $recentID = $conn->insert_id;
         }
@@ -299,8 +328,8 @@ if (isset($_POST['add-customer']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
         $district = $_POST['district'] ?? NULL;
         $city = $_POST['city'] ?? NULL;
 
-        $stmt = $conn->prepare('INSERT INTO customers_info_detail 
-                                        (customers_account_ID, first_name, last_name, phone, date_of_birth, country, ward, district, city) 
+        $stmt = $conn->prepare('INSERT INTO customer_info_details 
+                                        (customer_account_id, first_name, last_name, phone, date_of_birth, country, ward, district, city) 
                                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->bind_param('issssssss',
             $recentID,
@@ -332,14 +361,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit-customer'])) {
     $status = $_POST['status'];
 
     // cập nhật bảng customer_info_detail
-    $stmt = $conn->prepare('UPDATE customers_info_detail SET first_name = ?, last_name = ?, phone = ?, status = ?, date_of_birth = ?, country = ?, ward = ?, district = ?, city = ?, sex = ? WHERE customers_account_ID = ?');
+    $stmt = $conn->prepare('UPDATE customer_info_details SET first_name = ?, last_name = ?, phone = ?, status = ?, date_of_birth = ?, country = ?, ward = ?, district = ?, city = ?, sex = ? WHERE customer_account_id = ?');
     $stmt->bind_param('ssssssssssi', $firstName, $lastName, $phone, $status, $dateOfBirth, $country, $ward, $district, $city, $sex, $customers_account_ID);
     $stmt->execute();
 
     // Cập nhật bảng customers_account
     $email = $_POST['email'];
-    $password = $_POST['password'];
-    $stmt2 = $conn->prepare('UPDATE customers_account SET email = ?, password = ? WHERE customers_account_ID = ?');
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $stmt2 = $conn->prepare('UPDATE customer_accounts SET email = ?, password = ? WHERE id = ?');
     $stmt2->bind_param('ssi', $email, $password, $customers_account_ID);
     $stmt2->execute();
 

@@ -9,11 +9,4 @@
 }
 
 /*========== content ==========*/
-.content {
-    overflow: auto;
-    margin-left: 12%;
-    flex-grow: 9;
-    flex-basis: 0;
-    background-image: linear-gradient(to top, #09203f 0%, #537895 100%);
-}
 

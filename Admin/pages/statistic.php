@@ -1,3 +1,8 @@
+<?php
+include '../includes/connect.php';
+include '../includes/admin-check.php';
+global $conn;
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,7 +45,6 @@
 </head>
 
 <body>
-<!-- PC -->
 <div class="Container">
     <nav class="sidebar">
         <div class="sidebar__logo">
@@ -82,27 +86,25 @@
             </div>
         </div>
         <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
-                            if (isset($_POST['log-out'])) {
-                                session_destroy();
-                                echo '<script>window.location.href = "../index.php";</script>';
-                                exit();
-                            }
-                            ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <?php
+            $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
+            $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
+            $row = $stmt->fetch_assoc();
+            $stmt->close();
+
+
+            echo '<p class="account-name">' . $row['username'] . '</p>';
+            echo '
+                <form class="account-action" action="" method="post">
+                    <button name="log-out">log out</button>
+                </form>';
+
+            if (isset($_POST['log-out'])) {
+                session_destroy();
+                echo '<script>window.location.href = "../index.php";</script>';
+                exit();
+            }
+            ?>
         </div>
     </nav>
     <div class="content">

@@ -1,8 +1,8 @@
 <?php
-    include '../../includes/admin-check.php';
-    include '../../includes/connect.php';
-    global $conn;
-    $id = (int) $_GET['id'];
+include '../../includes/admin-check.php';
+include '../../includes/connect.php';
+global $conn;
+$id = (int)$_GET['id'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,31 +18,39 @@
 </head>
 
 <body>
-    <?php
-        $db = $conn->query('SELECT * FROM products WHERE id = ' . $id);
-        $prod = $db->fetch_assoc();
-        // name heading
-        
-        echo '
+<?php
+$db = $conn->query('SELECT * FROM products WHERE id = ' . $id);
+$prod = $db->fetch_assoc();
+
+// name heading
+echo '
             <div class="header">
                     <div class="fixed">
                         <div class="back-page">
                             <a href="../product.php" class="back-btn">Back</a>
                         </div>
                         <div class="name-prod">
-                            <h1 class="heading">' . $prod['name']. '</h1>
+                            <h1 class="heading">' . $prod['name'] . '</h1>
                         </div>
+                        <div class="delete-action">
+                            <button class="delete-btb" name="delete-prod" data-id = " ' . $prod['id'] . ' ">Delete</button>
+                        </div>  
                     </div>
             </div>';
-        // image
-        $db = $conn->query('SELECT * FROM products_image WHERE product_id = ' . $id);
-        echo '<div class="group-image">';
-        while($row = $db->fetch_assoc()){
-            echo '<img src="../../../assets/shoes-img/' . $row['image_url'] .'" alt="shoes" class="image-prod">';
-        }
-        echo '</div>';
 
-        echo '
+if (isset($_POST['delete-prod'])) {
+    $id = (int)$_POST['delete-prod'];
+}
+
+// image
+$db = $conn->query('SELECT * FROM product_images WHERE product_id = ' . $id);
+echo '<div class="group-image">';
+while ($row = $db->fetch_assoc()) {
+    echo '<img src="../../../assets/shoes-img/' . $row['image_url'] . '" alt="shoes" class="image-prod">';
+}
+echo '</div>';
+
+echo '
             <div class="group">
                 <div class="left">
                     <label for="desc">Description</label>
@@ -50,7 +58,7 @@
                 </div>';
 
 
-        echo '
+echo '
             <div class="right">
                 <form action="">
                     <label for="price">Price</label>
@@ -86,8 +94,8 @@
                     <button type="submit">Change</button>
                 </form>
             </div>
-        </div>'    
-    ?>
+        </div>'
+?>
 
 </body>
 

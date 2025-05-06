@@ -1,6 +1,7 @@
 <?php
 include '../includes/admin-check.php';
 include '../includes/connect.php';
+global $conn;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -79,27 +80,25 @@ include '../includes/connect.php';
             </div>
         </div>
         <div class="sidebar__account">
-            <ul class="account-menu">
-                <li>
-                    <img src="../assets/images/chill_guy.jpg" alt="admin_icon">
-                    <p>Nguyen Van A</p>
-                    <ul class="account-menu--group-redirect">
-                        <li><a href="sub-page/detail-admin.php">Detail</a></li>
-                        <li>
-                            <form action="" method="post">
-                                <button name="log-out">log out</button>
-                            </form>
-                            <?php
-                            if (isset($_POST['log-out'])) {
-                                session_destroy();
-                                echo '<script>window.location.href = "../index.php";</script>';
-                                exit();
-                            }
-                            ?>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+            <?php
+            $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
+            $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
+            $row = $stmt->fetch_assoc();
+            $stmt->close();
+
+
+            echo '<p class="account-name">' . $row['username'] . '</p>';
+            echo '
+                <form class="account-action" action="" method="post">
+                    <button name="log-out">log out</button>
+                </form>';
+
+            if (isset($_POST['log-out'])) {
+                session_destroy();
+                echo '<script>window.location.href = "../index.php";</script>';
+                exit();
+            }
+            ?>
         </div>
     </nav>
     <div class="content">
@@ -140,7 +139,7 @@ include '../includes/connect.php';
                         // lấy 1 hình làm thumbnail
                         $thumb = $conn->query(
                             'SELECT pi.image_url
-                                    FROM products p JOIN products_image pi ON p.id = pi.product_id
+                                    FROM products p JOIN product_images pi ON p.id = pi.product_id
                                     WHERE pi.product_id = ' . $row['id'] . ' 
                                     LIMIT 1'
                         );
@@ -176,6 +175,7 @@ include '../includes/connect.php';
         </div>
     </div>
 </div>
+
 <!-- Add Product Modal -->
 <div class="modal modal-add-product">
     <div class="modal-content modal__add-product">
@@ -228,10 +228,10 @@ include '../includes/connect.php';
             </script>
 
             <label for="price_prod">Price</label>
-            <input type="number" id="price_prod" name="price_prod"><br>
+            <input type="number" id="price_prod" name="price_prod" min="0"><br>
 
             <label for="quantity_prod">Quantity</label>
-            <input type="number" id="quantity_prod" name="quantity_prod"><br>
+            <input type="number" id="quantity_prod" name="quantity_prod" min="0"><br>
 
             <label for="brand_prod">Brand</label>
             <input type="text" id="brand_prod" name="brand_prod"><br>
@@ -240,7 +240,7 @@ include '../includes/connect.php';
             <input type="text" id="color_prod" name="color_prod"><br>
 
             <label for="discount_price_prod">Discount Price</label>
-            <input type="number" id="discount_price_prod" name="discount_price_prod"><br>
+            <input type="number" id="discount_price_prod" name="discount_price_prod" min="0"><br>
 
             <label for="size_prod">Size</label>
             <input type="text" id="size_prod" name="size_prod"><br>
@@ -274,7 +274,7 @@ include '../includes/connect.php';
             $soldProd = $_POST['sold_prod'];
 
             // Thêm sản phẩm
-            $stmt = $conn->prepare("INSERT INTO products (name, price, inventory, category_id, brand, color, discount_price, size, sex, sold)
+            $stmt = $conn->prepare("INSERT INTO products (name, price, quantity_received, category_id, brand, color, discount_price, size, sex, sold)
                                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             $stmt->bind_param("siiissdssi", $nameProd, $priceProd, $quantityProd, $categoryId, $brandProd, $colorProd, $discountPrice, $sizeProd, $sexProd, $soldProd);
             $stmt->execute();
@@ -286,17 +286,17 @@ include '../includes/connect.php';
 
             for ($i = 0; $i < $totalFiles; $i++) {
                 $originalName = basename($_FILES['img_prod']['name'][$i]);
-                $targetFile = $uploadDir . uniqid() . "_" . $originalName;
-                $imageFileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+                $urlName = uniqid() . "_" . $originalName;
+                $imageFileType = strtolower(pathinfo($urlName, PATHINFO_EXTENSION));
                 $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'avif'];
 
                 if (!in_array($imageFileType, $allowedTypes)) {
                     die("File type không hợp lệ: $imageFileType");
                 }
-
-                if (move_uploaded_file($_FILES['img_prod']['tmp_name'][$i], $targetFile)) {
-                    $stmtImg = $conn->prepare("INSERT INTO products_image (product_id, image_url) VALUES (?, ?)");
-                    $stmtImg->bind_param("is", $productId, $targetFile);
+                $uploadFilePath = $uploadDir . $urlName;
+                if (move_uploaded_file($_FILES['img_prod']['tmp_name'][$i], $uploadFilePath)) {
+                    $stmtImg = $conn->prepare("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)");
+                    $stmtImg->bind_param("is", $productId, $urlName);
                     $stmtImg->execute();
                     $stmtImg->close();
                 } else {
