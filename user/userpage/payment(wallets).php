@@ -9,13 +9,13 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
 
 // Phan Payments
-$customer_id = $id;
+$customer_account_id = $id;
 $dem = 0;
 $card = 0;
 $wallet = 0;
 $account = 0;
-if (!empty($customer_id)) {
-    $query = $conn->query("SELECT * FROM customers_info_detail c JOIN payments p ON c.id = p.customer_id WHERE c.id = $customer_id");
+if (!empty($customer_account_id)) {
+    $query = $conn->query("SELECT * FROM customer_info_details c JOIN payments p ON c.id = p.customer_account_id WHERE c.id = $customer_account_id");
 
     if ($query && $query->num_rows > 0) {
         $_SESSION['payment_methods'] = []; // reset session trước
@@ -44,7 +44,7 @@ if (isset($_POST['add_wallet'])) {
     $type_name = trim($_POST['type_name']);
     $number = trim($_POST['number']);
     $balance = floatval($_POST['balance']);
-    $customer_id = $_SESSION['id'];
+    $customer_account_id = $_SESSION['id'];
 
     // Kiểm tra số điện thoại hợp lệ
     if (!preg_match('/^(0[3|5|7|8|9])[0-9]{8}$/', $number)) {
@@ -55,8 +55,8 @@ if (isset($_POST['add_wallet'])) {
     // Kiểm tra các trường khác
     if (!empty($type_name) && !empty($number) && $balance >= 0) {
         // Kiểm tra ví đã tồn tại
-        $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_id = ? AND type_name = ? AND number = ?");
-        $stmt->bind_param("iss", $customer_id, $type_name, $number);
+        $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_account_id = ? AND type_name = ? AND number = ?");
+        $stmt->bind_param("iss", $customer_account_id, $type_name, $number);
         $stmt->execute();
         $result = $stmt->get_result();
 
@@ -66,8 +66,8 @@ if (isset($_POST['add_wallet'])) {
         }
 
         // Thêm ví vào cơ sở dữ liệu
-        $stmt = $conn->prepare("INSERT INTO payments (customer_id, type, type_name, number, balance) VALUES (?, 'wallet', ?, ?, ?)");
-        $stmt->bind_param("issd", $customer_id, $type_name, $number, $balance);
+        $stmt = $conn->prepare("INSERT INTO payments (customer_account_id, type, type_name, number, balance) VALUES (?, 'wallet', ?, ?, ?)");
+        $stmt->bind_param("issd", $customer_account_id, $type_name, $number, $balance);
         $stmt->execute();
 
         // Lưu URL hiện tại vào session
@@ -85,10 +85,10 @@ if (isset($_POST['add_wallet'])) {
 // XOÁ THẺ
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     $cardId = intval($_POST['id']);
-    $customer_id = $_SESSION['id'];
+    $customer_account_id = $_SESSION['id'];
 
     // Xác thực ID chủ thẻ để tránh xóa bậy
-    $query = "DELETE FROM payments WHERE id = $cardId AND customer_id = $customer_id";
+    $query = "DELETE FROM payments WHERE id = $cardId AND customer_account_id = $customer_account_id";
     if ($conn->query($query)) {
         echo 'success';
     } else {
@@ -210,7 +210,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                                     <p><?= chunk_split($method['number'], 4, ' ') ?></p>
                                 </div>
                                 <div class="logo_method">
-                                    <img src="../IMG_VID/icon/<?= strtolower($method['type_name']) ?>_logo.png"
+                                    <img src="../assets/IMG_VID/icon/<?= strtolower($method['type_name']) ?>_logo.png"
                                          alt="icon">
                                     <!-- <p><?= $method['expiration_date'] ?></p> -->
                                 </div>
@@ -279,12 +279,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             function updateCardInfo(cardDiv) {
                 if (cardDiv) {
                     const data = JSON.parse(cardDiv.dataset.card);
-                    cardLogo.src = "../IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
+                    cardLogo.src = "../assets/IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
                     document.getElementById('card-number').value = data.number;
                     document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
                 } else {
                     // Hiển thị hình ảnh mặc định khi không có ví
-                    cardLogo.src = "../IMG_VID/icon/card_no_information.png";
+                    cardLogo.src = "../assets/IMG_VID/icon/card_no_information.png";
                     document.getElementById('card-number').value = "";
                     document.getElementById('card-name').value = "";
                 }

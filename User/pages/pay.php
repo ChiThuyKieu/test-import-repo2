@@ -9,7 +9,7 @@ $username = "Guest";
 $image_url = "../../user/IMG_VID/icon/user.png"; // Hình ảnh mặc định
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT u.username, c.image_url FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT u.username, c.image_url FROM customer_accounts u JOIN customer_info_details c ON u.id = c.id WHERE u.id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
@@ -23,7 +23,7 @@ $errors = [];
 // Lấy danh sách phương thức thanh toán từ cơ sở dữ liệu
 $payment_methods = [];
 if (!empty($id)) {
-    $query = $conn->query("SELECT type_name, number FROM payments WHERE customer_id = '$id'");
+    $query = $conn->query("SELECT type_name, number FROM payments WHERE customer_account_id = '$id'");
     if ($query && $query->num_rows > 0) {
         while ($row = $query->fetch_assoc()) {
             $payment_methods[] = $row;
@@ -35,7 +35,7 @@ if (!empty($id)) {
 array_unshift($payment_methods, ['type_name' => 'CAST', 'number' => '']);
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT * FROM customers_info_detail WHERE id = '$id'");
+    $query = $conn->query("SELECT * FROM customer_info_details WHERE id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $first_name = $row['first_name'] ?? "";
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        $stmt = $conn->prepare("UPDATE customers_info_detail SET first_name = ?, last_name = ?, address = ?, phone = ? WHERE id = ?");
+        $stmt = $conn->prepare("UPDATE customer_info_details SET first_name = ?, last_name = ?, address = ?, phone = ? WHERE id = ?");
         $stmt->bind_param("ssssi", $first_name_input, $last_name_input, $address_input, $phone_input, $id);
         $stmt->execute();
         $stmt->close();
@@ -199,13 +199,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmtItem->close();
 
                 // Cập nhật số lượng sản phẩm trong kho
-                $stmtUpdate = $conn->prepare("UPDATE products SET inventory = inventory - ? WHERE id = ?");
+                $stmtUpdate = $conn->prepare("UPDATE products SET quantity_received = quantity_received - ? WHERE id = ?");
                 $stmtUpdate->bind_param("ii", $quantity, $productId);
                 $stmtUpdate->execute();
                 $stmtUpdate->close();
             }
 
-            $stmtDeleteBag = $conn->prepare("DELETE FROM bag WHERE user_id = ? AND id = ?");
+            $stmtDeleteBag = $conn->prepare("DELETE FROM bags WHERE customer_account_id = ? AND id = ?");
             foreach ($checkoutProducts as $product) {
                 $bagId = $product['bag_id']; // Lấy bag_id từ danh sách sản phẩm
                 $stmtDeleteBag->bind_param("ii", $id, $bagId);
@@ -216,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Xóa list
             unset($_SESSION['checkout_products']);
 
-            $_SESSION['return_to'] = '../pay_page/successful.html';
+            $_SESSION['return_to'] = '../pages/successful.html';
             header("Location: ../userpage/verification.php");
             exit;
         } else {
@@ -1181,7 +1181,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 // Nếu hợp lệ, chuyển hướng đến trang verification.php
                 console.log("Form is valid. Submitting...");
-                window.location.href = "../userpage/verification.php";
+                $_SESSION['return_to'] = '../pages/successful.html';
+                header("Location: ../userpage/verification.php");
             }
         });
 

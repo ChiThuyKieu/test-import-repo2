@@ -8,12 +8,12 @@ include_once("../config.php");
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT * FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT * FROM customer_accounts u JOIN customer_info_details c ON u.id = c.customer_account_id WHERE u.id = '$id'");
 
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
 
-        $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "../IMG_VID/icon/user2.png";
+        $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "../assets/IMG_VID/icon/user2.png";
         $_SESSION['last_name'] = $row['last_name'] ?? NULL;
         $_SESSION['first_name'] = $row['first_name'] ?? NULL;
         $_SESSION['date_of_birth'] = $row['date_of_birth'] ?? NULL;
@@ -41,13 +41,13 @@ if (isset($_POST['cropped_image']) && !empty($_POST['cropped_image'])) {
 
     // Tạo tên file ảnh
     $fileName = "profile_" . time() . ".png";
-    $uploadPath = "../IMG_VID/upload/" . $fileName;
+    $uploadPath = "../../assets/IMG_VID/upload/" . $fileName;
 
     // Ghi file ảnh
     file_put_contents($uploadPath, $data);
 
     // Cập nhật database
-    $conn->query("UPDATE customers_info_detail SET image_url = '$uploadPath' WHERE id = '$id'");
+    $conn->query("UPDATE customer_info_details SET image_url = '$uploadPath' WHERE customer_account_id = '$id'");
 
     // Cập nhật session
     $_SESSION['image_url'] = $uploadPath;
@@ -110,13 +110,13 @@ if (isset($_POST['done'])) {
         echo "<script>alert('Please fill in all required fields: First Name, Last Name, Date of Birth, Email');</script>";
     } else {
         // Cập nhật vào database
-        $stmt = $conn->prepare("UPDATE customers_info_detail SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=?, ward=?, district=?, city=? WHERE id=?");
+        $stmt = $conn->prepare("UPDATE customer_info_details SET first_name=?, last_name=?, date_of_birth=?, sex=?, phone=?, address=? WHERE customer_account_id=?");
         $formatted_date = $date_of_birth->format('Y-m-d');
-        $stmt->bind_param("sssssssssi", $first_name, $last_name, $formatted_date, $sex, $phone, $address, $ward, $district, $city, $id);
+        $stmt->bind_param("ssssssi", $first_name, $last_name, $formatted_date, $sex, $phone, $address, $id);
 
         $stmt->execute();
 
-        $stmt2 = $conn->prepare("UPDATE customer_account SET email=? WHERE id=?");
+        $stmt2 = $conn->prepare("UPDATE customer_accounts SET email=? WHERE id=?");
         $stmt2->bind_param("si", $email, $id);
         $stmt2->execute();
 
@@ -137,7 +137,7 @@ if (isset($_POST['done'])) {
 // Xử lý cập nhật từng trường riêng lẻ
 if (isset($_POST['save_first_name'])) {
     $first_name = trim($_POST['first_name']);
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET first_name=? WHERE id=?");
+    $stmt = $conn->prepare("UPDATE customer_info_details SET first_name=? WHERE customer_account_id=?");
     $stmt->bind_param("si", $first_name, $id);
     $stmt->execute();
     $_SESSION['first_name'] = $first_name;
@@ -146,7 +146,7 @@ if (isset($_POST['save_first_name'])) {
 
 if (isset($_POST['save_last_name'])) {
     $last_name = trim($_POST['last_name']);
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET last_name=? WHERE id=?");
+    $stmt = $conn->prepare("UPDATE customer_info_details SET last_name=? WHERE customer_account_id=?");
     $stmt->bind_param("si", $last_name, $id);
     $stmt->execute();
     $_SESSION['last_name'] = $last_name;
@@ -157,7 +157,7 @@ if (isset($_POST['save_date_of_birth'])) {
     $input_date = DateTime::createFromFormat('Y/m/d', $_POST['date_of_birth']);
     if ($input_date) {
         $formatted_date = $input_date->format('Y-m-d'); // Định dạng lưu vào database
-        $stmt = $conn->prepare("UPDATE customers_info_detail SET date_of_birth=? WHERE id=?");
+        $stmt = $conn->prepare("UPDATE customer_info_details SET date_of_birth=? WHERE customer_account_id=?");
         $stmt->bind_param("si", $formatted_date, $id);
         $stmt->execute();
         $_SESSION['date_of_birth'] = $input_date->format('Y/m/d'); // Lưu vào session với định dạng yyyy/mm/dd
@@ -168,7 +168,7 @@ if (isset($_POST['save_date_of_birth'])) {
 
 if (isset($_POST['save_sex'])) {
     $sex = $_POST['sex'];
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET sex=? WHERE id=?");
+    $stmt = $conn->prepare("UPDATE customer_info_details SET sex=? WHERE customer_account_id=?");
     $stmt->bind_param("si", $sex, $id);
     $stmt->execute();
     $_SESSION['sex'] = $sex;
@@ -177,10 +177,10 @@ if (isset($_POST['save_sex'])) {
 
 if (isset($_POST['save_email'])) {
     $email = trim($_POST['email']);
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET email=? WHERE id=?");
+    $stmt = $conn->prepare("UPDATE customer_info_details SET email=? WHERE customer_account_id=?");
     $stmt->bind_param("si", $email, $id);
     $stmt->execute();
-    $stmt2 = $conn->prepare("UPDATE customer_account SET email=? WHERE id=?");
+    $stmt2 = $conn->prepare("UPDATE customer_accounts SET email=? WHERE id=?");
     $stmt2->bind_param("si", $email, $id);
     $stmt2->execute();
     $_SESSION['email'] = $email;
@@ -189,7 +189,7 @@ if (isset($_POST['save_email'])) {
 
 if (isset($_POST['save_phone'])) {
     $phone = trim($_POST['phone']);
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET phone=? WHERE id=?");
+    $stmt = $conn->prepare("UPDATE customer_info_details SET phone=? WHERE customer_account_id=?");
     $stmt->bind_param("si", $phone, $id);
     $stmt->execute();
     $_SESSION['phone'] = $phone;
@@ -213,8 +213,8 @@ if (isset($_POST['save_address'])) {
         }
     }
 
-    $stmt = $conn->prepare("UPDATE customers_info_detail SET address=?, ward=?, district=?, city=? WHERE id=?");
-    $stmt->bind_param("ssssi", $address, $ward, $district, $city, $id);
+    $stmt = $conn->prepare("UPDATE customer_info_details SET address=? WHERE id=?");
+    $stmt->bind_param("si", $address, $id);
     $stmt->execute();
 
     $_SESSION['address'] = $address;
@@ -251,22 +251,22 @@ if (isset($_POST['save_address'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSH Store</title>
 
-    <link rel="apple-touch-icon" sizes="57x57" href="../../favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="../../favicon../../favicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="../../favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="../../favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="../../favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="../../favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="../../favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="../../favicon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="../../favicon/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/../../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon/../../favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/../../favicon-16x16.png">
-    <link rel="manifest" href="../../favicon/manifest.json">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../assets/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../assets/favicon../../favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../assets/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../assets/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../assets/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../assets/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../assets/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../assets/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon/../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/../../favicon-16x16.png">
+    <link rel="manifest" href="../../assets/favicon/manifest.json">
     <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="../../../favicon/ms-icon-144x144.png">
+    <meta name="msapplication-TileImage" content="../../../assets/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 </head>
 
@@ -566,6 +566,16 @@ if (isset($_POST['save_address'])) {
                     if (!isValidDate(year, month, day)) {
                         alert("Invalid Date of Birth. Please enter a valid date.");
                         e.preventDefault(); // Ngăn form submit
+                        return;
+                    }
+
+                    // Kiểm tra ngày sinh không lớn hơn ngày hiện tại
+                    const inputDate = new Date(year, month - 1, day);
+                    const today = new Date();
+                    if (inputDate > today) {
+                        alert("Date of Birth cannot be in the future.");
+                        e.preventDefault(); // Ngăn form submit
+                        return;
                     }
                 }
 
@@ -606,6 +616,19 @@ if (isset($_POST['save_address'])) {
                 this.value = value;
             });
         });
+    });
+
+    // Lưu vị trí cuộn trước khi reload
+    window.addEventListener("beforeunload", function () {
+        localStorage.setItem("scrollPosition", window.scrollY);
+    });
+
+    // Khôi phục vị trí cuộn sau khi reload
+    window.addEventListener("load", function () {
+        const scrollPosition = localStorage.getItem("scrollPosition");
+        if (scrollPosition) {
+            window.scrollTo(0, parseInt(scrollPosition, 10));
+        }
     });
 </script>
 

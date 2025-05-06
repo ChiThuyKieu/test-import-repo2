@@ -5,7 +5,7 @@ $thongbao = "";
 if (isset($_POST['submit'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
-    $checkvar = $conn->query("SELECT * FROM `customer_account` WHERE `username` = '" . $conn->real_escape_string($username) . "'")->fetch_array();
+    $checkvar = $conn->query("SELECT * FROM `customer_accounts` WHERE `username` = '" . $conn->real_escape_string($username) . "'")->fetch_array();
     if ($username == "" || $password == "") {
         $thongbao = "Please fill in all fields!";
     } elseif (preg_match('/[^a-zA-Z0-9]/', $username)) {

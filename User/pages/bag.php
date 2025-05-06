@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 $username = "Guest";
-$image_url = "../IMG_VID/icon/user.png"; // Hình ảnh mặc định
+$image_url = "../assets/IMG_VID/icon/user.png"; // Hình ảnh mặc định
 
 // Khởi tạo danh sách sản phẩm được chọn nếu chưa tồn tại
 if (!isset($_SESSION['selected_products'])) {
@@ -19,18 +19,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = isset($_POST['action']) ? $_POST['action'] : '';
 
     if (!empty($bag_id) && $action === 'delete') {
-        // Xóa sản phẩm khỏi bảng `bag`
-        $deleteQuery = $conn->prepare("DELETE FROM bag WHERE id = ?");
+        // Xóa sản phẩm khỏi bảng `bags`
+        $deleteQuery = $conn->prepare("DELETE FROM bags WHERE id = ?");
         $deleteQuery->bind_param("i", $bag_id);
         $deleteQuery->execute();
     }
 
     // Xử lý tăng/giảm số lượng sản phẩm
     if (!empty($bag_id) && in_array($action, ['increase', 'decrease'])) {
-        // Lấy số lượng hiện tại từ bảng `bag` và số lượng tồn kho từ bảng `products`
+        // Lấy số lượng hiện tại từ bảng `bags` và số lượng tồn kho từ bảng `products`
         $query = $conn->prepare("
-            SELECT b.quantity AS cart_quantity, p.inventory AS product_quantity 
-            FROM bag b 
+            SELECT b.quantity AS cart_quantity, p.quantity_received AS product_quantity 
+            FROM bags b 
             JOIN products p ON b.product_id = p.id 
             WHERE b.id = ?
         ");
@@ -52,8 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $new_quantity = $current_quantity; // Không thay đổi nếu vượt quá giới hạn
             }
 
-            // Cập nhật số lượng trong bảng `bag`
-            $updateQuery = $conn->prepare("UPDATE bag SET quantity = ? WHERE id = ?");
+            // Cập nhật số lượng trong bảng `bags`
+            $updateQuery = $conn->prepare("UPDATE bags SET quantity = ? WHERE id = ?");
             $updateQuery->bind_param("ii", $new_quantity, $bag_id);
             $updateQuery->execute();
         }
@@ -86,33 +86,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Lấy thông tin người dùng
 if (!empty($id)) {
-    $query = $conn->query("SELECT u.username, c.image_url FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT u.username, c.image_url FROM customer_accounts u JOIN customer_info_details c ON u.id = c.customer_account_id WHERE u.id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
-        $image_url = !empty($row['image_url']) ? "../IMG_VID/" . $row['image_url'] : "../IMG_VID/icon/user.png";
+        $image_url = !empty($row['image_url']) ? "../assets/IMG_VID/" . $row['image_url'] : "../assets/IMG_VID/icon/user2.png";
     }
 
-    // Lấy dữ liệu giỏ hàng từ bảng `bag` và `products`, kết hợp với bảng `product_images` để lấy hình ảnh
+    // Lấy dữ liệu giỏ hàng từ bảng `bags` và `products`, kết hợp với bảng `product_images` để lấy hình ảnh
     $cartQuery = $conn->prepare("
     SELECT 
         b.id AS bag_id, 
-        p.id AS product_id, -- Thêm product_id
+        p.id AS product_id, 
         p.name AS product_name, 
         p.price, 
         p.discount_price, 
         b.size, 
         b.quantity AS cart_quantity, 
-        p.inventory AS product_quantity, 
+        p.quantity_received AS product_quantity, 
         pi.image_url 
     FROM 
-        bag b 
+        bags b 
     JOIN 
         products p ON b.product_id = p.id 
     LEFT JOIN 
         product_images pi ON p.id = pi.product_id 
     WHERE 
-        b.user_id = ?
+        b.customer_account_id = ?
     GROUP BY 
         b.id
     ");
@@ -148,22 +148,22 @@ $_SESSION['checkout_products'] = $selectedProducts;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSH Store</title>
 
-    <link rel="apple-touch-icon" sizes="57x57" href="../../favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="../../faviconfavicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="../../favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="../../favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="../../favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="../../favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="../../favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="../../favicon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../../favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="../../favicon/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon/favicon-16x16.png">
-    <link rel="manifest" href="../../favicon/manifest.json">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../assets/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../assets/faviconfavicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../assets/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../assets/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../assets/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../assets/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../assets/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../assets/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="../../assets/favicon/manifest.json">
     <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
+    <meta name="msapplication-TileImage" content="../../assets/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 </head>
 
@@ -233,11 +233,11 @@ $_SESSION['checkout_products'] = $selectedProducts;
         </div>
     </form>
     <?php if (!empty($id)): ?>
-        <a href="../userpage/userpage.php">
-            <p class="user_name"><?= htmlspecialchars($username) ?></p>
-            <img class="user_position" style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
-                 src="<?= htmlspecialchars($image_url) ?>" alt="user_img">
-        </a>
+    <a href="../userpage/userpage.php">
+        <p class="user_name"><?= htmlspecialchars($username) ?></p>
+        <img class="user_position" style="border-radius: 50%; border: 0.17vw solid #6b6b6b;"
+             src="<?= htmlspecialchars($_SESSION['image_url']) ?>" alt="user_img">
+    </a>
     <?php else: ?>
         <a href="signin.php" style="text-decoration: none;">
             <p class="signin_button">SIGN IN</p>

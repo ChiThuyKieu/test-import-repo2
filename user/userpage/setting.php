@@ -8,13 +8,12 @@ include_once("../config.php");
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 
 if (!empty($id)) {
-    $query = $conn->query("SELECT * FROM customer_account u JOIN customers_info_detail c ON u.id = c.id WHERE u.id = '$id'");
+    $query = $conn->query("SELECT * FROM customer_accounts u JOIN customer_info_details c ON u.id = c.id WHERE u.id = '$id'");
 
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $_SESSION['country'] = $row['country'] ?? NULL;
         $_SESSION['password'] = $row['password'] ?? NULL;
-        $_SESSION['pin_code'] = $row['pin_code'] ?? NULL;
 
     }
 }
@@ -25,7 +24,6 @@ if (isset($_POST['save_changes'])) {
     $country = $_POST['country'];
     $email = $_POST['email'];
     $password = $_POST['password'];
-    $pin_code = $_POST['pin_code'];
     $id = $_SESSION['id'];
 
     // Mã hóa mật khẩu nếu người dùng đã thay đổi (không phải là dấu chấm)
@@ -38,7 +36,7 @@ if (isset($_POST['save_changes'])) {
 
 
     // Kiểm tra email đã tồn tại chưa (ngoại trừ chính user hiện tại)
-    $stmt_check_email = $conn->prepare("SELECT COUNT(*) FROM customer_account WHERE email = ? AND id != ?");
+    $stmt_check_email = $conn->prepare("SELECT COUNT(*) FROM customer_accounts WHERE email = ? AND id != ?");
     $stmt_check_email->bind_param("si", $email, $id);
     $stmt_check_email->execute();
     $stmt_check_email->bind_result($email_count);
@@ -50,14 +48,14 @@ if (isset($_POST['save_changes'])) {
         exit;
     }
 
-    // Cập nhật bảng customers_info_detail
-    $stmt1 = $conn->prepare("UPDATE customers_info_detail SET country = ? WHERE id = ?");
+    // Cập nhật bảng customer_info_details
+    $stmt1 = $conn->prepare("UPDATE customer_info_details SET country = ? WHERE id = ?");
     $stmt1->bind_param("si", $country, $id);
     $result1 = $stmt1->execute();
 
-    // Cập nhật bảng customer_account với email, mật khẩu đã mã hóa và pin_code
-    $stmt2 = $conn->prepare("UPDATE customer_account SET email = ?, password = ?, pin_code = ? WHERE id = ?");
-    $stmt2->bind_param("sssi", $email, $hashed_password, $pin_code, $id);
+    // Cập nhật bảng customer_accounts với email, mật khẩu đã mã hóa và pin_code
+    $stmt2 = $conn->prepare("UPDATE customer_accounts SET email = ?, password = ? WHERE id = ?");
+    $stmt2->bind_param("ssi", $email, $hashed_password, $id);
     $result2 = $stmt2->execute();
 
     if ($result1 && $result2) {
@@ -65,7 +63,7 @@ if (isset($_POST['save_changes'])) {
         $_SESSION['email'] = $email;
         // Không lưu mật khẩu thực tế vào session vì lý do bảo mật
         $_SESSION['password'] = $hashed_password; // Hoặc bạn có thể không lưu mật khẩu vào session
-        $_SESSION['pin_code'] = $pin_code;
+
 
         echo "<script>alert('Update successful!'); location.href='setting.php';</script>";
         exit;
@@ -80,17 +78,17 @@ if (isset($_POST['delete_account'])) {
     $id = $_SESSION['id'];
 
     // Xóa payments trước (nếu có liên kết)
-    $stmt0 = $conn->prepare("DELETE FROM payments WHERE customer_id = ?");
+    $stmt0 = $conn->prepare("DELETE FROM payments WHERE customer_account_id = ?");
     $stmt0->bind_param("i", $id);
     $stmt0->execute();
 
-    // Xóa customers_info_detail
-    $stmt1 = $conn->prepare("DELETE FROM customers_info_detail WHERE id = ?");
+    // Xóa customer_info_details
+    $stmt1 = $conn->prepare("DELETE FROM customer_info_details WHERE id = ?");
     $stmt1->bind_param("i", $id);
     $stmt1->execute();
 
-    // Xóa customer_account
-    $stmt2 = $conn->prepare("DELETE FROM customer_account WHERE id = ?");
+    // Xóa customer_accounts
+    $stmt2 = $conn->prepare("DELETE FROM customer_accounts WHERE id = ?");
     $stmt2->bind_param("i", $id);
     $stmt2->execute();
 
@@ -221,10 +219,6 @@ if (isset($_POST['delete_account'])) {
                         <p>PASSWORD:</p>
                         <input type="password" name="password" value="••••••••" readonly>
                     </div>
-                    <div class="pincode">
-                        <p>PIN CODE:</p>
-                        <input type="text" name="pin_code" value="<?= $_SESSION['pin_code'] ?>" readonly>
-                    </div>
                     <div class="device">
                         <p>ACCESS DEVICE:</p>
                         <input type="text" name="access_device" value="Macbook Pro M1" readonly>
@@ -306,14 +300,14 @@ if (isset($_POST['delete_account'])) {
             }
 
             // Kiểm tra PIN Code
-            const pinCodeInput = form.querySelector("input[name='pin_code']");
-            if (pinCodeInput) {
-                const pinCodeValue = pinCodeInput.value.trim();
-                if (!/^\d{6}$/.test(pinCodeValue)) {
-                    showError(pinCodeInput, "Only 6 digits.");
-                    hasError = true;
-                }
-            }
+            // const pinCodeInput = form.querySelector("input[name='pin_code']");
+            // if (pinCodeInput) {
+            //     const pinCodeValue = pinCodeInput.value.trim();
+            //     if (!/^\d{6}$/.test(pinCodeValue)) {
+            //         showError(pinCodeInput, "Only 6 digits.");
+            //         hasError = true;
+            //     }
+            // }
 
             // Ngăn submit nếu có lỗi
             if (hasError) {

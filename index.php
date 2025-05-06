@@ -135,7 +135,7 @@ $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
             <p class="user_name"><?= $_SESSION['username'] ?></p>
             <?php
             if ($_SESSION['image_url'] == NULL || $_SESSION['image_url'] == "") {
-                ?><img class="user_position" src="user/assets/IMG_VID/icon/user2.png" alt="user_img"><?php
+                ?><img class="user_position" src="User/assets/IMG_VID/icon/user2.png" alt="user_img"><?php
             } else {
                 ?><img style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
                        class="user_position" src="User/IMG_VID/<?= $_SESSION['image_url'] ?>" alt="user_img"><?php
