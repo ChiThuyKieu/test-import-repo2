@@ -32,7 +32,7 @@ function getTopCustomers($startDate, $endDate)
             c.phone,
             SUM(o.total_amount) as total_purchase
             FROM customer_info_details c
-            JOIN orders o ON c.id = o.customer_id
+            JOIN orders o ON c.id = o.customer_account_id	
             Join order_items oi ON o.id = oi.order_id
             WHERE o.order_date BETWEEN ? AND ?
             GROUP BY c.id, c.first_name, c.last_name, c.phone
