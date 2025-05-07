@@ -163,7 +163,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
         <form method="POST">
             <a href="userpage.php" class="danhmuc" name="profile">PROFILE</a>
-            <a href="historyorder.php" class="danhmuc" name="history">HISTORY ORDER</a>
+            <a href="orderhistory.php" class="danhmuc" name="history">HISTORY ORDER</a>
             <a href="payment(cards).php" class="danhmuc" name="payment">PAYMENT METHOD</a>
             <a href="setting.php" class="danhmuc" name="setting">ACCOUNT SETTING</a>
         </form>

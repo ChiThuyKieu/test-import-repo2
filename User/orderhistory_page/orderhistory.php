@@ -1,3 +1,4 @@
+<?php include_once('../config.php');?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -93,17 +94,37 @@
             <li><a href="#!">FEMALE</a></li>
         </ul>
     </div>
-    <div class="searchbox_wrapper">
-        <input type="text" class="searchbox" placeholder="SEARCH">
-        <img class="search-icon" src="../assets/IMG_VID/icon/search.png" alt="search icon">
-    </div>
-    <img class="bag_position" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag">
-    <a href="../signin_page/signin.html" style="text-decoration: none;">
-        <p class="signin_button">SIGN IN</p>
-        <img class="user_position" src="../assets/IMG_VID/icon/user.png" alt="user_img">
-    </a>
+    <form action="user/product-result_of_searching/result_1(no user).html">
+        <div class="searchbox_wrapper">
+            <input type="text" class="searchbox" placeholder="SEARCH">
+            <img class="search-icon" src="../assets/IMG_VID/icon/search.png" alt="search icon">
+        </div>
+    </form>
+    <a href="../pages/bag.php"><img class="bag_position" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag"></a>
 
-    <label for="menu-checkbox"><img class="option-mobile_position" src="../assets/IMG_VID/icon/baque.png"
+    <?php
+    if ($id == NULL) {
+        ?>
+        <a href="../pages/signin.php" style="text-decoration: none;">
+            <p class="signin_button">SIGN IN</p>
+            <img class="user_position" src="../assets/IMG_VID/icon/user.png" alt="user_img">
+        </a> <?php
+    } else { ?>
+        <a href="../userpage/userpage.php">
+            <p class="user_name"><?= $_SESSION['username'] ?></p>
+            <?php
+            if ($_SESSION['image_url'] == NULL || $_SESSION['image_url'] == "") {
+                ?><img class="user_position" src="../assets/IMG_VID/icon/user2.png" alt="user_img"><?php
+            } else {
+                ?><img style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
+                       class="user_position" src="<?= $_SESSION['image_url'] ?>" alt="user_img"><?php
+            }
+            ?>
+        </a>
+    <?php }
+    ?>
+
+    <label for="menu-checkbox"><img class="option-mobile_position" src="user/assets/IMG_VID/icon/baque.png"
                                     alt="option"></label>
 </div>
 
