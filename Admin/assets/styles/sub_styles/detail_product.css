@@ -10,7 +10,7 @@
     background: #eceded;
 }
 
-.back-btn {
+.back-btn, .delete-btn, .update-btn {
     display: inline-block;
     padding: 8px 10px;
     margin: 8px;
@@ -21,6 +21,16 @@
     border-radius: 5px;
     font-size: 16px;
     transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+}
+
+.delete-btn {
+    background-color: #f8a9a9;
+    /*color: white;*/
+}
+
+.delete-btn:hover {
+    background-color: #fa3e3e;
 }
 
 .back-btn:hover {
@@ -59,7 +69,6 @@
 /* group */
 .group {
     display: flex;
-    margin: 42px 0;
     width: 90%;
     margin: 60px auto 30px;
 }
@@ -76,7 +85,7 @@ textarea {
     width: 54%;
 }
 
-form {
+.form-update {
     width: 100%;
     max-width: 90%;
     margin-left: auto;
@@ -93,7 +102,7 @@ label {
     color: #565656;
 }
 
-input {
+input, select {
     width: 95%;
     padding: 10px;
     font-size: 16px;
@@ -114,4 +123,16 @@ form .input-group {
 
 br {
     clear: both;
+}
+
+.category-btn {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    width: 100%;
+    max-width: 300px;
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
