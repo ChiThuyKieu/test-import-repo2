@@ -166,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (in_array($paymentMethod, ['BIDV', 'MBBANK'])) {
         $paymentMethod = 'BANK ACCOUNT (' . $paymentMethod . ')';
     } else {
-        $paymentMethod = 'OTHER (' . $paymentMethod . ')'; // fallback nếu không khớp
+        $paymentMethod = $paymentMethod; //
     }
 
     $totalAmount = $totalPrice; // Tổng tiền đã tính trước đó
@@ -178,7 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Ghép tên
         $name = $firstName . ' ' . $lastName;
         // Chuẩn bị câu lệnh SQL để chèn vào bảng orders
-        $stmt = $conn->prepare("INSERT INTO orders (customer_id, name, phone, order_date, total_amount, status, shipping_address, payment_method) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO orders (customer_account_id, name, phone, order_date, total_amount, status, shipping_address, payment_method) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->bind_param("isssdsss", $id, $name, $phone, $orderDate, $totalAmount, $status, $address, $paymentMethod);
 
         if ($stmt->execute()) {
