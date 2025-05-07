@@ -39,48 +39,48 @@ global $conn;
 </head>
 
 <body>
-<div class="Container">
-    <nav class="sidebar">
-        <div class="sidebar__logo">
-            <a href="">
-                <img src="../../assets/logo/circle_white.png" alt="logo">
-                <p>HSH Store</p>
-            </a>
-        </div>
-        <div class="sidebar__option">
-            <div class="itemTab">
-                <a href="overview.php" class="button-option">
-                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                    <span>Overview</span>
+    <div class="Container">
+        <nav class="sidebar">
+            <div class="sidebar__logo">
+                <a href="">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
+                    <p>HSH Store</p>
                 </a>
             </div>
-            <div class="itemTab">
-                <a href="customer.php" class="button-option">
-                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                    <span>Customer</span>
-                </a>
+            <div class="sidebar__option">
+                <div class="itemTab">
+                    <a href="overview.php" class="button-option">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                        <span>Overview</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="customer.php" class="button-option">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                        <span>Customer</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="product.php" class="button-option">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                        <span>Product</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="order.php" class="button-option">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
+                        <span>Order</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="statistic.php" class="button-option">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <span>Statistic</span>
+                    </a>
+                </div>
             </div>
-            <div class="itemTab">
-                <a href="product.php" class="button-option">
-                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                    <span>Product</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="order.php" class="button-option">
-                    <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                    <span>Order</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="statistic.php" class="button-option">
-                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <span>Statistic</span>
-                </a>
-            </div>
-        </div>
-        <div class="sidebar__account">
-            <?php
+            <div class="sidebar__account">
+                <?php
             $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
             $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
             $row = $stmt->fetch_assoc();
@@ -99,18 +99,18 @@ global $conn;
                 exit();
             }
             ?>
-        </div>
-    </nav>
-    <div class="content">
-        <div class="container-product">
-            <div class="toolbar">
-                <h1>Product Management</h1>
-                <button id="modal-add-product-btn">Add Product</button>
             </div>
-            <!-- product list -->
-            <div class="product">
-                <!-- lấy phân loại -->
-                <?php
+        </nav>
+        <div class="content">
+            <div class="container-product">
+                <div class="toolbar">
+                    <h1>Product Management</h1>
+                    <button id="modal-add-product-btn">Add Product</button>
+                </div>
+                <!-- product list -->
+                <div class="product">
+                    <!-- lấy phân loại -->
+                    <?php
                 // lấy phân loại người dùng đang chọn (mặc định là all = 0)
                 // $categories_id;
                 if (isset($_GET['categories'])) $categories_id = (int)$_GET['categories'];
@@ -132,8 +132,8 @@ global $conn;
                     );
                 }
                 ?>
-                <!-- hiện sản phẩm -->
-                <?php
+                    <!-- hiện sản phẩm -->
+                    <?php
                 if ($prod->num_rows > 0) {
                     while ($row = $prod->fetch_assoc()) {
                         // lấy 1 hình làm thumbnail
@@ -159,7 +159,7 @@ global $conn;
                                             </div>
                                             
                                             <div class="row3">
-                                                <span class="product-price">' . $row['price'] . '$</span>
+                                                <span class="product-price">$' . $row['price'] . '</span>
                                                 <span class="product-sold">Sold ' . $row['sold'] . '</span>
                                             </div>
                                         </article>
@@ -171,23 +171,23 @@ global $conn;
                     echo 'No product found';
                 }
                 ?>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Add Product Modal -->
-<div class="modal modal-add-product">
-    <div class="modal-content modal__add-product">
-        <h2 class="title">Add Product</h2>
-        <span class="close-btn close-btn-add">x</span>
-        <form id="addProductForm" action="" method="POST" enctype="multipart/form-data">
-            <label for="name_prod">Name</label>
-            <input type="text" id="name_prod" name="name_prod" required><br>
+    <!-- Add Product Modal -->
+    <div class="modal modal-add-product">
+        <div class="modal-content modal__add-product">
+            <h2 class="title">Add Product</h2>
+            <span class="close-btn close-btn-add">x</span>
+            <form id="addProductForm" action="" method="POST" enctype="multipart/form-data">
+                <label for="name_prod">Name</label>
+                <input type="text" id="name_prod" name="name_prod" required><br>
 
-            <label for="category_prod">Category</label>
-            <select id="category_prod" name="category_prod">
-                <?php
+                <label for="category_prod">Category</label>
+                <select id="category_prod" name="category_prod">
+                    <?php
                 include '../includes/connect.php';
                 $categoriesDb = $conn->query("SELECT * FROM categories");
                 if ($categoriesDb->num_rows > 0) {
@@ -198,15 +198,15 @@ global $conn;
                     echo '<option value="not-found-category">Not found category</option>';
                 }
                 ?>
-            </select><br>
+                </select><br>
 
-            <label for="img_prod">Image</label>
-            <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple>
-            <div id="preview"></div>
+                <label for="img_prod">Image</label>
+                <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple>
+                <div id="preview"></div>
 
-            <script>
+                <script>
                 // Lắng nghe khi người dùng chọn file
-                document.getElementById('img_prod').addEventListener('change', function (e) {
+                document.getElementById('img_prod').addEventListener('change', function(e) {
                     const preview = document.getElementById('preview');
                     preview.innerHTML = ''; // Xóa ảnh cũ nếu có
                     const files = e.target.files;
@@ -225,40 +225,40 @@ global $conn;
                         }
                     }
                 });
-            </script>
+                </script>
 
-            <label for="price_prod">Price</label>
-            <input type="number" id="price_prod" name="price_prod" min="0"><br>
+                <label for="price_prod">Price</label>
+                <input type="number" id="price_prod" name="price_prod" min="0"><br>
 
-            <label for="quantity_prod">Quantity</label>
-            <input type="number" id="quantity_prod" name="quantity_prod" min="0"><br>
+                <label for="quantity_prod">Quantity</label>
+                <input type="number" id="quantity_prod" name="quantity_prod" min="0"><br>
 
-            <label for="brand_prod">Brand</label>
-            <input type="text" id="brand_prod" name="brand_prod"><br>
+                <label for="brand_prod">Brand</label>
+                <input type="text" id="brand_prod" name="brand_prod"><br>
 
-            <label for="color_prod">Color</label>
-            <input type="text" id="color_prod" name="color_prod"><br>
+                <label for="color_prod">Color</label>
+                <input type="text" id="color_prod" name="color_prod"><br>
 
-            <label for="discount_price_prod">Discount Price</label>
-            <input type="number" id="discount_price_prod" name="discount_price_prod" min="0"><br>
+                <label for="discount_price_prod">Discount Price</label>
+                <input type="number" id="discount_price_prod" name="discount_price_prod" min="0"><br>
 
-            <label for="size_prod">Size</label>
-            <input type="text" id="size_prod" name="size_prod"><br>
+                <label for="size_prod">Size</label>
+                <input type="text" id="size_prod" name="size_prod"><br>
 
-            <label for="sex_prod">Sex:</label>
-            <select id="sex_prod" name="sex_prod">
-                <option value="unisex">Unisex</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-            </select><br>
+                <label for="sex_prod">Sex:</label>
+                <select id="sex_prod" name="sex_prod">
+                    <option value="unisex">Unisex</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select><br>
 
-            <label for="sold_prod">Sold</label>
-            <input type="number" id="sold_prod" name="sold_prod"><br>
+                <label for="sold_prod">Sold</label>
+                <input type="number" id="sold_prod" name="sold_prod"><br>
 
-            <button type="submit" name="add_product">Add Product</button>
-        </form>
+                <button type="submit" name="add_product">Add Product</button>
+            </form>
 
-        <?php
+            <?php
         if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_product'])) {
             include '../includes/connect.php';
             // Lấy dữ liệu từ form
@@ -308,10 +308,10 @@ global $conn;
                     window.location.href = window.location.href;</script>';
         }
         ?>
+        </div>
     </div>
-</div>
-<!-- script -->
-<script src="../assets/script/product.js"></script>
+    <!-- script -->
+    <script src="../assets/script/product.js"></script>
 </body>
 
 </html>
