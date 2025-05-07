@@ -1,7 +1,97 @@
 <?php
-include '../includes/connect.php';
-include '../includes/admin-check.php';
 global $conn;
+include '../includes/connect.php';
+include '../includes/admin-check.php'
+?>
+<?php
+$host = 'localhost';
+$db ='shoe_store';
+$user ='root';
+$pass = '';
+$charset = 'utf8mb4';
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+];
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
+    exit;
+}
+ 
+function getTopCustomers($startDate, $endDate)
+{
+    global $pdo;
+
+    $sql = "SELECT
+            c.id ,
+            c.first_name,
+            c.last_name,
+            c.phone,
+            SUM(o.total_amount) as total_purchase
+            FROM customer_info_details c
+            JOIN orders o ON c.id = o.customer_id
+            Join order_items oi ON o.id = oi.order_id
+            WHERE o.order_date BETWEEN ? AND ?
+            GROUP BY c.id, c.first_name, c.last_name, c.phone
+            ORDER BY total_purchase DESC
+            LIMIT 5";
+    
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$startDate, $endDate]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Function to get orders of a customer within a time period
+function getCustomerOrders($customerId, $startDate, $endDate){
+    global $pdo;
+
+    $sql = "SELECT 
+                 o.id,
+                o.order_date,
+                oi.subtotal as total_amount,
+                o.status
+            FROM 
+                orders o
+                JOIN order_items oi ON o.id = oi.order_id
+            WHERE 
+                o.customer_id = ? AND
+                o.order_date BETWEEN ? AND ?
+            ORDER BY 
+                o.order_date DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$customerId, $startDate, $endDate]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Handle filter when user clicks "Filter" button
+$startDate = $endDate = $errorMsg = "";
+$showResults = false;
+$topCustomers = [];
+
+if ($_SERVER["REQUEST_METHOD"] == "POST"){
+    $startDate = $_POST['startDate'];
+    $endDate = $_POST['endDate'];
+
+    if(empty($startDate)){
+        $errorMsg = "Please select a start date.";
+    } elseif (empty($endDate)) {
+        $errorMsg = "Please select an end date.";
+    } 
+    elseif (strtotime($startDate) > strtotime($endDate)) {
+        $errorMsg = "Start date cannot be greater than end date.";
+    } else {
+        $topCustomers = getTopCustomers($startDate, $endDate);
+        $showResults = true;
+        foreach ($topCustomers as $key => $customer){
+            $topCustomers[$key]['orders'] = getCustomerOrders($customer['id'], $startDate, $endDate);
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -108,7 +198,98 @@ global $conn;
         </div>
     </nav>
     <div class="content">
+            <div class="container-statistic">
+                <div class="tab" style="display:inline-block;">
+                    <div class="title" style="text-align: center; margin-bottom: 20px;">
+                        <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
+                    </div>
+                    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+                        <div class="date-group">
+                            <label for="startDate">From:</label>
+                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
+                                required>
+                        </div>
+                        <div class="date-group">
+                            <label for="endDate">To:</label>
+                            <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>" required>
+                        </div>
+                        <button class="filter-btn center-filter-btn" type="submit" name="filter">
+                            <i class="fa-solid fa-filter"></i> Filter
+                        </button>
+                    </form>
 
+                    <?php if (!empty($errorMsg)): ?>
+                    <div class="error"><?php echo $errorMsg; ?></div>
+                    <?php endif; ?>
+
+                    <?php if ($showResults): ?>
+                    <h2>Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
+                        <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
+
+                    <?php if (empty($topCustomers)): ?>
+                    <p>No statistics data in this time period.</p>
+                    <?php else: ?>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Customer Information</th>
+                                <th>Order ID</th>
+                                <th>Order Date</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php 
+                                    $counter = 1;
+                                    foreach ($topCustomers as $customer): 
+                                        $rowspan = count($customer['orders']) + 1; // +1 for total row
+                                    ?>
+                            <tr class="customer-header">
+                                <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
+                                <td rowspan="<?php echo $rowspan; ?>">
+                                    <strong>First Name:</strong>
+                                    <?php echo htmlspecialchars($customer['first_name']); ?><br>
+                                    <strong>Last Name:</strong>
+                                    <?php echo htmlspecialchars($customer['last_name']); ?><br>
+                                    <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
+                                </td>
+                                <td colspan="5"><strong>Order List</strong></td>
+                            </tr>
+
+                            <?php foreach ($customer['orders'] as $order): ?>
+                            <tr class="order-detail">
+                                <td><?php echo htmlspecialchars($order['id']); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
+                                <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
+                                <td><?php echo htmlspecialchars($order['status']); ?></td>
+                                <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
+                                        details</a></td>
+                            </tr>
+                            <?php endforeach; ?>
+
+                            <tr class="total-row">
+                                <td colspan="4">Total</td>
+                                <td>$<?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?></td>
+                                <td colspan="2"></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Rest of the content structure remains the same -->
+                <div class="MH-detail">
+                    <!-- Sales statistics content -->
+                </div>
+            </div>
+
+            <!-- Modal section remains the same -->
+        </div>
     </div>
 </body>
 

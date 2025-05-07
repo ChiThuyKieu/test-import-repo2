@@ -136,77 +136,123 @@ include '../includes/admin-check.php'
 
         </div>
         <div class="list-order">
-            <?php
-            // Nhận dữ liệu lọc từ URL
-            $status = $_GET['status'] ?? 'All';
-            $from_date = $_GET['from_date'] ?? '';
-            $to_date = $_GET['to_date'] ?? '';
-            $address = $_GET['address'] ?? '';
-
-            $sql = "SELECT o.id, cd.first_name, o.order_date, o.shipping_address, o.total_amount, o.status
-                    FROM orders o
-                    JOIN customer_accounts c ON o.customer_account_ID = c.id
-                    JOIN customer_info_details cd ON cd.customer_account_id = o.id
-                    WHERE 1";
-
-            if ($status !== 'All') {
-                $sql .= " AND o.status = '$status'";
-            }
-            if (!empty($from_date) && !empty($to_date)) {
-                $sql .= " AND o.order_date BETWEEN '$from_date' AND '$to_date'";
-            }
-            if (!empty($address)) {
-                $sql .= " AND o.shipping_address LIKE '%$address%'";
-            }
-            $filteredOrder = $conn->query($sql);
-
-            // In bảng
-            echo '
-                <table class="table-order">
-                    <tr>
-                        <th>Name</th>
-                        <th>Date</th>
-                        <th>Shipping Address</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                    </tr>';
-
-            while ($row = $filteredOrder->fetch_assoc()) {
-                echo '
-                    <tr>
-                    <td>' . $row['first_name'] . '</td>
-                    <td>' . $row['order_date'] . '</td>
-                    <td>' . $row['shipping_address'] . '</td>
-                    <td>' . $row['total_amount'] . '</td>
-                    <td>
-                        <form action="order.php" method="POST">
-                            <input type="hidden" name="id" value="' . $row['id'] . '">
-                            <select class="' . $row['status'] . ' button-status" name="status" onchange="this.form.submit()">
-                                <option selected value="' . $row['status'] . '">' . $row['status'] . '</option>';
-                // in ra các option còn lại
-                $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
-                $otherStatus = array_filter($allStatus, function ($value) use ($row) {
-                    return $value !== $row['status'];
-                });
-                foreach ($otherStatus as $value) {
-                    echo '<option value="' . $value . '">' . $value . '</option>';
-                }
-                echo '
-                            </select>
-                        </form>
-                    </td>
-                </tr>
-                ';
-            }
-            echo '</table>';
-            // cập nhật trạng thái order
-            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
-                $orderId = intval($_POST['id']);
-                $status = $_POST['status'];
-                $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
-                echo '<script>window.location.href = window.location.href;</script>';
-            }
-            ?>
+             <?php
+             $status = $_GET['status'] ?? 'All';
+             $from_date = $_GET['from_date'] ?? '';
+             $to_date = $_GET['to_date'] ?? '';
+             $address = $_GET['address'] ?? '';
+             $sql = "SELECT *, o.id as orderid, o.status as order_status, o.total_amount as total , c.phone as phonee 
+         FROM orders o 
+         JOIN customer_info_details c ON o.customer_account_id = c.id
+         Join order_items d ON o.id = d.order_id
+         WHERE 1";
+ 
+ $params = [];
+ $types = "";
+ $name = [];
+ $phonee=[];
+ 
+ 
+ if ($status !== 'All') {
+     $sql .= " AND o.status = ?";
+     $params[] = $status;
+     $types .= "s";
+ }
+ if (!empty($from_date) && !empty($to_date)) {
+     $sql .= " AND o.order_date BETWEEN ? AND ?";
+     $params[] = $from_date;
+     $params[] = $to_date;
+     $types .= "ss";
+ }
+ if (!empty($address)) {
+     $sql .= " AND o.shipping_address LIKE ?";
+     $params[] = "%$address%";
+     $types .= "s";
+ }
+ 
+ // Chuẩn bị và bind
+ $stmt = $conn->prepare($sql);
+ if (!$stmt) {
+     die("Lỗi prepare: " . $conn->error);
+ }
+ 
+ if (!empty($params)) {
+     // bind_param chỉ chấp nhận biến rời, không phải mảng → dùng unpack (...)
+     $stmt->bind_param($types, ...$params);
+ }
+ 
+ $stmt->execute();
+ $result = $stmt->get_result();
+ 
+             // In bảng
+             echo '
+                 <table class="table-order">
+                     <tr>
+                         <th>Name</th>
+                         <th>Phone</th>
+                         <th>Order Date</th>
+                         <th>Shipping Address</th>
+                         <th>Total</th>
+                         <th>Status</th>
+                     </tr>';
+             while ($row = $result->fetch_assoc()) {
+                 if (empty($row['name'])) {
+                     $name = $row['first_name'] . ' ' . $row['last_name'];
+                     $phonee = $row['phone'];
+                 }
+                 else{
+                     $name =$row['name'];
+                     $phonee = $row['phonee'];
+                 }
+            
+                 echo '
+                     <tr>
+                     <td>' .$name. '</td>
+                     <td>' . $phonee . '</td>
+                     <td>' . $row['order_date'] . '</td>
+                     <td>' . $row['shipping_address'] . '</td>
+                     <td>$ ' . $row['total'] . '</td>
+                     <td>
+                         <form action="order.php" method="POST">
+                             <input type="hidden" name="id" value="' . $row['orderid'] . '">
+                             <select name="status" onchange="this.form.submit()">
+                                 <option selected value="' . $row['order_status'] . '">' . $row['order_status'] . '</option>';
+                 // in ra các option còn lại
+                 $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
+                 $otherStatus = array_filter($allStatus, function ($value) use ($row) {
+                     return $value !== $row['order_status'];
+                 });
+                 foreach ($otherStatus as $value) {
+                     echo '<option value="' . $value . '">' . $value . '</option>';
+                 }
+                 echo '
+                             </select>
+                         </form>
+                     </td>
+                 </tr>
+                 ';
+             }
+             echo '</table>';
+             // Đóng kết nối
+             
+             // cập nhật trạng thái order
+             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
+                 $orderId = intval($_POST['id']);
+                 $status = $_POST['status'];
+             
+                 // Cập nhật đơn hàng
+                 $conn = new mysqli("localhost", "root", "", "shoe_store"); // đảm bảo bạn có kết nối lại nếu đã đóng
+                 $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
+                 $conn->close();
+                 // Reload lại trang và giữ nguyên các filter
+                 $query = $_SERVER['QUERY_STRING'];
+                 echo '<script>window.location.href = window.location.pathname + "?" + "' . $query . '";</script>';
+                 exit();
+             }
+             
+                 exit();
+                
+             ?>
         </div>
     </div>
 </div>
