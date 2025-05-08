@@ -36,11 +36,13 @@ function getOrderDetails($orderId) {
                 o.status,
                 c.first_name,
                 c.last_name,
-                c.phone
+                c.phone,
+                sum(o.total_amount) as total_amount
             FROM 
                 orders o
             JOIN 
-                customers c ON o.customer_id = c.id
+               customer_info_details c ON o.customer_account_id	= c.id
+               join order_items oi on o.id = oi.order_id
             WHERE 
                 o.id = ?";
     
@@ -57,14 +59,16 @@ function getOrderItems($orderId) {
     oi.product_id,
     oi.quantity,
     oi.price,
-    oi.subtotal,
+    o.total_amount as subtotal,
     p.name,
     p.brand,
-    CONCAT('/sgu-coursework-web/images/products/', pi.image_url) AS image_url
+    CONCAT('../../assets/shoes-img/', pi.image_url) AS image_url
 FROM 
     order_items oi
 JOIN 
     products p ON oi.product_id = p.id
+JOIN
+    orders o ON oi.order_id = o.id
 LEFT JOIN 
     product_images pi ON p.id = pi.product_id
 WHERE 
@@ -87,7 +91,7 @@ if (!$order) {
 }
 
 // Format date for display
-$formattedDate = date('d/m/Y H:i', strtotime($order['order_date']));
+$formattedDate = date('d/m/Y ', strtotime($order['order_date']));
 
 // Calculate order summary
 $totalItems = 0;
@@ -95,7 +99,7 @@ foreach ($orderItems as $item) {
     $totalItems += $item['quantity'];
 }
 
-// Define status colors
+
 $statusColors = [
     'Pending' => '#FFC107',
     'Processing' => '#3498DB',
@@ -245,6 +249,7 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
     .items-table th {
         background-color: #f2f2f2;
         font-weight: bold;
+        color: #000;
     }
 
     .items-table tr:last-child td {
@@ -400,7 +405,7 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
         .items-table th {
             background-color: #f2f2f2;
             font-weight: bold;
-            color: #333;
+            color: #000;
         }
         
         .items-table tr:last-child td {
@@ -532,59 +537,7 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
 </head>
 
 <body>
-    <div class="Container">
-        <nav class="container__sidebar">
-            <div class="sidebar__logo">
-                <a href="">
-                    <img src="../../assets/logo/circle_white.png" alt="logo">
-                    <p>HSH Store</p>
-                </a>
-            </div>
-            <div class="sidebar__option">
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='overview.php'">
-                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <p>Overview</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='customer.php'">
-                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <p>Customer</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='product.php'">
-                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <p>Product</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href=" order.php'">
-                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <p>Order</p>
-                    </button>
-                </div>
-                <div class="itemTab">
-                    <button class="button-16" onclick="window.location.href='statistic.php'">
-                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <p>Statistic</p>
-                    </button>
-                </div>
-            </div>
-            <div class="sidebar__account">
-                <ul class="account-menu">
-                    <li>
-                        <img src="../assets/images/icon/chill_guy.jpg" alt="admin_icon">
-                        <p>Nguyen Van A</p>
-                        <ul class="account-sub-menu">
-                            <li><a href="sub_pages/1_1_profile.html">Profile</a></li>
-                            <li><a href="index.php">Log out</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </nav>
+   
 
         <div class="container__content">
             <div class="order-detail-container">
@@ -666,9 +619,9 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
                                         </div>
                                     </div>
                                 </td>
-                                <td class="price-cell"><?php echo number_format($item['price'], 0, ',', '.'); ?> đ</td>
+                                <td class="price-cell">$<?php echo number_format($item['price'], 0, ',', '.'); ?> </td>
                                 <td class="quantity-cell"><?php echo $item['quantity']; ?></td>
-                                <td class="subtotal-cell"><?php echo number_format($item['subtotal'], 0, ',', '.'); ?> đ
+                                <td class="subtotal-cell">$<?php echo number_format($item['subtotal'], 0, ',', '.'); ?> 
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -679,26 +632,26 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
                 <div class="order-totals">
                     <div class="total-row">
                         <div class="total-label">Subtotal</div>
-                        <div class="total-value"><?php echo number_format($order['total_amount'], 0, ',', '.'); ?> đ
+                        <div class="total-value">$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> 
                         </div>
                     </div>
                     <div class="total-row">
                         <div class="total-label">Shipping Fee</div>
-                        <div class="total-value">0 đ</div>
+                        <div class="total-value">0 </div>
                     </div>
                     <div class="total-row">
                         <div class="total-label">Discount</div>
-                        <div class="total-value">0 đ</div>
+                        <div class="total-value">0 </div>
                     </div>
                     <div class="total-row">
                         <div class="total-label">Total</div>
                         <div class="total-value final-total">
-                            <?php echo number_format($order['total_amount'], 0, ',', '.'); ?> đ</div>
+                            $<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </div>
                     </div>
                 </div>
 
                 <div class="actions">
-                    <a href="5_statistic.php" class="btn btn-secondary">
+                    <a href="statistic.php" class="btn btn-secondary">
                         <i class="fas fa-arrow-left"></i> Back to Statistics
                     </a>
                     <a href="order.php" class="btn btn-secondary">

@@ -198,24 +198,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         </div>
     </nav>
     <div class="content">
-            <div class="container-statistic">
-                <div class="tab" style="display:inline-block;">
-                    <div class="title" style="text-align: center; margin-bottom: 20px;">
+            <div class="container-statistic" style="background-color: #87CEFA">
+                <div class="tab" >
+                    <div class="title" style=" text-align: center; padding-top: 30px " >
                         <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
                     </div>
                     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-                        <div class="date-group">
+                        <div class="date-group" style=" padding: 15px 0 40px 40px;">
                             <label for="startDate">From:</label>
                             <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
                                 required>
-                        </div>
-                        <div class="date-group">
                             <label for="endDate">To:</label>
                             <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>" required>
-                        </div>
+                       
                         <button class="filter-btn center-filter-btn" type="submit" name="filter">
                             <i class="fa-solid fa-filter"></i> Filter
                         </button>
+                        </div>
                     </form>
 
                     <?php if (!empty($errorMsg)): ?>
@@ -265,7 +264,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                                 <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
                                 <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
                                 <td><?php echo htmlspecialchars($order['status']); ?></td>
-                                <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
+                                <td><a href=".sub-page/order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
                                         details</a></td>
                             </tr>
                             <?php endforeach; ?>
@@ -283,9 +282,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                 </div>
 
                 <!-- Rest of the content structure remains the same -->
-                <div class="MH-detail">
-                    <!-- Sales statistics content -->
-                </div>
+                
             </div>
 
             <!-- Modal section remains the same -->
