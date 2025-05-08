@@ -198,7 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         </div>
     </nav>
     <div class="content">
-            <div class="container-statistic" style="background-color: #87CEFA">
+            <div class="container-statistic" style="background-color: #4f7093">
                 <div class="tab" >
                     <div class="title" style=" text-align: center; padding-top: 30px " >
                         <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
