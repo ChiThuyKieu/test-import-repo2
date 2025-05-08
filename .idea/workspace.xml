@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_08_08_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_08_08__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_08_09_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_08_09__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/statistic.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/statistic.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -118,6 +115,7 @@
       <workItem from="1746618892926" duration="10893000" />
       <workItem from="1746665802491" duration="8865000" />
       <workItem from="1746677907354" duration="42000" />
+      <workItem from="1746678761873" duration="1585000" />
     </task>
     <servers />
   </component>

@@ -5,8 +5,8 @@ include '../includes/admin-check.php'
 ?>
 <?php
 $host = 'localhost';
-$db ='shoe_store';
-$user ='root';
+$db = 'shoe_store';
+$user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -20,7 +20,7 @@ try {
     echo "Connection failed: " . $e->getMessage();
     exit;
 }
- 
+
 function getTopCustomers($startDate, $endDate)
 {
     global $pdo;
@@ -38,7 +38,7 @@ function getTopCustomers($startDate, $endDate)
             GROUP BY c.id, c.first_name, c.last_name, c.phone
             ORDER BY total_purchase DESC
             LIMIT 5";
-    
+
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$startDate, $endDate]);
 
@@ -46,19 +46,20 @@ function getTopCustomers($startDate, $endDate)
 }
 
 // Function to get orders of a customer within a time period
-function getCustomerOrders($customerId, $startDate, $endDate){
+function getCustomerOrders($customerId, $startDate, $endDate)
+{
     global $pdo;
 
     $sql = "SELECT 
                  o.id,
                 o.order_date,
-                oi.subtotal as total_amount,
+                o.total_amount as total_amount,
                 o.status
             FROM 
                 orders o
                 JOIN order_items oi ON o.id = oi.order_id
             WHERE 
-                o.customer_id = ? AND
+                o.customer_account_id = ? AND
                 o.order_date BETWEEN ? AND ?
             ORDER BY 
                 o.order_date DESC";
@@ -73,21 +74,20 @@ $startDate = $endDate = $errorMsg = "";
 $showResults = false;
 $topCustomers = [];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST"){
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $startDate = $_POST['startDate'];
     $endDate = $_POST['endDate'];
 
-    if(empty($startDate)){
+    if (empty($startDate)) {
         $errorMsg = "Please select a start date.";
     } elseif (empty($endDate)) {
         $errorMsg = "Please select an end date.";
-    } 
-    elseif (strtotime($startDate) > strtotime($endDate)) {
+    } elseif (strtotime($startDate) > strtotime($endDate)) {
         $errorMsg = "Start date cannot be greater than end date.";
     } else {
         $topCustomers = getTopCustomers($startDate, $endDate);
         $showResults = true;
-        foreach ($topCustomers as $key => $customer){
+        foreach ($topCustomers as $key => $customer) {
             $topCustomers[$key]['orders'] = getCustomerOrders($customer['id'], $startDate, $endDate);
         }
     }
@@ -121,8 +121,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     <meta name="theme-color" content="#ffffff">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 
     <!--reset css-->
@@ -135,48 +135,48 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 </head>
 
 <body>
-<div class="Container">
-    <nav class="sidebar">
-        <div class="sidebar__logo">
-            <a href="">
-                <img src="../../assets/logo/circle_white.png" alt="logo">
-                <p>HSH Store</p>
-            </a>
-        </div>
-        <div class="sidebar__option">
-            <div class="itemTab">
-                <a href="overview.php" class="button-option">
-                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                    <span>Overview</span>
+    <div class="Container">
+        <nav class="sidebar">
+            <div class="sidebar__logo">
+                <a href="">
+                    <img src="../../assets/logo/circle_white.png" alt="logo">
+                    <p>HSH Store</p>
                 </a>
             </div>
-            <div class="itemTab">
-                <a href="customer.php" class="button-option">
-                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                    <span>Customer</span>
-                </a>
+            <div class="sidebar__option">
+                <div class="itemTab">
+                    <a href="overview.php" class="button-option">
+                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                        <span>Overview</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="customer.php" class="button-option">
+                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                        <span>Customer</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="product.php" class="button-option">
+                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                        <span>Product</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="order.php" class="button-option">
+                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
+                        <span>Order</span>
+                    </a>
+                </div>
+                <div class="itemTab">
+                    <a href="statistic.php" class="button-option">
+                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                        <span>Statistic</span>
+                    </a>
+                </div>
             </div>
-            <div class="itemTab">
-                <a href="product.php" class="button-option">
-                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                    <span>Product</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="order.php" class="button-option">
-                    <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                    <span>Order</span>
-                </a>
-            </div>
-            <div class="itemTab">
-                <a href="statistic.php" class="button-option">
-                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                    <span>Statistic</span>
-                </a>
-            </div>
-        </div>
-        <div class="sidebar__account">
-            <?php
+            <div class="sidebar__account">
+                <?php
             $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
             $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
             $row = $stmt->fetch_assoc();
@@ -195,39 +195,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                 exit();
             }
             ?>
-        </div>
-    </nav>
-    <div class="content">
-            <div class="container-statistic" style="background-color: #87CEFA">
-                <div class="tab" >
-                    <div class="title" style=" text-align: center; padding-top: 30px " >
+            </div>
+        </nav>
+        <div class="content">
+            <div class="container-statistic">
+                <div class="group-info">
+                    <div class="title">
                         <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
                     </div>
-                    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-                        <div class="date-group" style=" padding: 15px 0 40px 40px;">
+                    <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+                        <div class="date-group">
                             <label for="startDate">From:</label>
                             <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
                                 required>
                             <label for="endDate">To:</label>
                             <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>" required>
-                       
-                        <button class="filter-btn center-filter-btn" type="submit" name="filter">
-                            <i class="fa-solid fa-filter"></i> Filter
-                        </button>
+
+                            <button class="filter-btn center-filter-btn" type="submit" name="filter">
+                                <i class="fa-solid fa-filter"></i> Filter
+                            </button>
                         </div>
                     </form>
-
                     <?php if (!empty($errorMsg)): ?>
                     <div class="error"><?php echo $errorMsg; ?></div>
                     <?php endif; ?>
 
                     <?php if ($showResults): ?>
-                    <h2>Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
+                    <h2 class="heading-date">Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
                         <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
 
                     <?php if (empty($topCustomers)): ?>
                     <p>No statistics data in this time period.</p>
                     <?php else: ?>
+                </div>
+                <div class="table-statis">
                     <table>
                         <thead>
                             <tr>
@@ -241,11 +242,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
-                                    $counter = 1;
-                                    foreach ($topCustomers as $customer): 
-                                        $rowspan = count($customer['orders']) + 1; // +1 for total row
-                                    ?>
+                            <?php
+                    $counter = 1;
+                    foreach ($topCustomers as $customer):
+                        $rowspan = count($customer['orders']) + 1; // +1 for total row
+                        ?>
                             <tr class="customer-header">
                                 <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
                                 <td rowspan="<?php echo $rowspan; ?>">
@@ -264,7 +265,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                                 <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
                                 <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
                                 <td><?php echo htmlspecialchars($order['status']); ?></td>
-                                <td><a href=".sub-page/order-detail.php?id=<?php echo $order['id']; ?>" target="_blank">View
+                                <td><a href="sub-page/order-detail.php?id=<?php echo $order['id']; ?>"
+                                        target="_blank">View
                                         details</a></td>
                             </tr>
                             <?php endforeach; ?>
@@ -280,10 +282,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                     <?php endif; ?>
                     <?php endif; ?>
                 </div>
-
-                <!-- Rest of the content structure remains the same -->
-                
             </div>
+
+            <!-- Rest of the content structure remains the same -->
 
             <!-- Modal section remains the same -->
         </div>
