@@ -983,148 +983,135 @@ select:focus {
 
 /* ----------------------------BẮT ĐẦU CSS HISTORY ORDER---------------------------- */
 
-.searchbox_wrapper {
-    position: relative;
-    top: 3.1vw;
-    left: 25.1vw;
-    width: 13.19444vw;
-    margin: 0 auto;
-}
 
-.searchbox {
+.container_logo {
+    position: absolute;
+    top: 2.78vw;
+    left: 0;
+    display: flex;
     width: 100%;
-    height: 2.5vw;
-    border: none;
-    border-radius: 2.0833vw;
-    background-color: #EBEBEB;
-    padding-left: 2.5vw;
-    padding-right: 2.5vw;
-    box-sizing: border-box;
-    font-size: 1vw;
-}
-
-.searchbox:focus {
-    border: 0.13889vw solid #7ebd78;
-    outline: none;
-}
-
-.search-icon {
-    position: absolute;
-    top: 50%;
-    left: 0.55vw;
-    transform: translateY(-50%);
-    width: 1.73611vw;
-    height: auto;
-    pointer-events: none;
-}
-
-
-.bag_position {
-    display: flex;
-    width: 2.15vw;
-    height: auto;
-    position: absolute;
-    top: 3.81944vw;
-    right: 15.2083vw;
-}
-
-.signin_button {
-    width: 5.8461vw;
-    height: 1.875vw;
-    background-color: #EBEBEB;
-    border-radius: 1.389vw;
-    display: flex;
-
-    align-items: center;
+    height: 3.5vw;
+    background-color: #000000;
     justify-content: center;
-    text-align: center;
-    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
-    padding: auto;
-    color: #5c5c5c;
-    font-size: 0.90278vw;
-    position: absolute;
-    top: 2.9vw;
-    right: 6.25vw;
 }
 
-
-.user_name {
+.logo_position {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 7.5vw;
+    height: auto;
+    object-fit: cover;
+}
+
+.sort-status {
     text-align: right;
-    padding: auto;
-    color: #5c5c5c;
-    font-size: 0.90278vw;
-    position: absolute;
-    top: 3.5vw;
-    right: 5.8vw;
+    font-size: 0.9em;
+    color: #ff0000;
+    margin-bottom: 0.5em;
+    font-style: italic;
 }
 
-.user_position {
-    display: flex;
-    width: 1.8056vw;
-    height: auto;
-    position: absolute;
-    top: 3.9583vw;
-    right: 3.40278vw;
-}
-
-
-.option-mobile_position {
-    display: none;
-    width: 5vw;
-    height: auto;
-    position: absolute;
-    top: 9.24vw;
-    right: 6vw;
-}
-
-.box_top2 {
-    width: 100vw;
-    height: 5.556vw;
-    background-color: #EBEBEB;
-    position: absolute;
-    top: 6.944vw;
-    left: 0vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 1.11vw;
-    color: #000000;
-}
-
-
-
-
-.title {
-    margin-top: 0;
-    position: absolute;
-    top: 15.27778vw;
-    left: 50vw;
-    transform: translateX(-50%);
-    font-size: 2.083333vw;
-    font-weight: 700;
+.status-cancelled {
+    color: rgb(215, 0, 0);
 }
 
 .orderhistory_table {
     text-align: center;
-    width: 89.58333vw;
+    width: 95%;
     position: absolute;
-    top: 18.75vw;
+    top: 12vw;
     left: 50vw;
     transform: translateX(-50%);
+    overflow-x: auto;
+}
+
+.title {
+    font-size: 2vw;
+    font-weight: 700;
+    width: fit-content;
+    height: fit-content;
+    background-color: #000;
+    color: #fff;
+    margin-bottom: 1vw;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
+    padding: 0.5vw;
+    border-radius: 1vw 1vw 1vw 1vw;
+
 }
 
 
-table {
+.orderhistory_table table {
+    table-layout: fixed;
     width: 100%;
     border-collapse: collapse;
+    margin-bottom: 8vw;
 }
 
+
+.orderhistory_table th,
+.orderhistory_table td {
+    cursor: pointer;
+    text-align: center;
+    padding: 0.8vw 1vw;
+    border: 0.07vw solid #cccccc;
+    font-size: 1.3vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: wrap;
+}
+
+/* Chiều rộng cụ thể cho từng cột */
+.orderhistory_table th:nth-child(1),
+.orderhistory_table td:nth-child(1) {
+    width: 3.5%;
+    /* ID */
+}
+
+.orderhistory_table th:nth-child(2),
+.orderhistory_table td:nth-child(2) {
+    width: 15%;
+    /* Recipient's Name */
+}
+
+.orderhistory_table th:nth-child(3),
+.orderhistory_table td:nth-child(3) {
+    width: 10%;
+    /* Order Date */
+}
+
+.orderhistory_table th:nth-child(4),
+.orderhistory_table td:nth-child(4) {
+    width: 10%;
+    /* Delivery Date */
+}
+
+.orderhistory_table th:nth-child(5),
+.orderhistory_table td:nth-child(5) {
+    width: 8.5%;
+    /* Quantity */
+}
+
+.orderhistory_table th:nth-child(6),
+.orderhistory_table td:nth-child(6) {
+    width: 30%;
+    /* Address*/
+}
+
+.orderhistory_table th:nth-child(7),
+.orderhistory_table td:nth-child(7) {
+    width: 12%;
+    /* Total */
+}
+
+.orderhistory_table th:nth-child(8),
+.orderhistory_table td:nth-child(8) {
+    width: 10.5%;
+    /* Status */
+}
+
+
 thead th {
-    background-color: #d9d9d9;
+    background-color: #232323;
+    color: #ffffff;
     font-weight: 700;
     font-size: 1.3889vw;
     padding: 0.486111vw;
@@ -1139,8 +1126,32 @@ tbody td {
     font-size: 1.3889vw;
 }
 
-tbody td:nth-child(5) {
-    text-align: left;
+
+.back_button {
+    width: fit-content;
+    height: fit-content;
+    padding: 0.5vw;
+    font-size: 1.5vw;
+    font-weight: 700;
+    background-color: #FFF;
+    color: #000;
+    border: 0.11vw solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4vw;
+    cursor: pointer;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+
+    position: fixed;
+    bottom: 3vw;
+    left: 2.5vw;
+    z-index: 1000;
+}
+
+.back_button:hover {
+    background-color: #000000;
+    color: #ffffff;
 }
 
 
