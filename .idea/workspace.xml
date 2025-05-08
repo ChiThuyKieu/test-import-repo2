@@ -5,16 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/User/assets/styles/common.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/User/assets/styles/reset.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_07_49_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_07_49__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/common.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/product.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/product.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/home.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/objective.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/objective.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/statistic.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/statistic.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/statistic.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +30,7 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="PhpDebugGeneral" listening_started="true" />
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="C:\xampp\php\php.exe" />
@@ -119,7 +113,9 @@
       <workItem from="1746496561543" duration="361000" />
       <workItem from="1746502544547" duration="18823000" />
       <workItem from="1746618892926" duration="10893000" />
-      <workItem from="1746665802491" duration="7497000" />
+      <workItem from="1746665802491" duration="8865000" />
+      <workItem from="1746677907354" duration="42000" />
+      <workItem from="1746678761873" duration="1585000" />
     </task>
     <servers />
   </component>
