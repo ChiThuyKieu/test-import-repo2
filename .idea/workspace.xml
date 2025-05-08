@@ -5,10 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/User/assets/styles/common.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/User/assets/styles/reset.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_07_49_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_01-May-25_07_49__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/product.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/common.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/product.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/product.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/assets/styles/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/home.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/assets/styles/objective.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/objective.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,8 +27,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="CSS File" />
         <option value="JavaScript File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -52,7 +58,7 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/source/language-foundation/web/basic/html-css-F8/project/project-2&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/xampp/htdocs/sgu-coursework-web/user/assets/styles&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -69,6 +75,9 @@
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles\responsive" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\pages" />
@@ -109,7 +118,8 @@
       <workItem from="1746458206843" duration="3029000" />
       <workItem from="1746496561543" duration="361000" />
       <workItem from="1746502544547" duration="18823000" />
-      <workItem from="1746618892926" duration="6279000" />
+      <workItem from="1746618892926" duration="10893000" />
+      <workItem from="1746665802491" duration="7497000" />
     </task>
     <servers />
   </component>

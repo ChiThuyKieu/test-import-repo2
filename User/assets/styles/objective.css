@@ -58,7 +58,7 @@ body {
     margin: 0 5px;
 }
 
-.menu>li {
+.menu > li {
     display: inline-block;
     position: relative;
     padding-bottom: 12px;
@@ -69,7 +69,7 @@ body {
     color: #000;
 }
 
-.menu>li:hover .sub-menu {
+.menu > li:hover .sub-menu {
     display: block;
 }
 
@@ -100,7 +100,6 @@ body {
 }
 
 /* --------------END notification badge--------------- */
-
 
 
 .searchbox_wrapper {
@@ -243,12 +242,6 @@ body {
     line-height: 1.5;
 
 }
-
-
-
-
-
-
 
 
 .option_bottom {

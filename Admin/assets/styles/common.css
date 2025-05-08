@@ -4,8 +4,6 @@
 
 html {
     font-family: Arial, serif, 'JetBrains Mono';
-    font-display: swap;
-    /* để text hiển thị ngay, không đợi load */
     font-size: 62.5%;
 }
 
