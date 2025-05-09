@@ -198,9 +198,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     </nav>
     <div class="content">
-            <div class="container-statistic" style="background-color: #87CEFA">
+            <div class="container-statistic" >
                 <div class="tab" >
-                    <div class="title" style=" text-align: center; padding-top: 30px " >
+                    <div class="title"  >
                         <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
                     </div>
                     <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
@@ -208,6 +208,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <label for="startDate">From:</label>
                             <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
                                 required>
+                                <span><i class="fa-solid fa-arrow-right"></i></span>
                             <label for="endDate">To:</label>
                             <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>" required>
 

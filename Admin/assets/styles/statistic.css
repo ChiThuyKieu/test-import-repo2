@@ -8,19 +8,43 @@
     color: #fff;
 }
 
+
+
 /* form toolbar */
+.tab {
+    background-color: #f6f6f6;
+    padding-bottom: 12px;
+    margin-left: 12px;
+}
+
 .title {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    padding-top: 20px;
 }
 
 .form {
-    margin-top: 20px;
+    padding-top: 20px;
+    padding-left: 12px;
+}
+
+.form .date-group {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: auto;
+}
+
+.form .date-group label,
+.form .date-group button {
+    padding-left: 10px;
+    font-size: 16px;
 }
 
 .heading-date {
     margin-top: 20px;
+
 }
 
 /* ====== table ======*/
