@@ -69,13 +69,13 @@ if (!empty($id)) {
             <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
         </div>
 
-        <div class="container_logo">
+        <a href="../../index.php" class="container_logo">
             <img class="logo_position" src="../assets/IMG_VID/LOGO/white logo.PNG" alt="Logo">
-        </div>
-            <div class="container_history">
+        </a>
+        <div class="container_history">
             <div class="orderhistory_table">
                 <div class="title">ORDER HISTORY</div>
-                <div class="sort-status" id="sortStatus">CLICK ON A COLUMN HEADER TO SORT</div> <!-- Ghi chú trạng thái sắp xếp -->
+                <div class="sort-status" id="sortStatus">CLICK ON A COLUMN HEADER TO SORT</div>
                 <table>
                     <thead>
                         <tr>
@@ -94,9 +94,9 @@ if (!empty($id)) {
                             <?php while ($row = $result->fetch_assoc()): 
                                 $deliveryDate = ($row['status'] === 'Delivered') 
                                     ? htmlspecialchars(date('Y-m-d', strtotime($row['order_date'] . ' + 10 days'))) 
-                                    : ''; 
+                                    : 'Soon'; 
                             ?>
-                            <tr>
+                            <tr onclick="window.location.href='order_detail.php?order_id=<?= $row['id'] ?>'">
                                 <td><?= htmlspecialchars($row['id']) ?></td>
                                 <td><?= htmlspecialchars($row['name']) ?></td>
                                 <td><?= htmlspecialchars($row['order_date']) ?></td>
@@ -104,7 +104,9 @@ if (!empty($id)) {
                                 <td><?= htmlspecialchars($row['total_quantity']) ?></td>
                                 <td><?= htmlspecialchars($row['shipping_address']) ?></td>
                                 <td>$<?= htmlspecialchars($row['total_amount']) ?></td>
-                                <td class="<?= $row['status'] === 'Cancelled' ? 'status-cancelled' : '' ?>"> <?= htmlspecialchars($row['status']) ?> </td>
+                                <td class="<?= $row['status'] === 'Cancelled' ? 'status-cancelled' : '' ?>">
+                                    <?= htmlspecialchars($row['status']) ?>
+                                </td>
                             </tr>
                             <?php endwhile; ?>
                         <?php else: ?>
@@ -166,6 +168,60 @@ if (!empty($id)) {
         const columnNames = ["ID", "RECIPIENT'S NAME", "ORDER DATE", "DELIVERY DATE", "QUANTITY", "ADDRESS", "TOTAL", "STATUS"];
         sortStatus.innerText = `Sorted by ${columnNames[columnIndex]} (${sortOrder === "asc" ? "INCREASE" : "DECREASE"})`;
     }
+ 
+    function sortTable(columnIndex) {
+        const table = document.querySelector(".orderhistory_table table");
+        const tbody = table.querySelector("tbody");
+        const rows = Array.from(tbody.rows);
+        const isNumericColumn = !isNaN(rows[0].cells[columnIndex].innerText.trim());
+
+        const currentSortOrder = table.getAttribute("data-sort-order");
+        const currentSortedColumn = table.getAttribute("data-sorted-column");
+
+        let sortOrder = "asc";
+        if (currentSortedColumn == columnIndex && currentSortOrder === "asc") {
+            sortOrder = "desc";
+        }
+
+        rows.sort((rowA, rowB) => {
+            const cellA = rowA.cells[columnIndex].innerText.trim();
+            const cellB = rowB.cells[columnIndex].innerText.trim();
+
+            if (isNumericColumn) {
+                return sortOrder === "asc"
+                    ? parseFloat(cellA) - parseFloat(cellB)
+                    : parseFloat(cellB) - parseFloat(cellA);
+            } else {
+                return sortOrder === "asc"
+                    ? cellA.localeCompare(cellB)
+                    : cellB.localeCompare(cellA);
+            }
+        });
+
+        table.setAttribute("data-sorted-column", columnIndex);
+        table.setAttribute("data-sort-order", sortOrder);
+        rows.forEach(row => tbody.appendChild(row));
+
+        const sortStatus = document.getElementById("sortStatus");
+        const columnNames = ["ID", "RECIPIENT'S NAME", "ORDER DATE", "DELIVERY DATE", "QUANTITY", "ADDRESS", "TOTAL", "STATUS"];
+        sortStatus.innerText = `Sorted by ${columnNames[columnIndex]} (${sortOrder === "asc" ? "INCREASE" : "DECREASE"})`;
+
+        // Lưu trạng thái sắp xếp vào LocalStorage
+        localStorage.setItem("sortedColumn", columnIndex);
+        localStorage.setItem("sortOrder", sortOrder);
+    }
+    window.onload = function () {
+        const sortedColumn = localStorage.getItem("sortedColumn");
+        const sortOrder = localStorage.getItem("sortOrder");
+
+        if (sortedColumn !== null && sortOrder !== null) {
+            sortTable(parseInt(sortedColumn));
+            const table = document.querySelector(".orderhistory_table table");
+            table.setAttribute("data-sort-order", sortOrder);
+            table.setAttribute("data-sorted-column", sortedColumn);
+        }
+    };
     </script>
+
 
 </html>

@@ -1253,6 +1253,79 @@ tbody td {
 
 /* ----------------------------KẾT THÚC CSS VERIFICATION---------------------------- */
 
+/* ----------------------------BẮT ĐẦU CSS ORDER DETAIL---------------------------- */
+
+.container_detail {
+    width: 90%;
+    margin: 10vw auto 8vw auto;
+}
+
+.info_and_products {
+    display: flex;
+    justify-content: space-between;
+    gap: 2vw;
+}
+
+/* Phần bên trái (Order Information và Recipient Information) */
+.info_section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+    font-size: 1.5vw;
+}
+
+/* Phần bên phải (Danh sách sản phẩm) */
+.product_list {
+    flex: 1;
+    font-size: 1.5vw;
+    /* Chiếm 50% không gian */
+    padding: 0.5vw 3vw;
+    border: 1px solid #ccc;
+    border-radius: 2vw;
+    background-color: #f9f9f9;
+}
+
+/* Định dạng sản phẩm */
+.product_item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1em;
+}
+
+.product_item img {
+    width: 10vw;
+    height: 10vw;
+    margin-right: 1em;
+    border: 0.1vw solid #000000;
+    object-fit: cover;
+}
+
+.product_details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    /* Khoảng cách giữa các dòng */
+}
+
+.product_details p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Định dạng Order Information và Recipient Information */
+.order_info,
+.recipient_info {
+    padding: 0.5vw 3vw;
+    border: 0.15vw solid #000000;
+    border-radius: 0.5vw;
+    background-color: #f9f9f9;
+    box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.3);
+
+}
+
+/* ----------------------------KẾT THÚC CSS ORDER DETAIL---------------------------- */
+
 
 
 .option_bottom {
