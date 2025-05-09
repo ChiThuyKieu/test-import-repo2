@@ -20,7 +20,10 @@
 .title {
     display: flex;
     justify-content: center;
-    padding-top: 20px;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+
 }
 
 .form {
@@ -36,8 +39,7 @@
     padding: auto;
 }
 
-.form .date-group label,
-.form .date-group button {
+.form .date-group label {
     padding-left: 10px;
     font-size: 16px;
 }

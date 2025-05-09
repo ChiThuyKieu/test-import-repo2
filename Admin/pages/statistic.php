@@ -198,10 +198,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     </nav>
     <div class="content">
+         <div class="toolbar">
+            <h1>Statistics</h1>
+            </div>
             <div class="container-statistic" >
                 <div class="tab" >
                     <div class="title"  >
-                        <h1>Statistics of 5 customers with the highest purchase volume in the selected period</h1><br>
+                        <h5>5 customers with the highest purchase volume in the selected period</h5>
                     </div>
                     <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
                         <div class="date-group">
@@ -229,6 +232,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <p>No statistics data in this time period.</p>
                     <?php else: ?>
                 </div>
+            
                 <div class="table-statis">
                     <table>
                         <thead>
