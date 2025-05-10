@@ -39,49 +39,71 @@ if (!empty($customer_account_id)) {
     }
 }
 
-// XỬ LÝ THÊM WALLET MỚI
-if (isset($_POST['add_wallet'])) {
+// XỬ LÝ THÊM CARD MỚI
+if (isset($_POST['add_card'])) {
     $type_name = trim($_POST['type_name']);
     $number = trim($_POST['number']);
+    $expiration_date = trim($_POST['expiration_date']);
+    $cvv = trim($_POST['cvv']);
     $balance = floatval($_POST['balance']);
     $customer_account_id = $_SESSION['id'];
 
-    // Kiểm tra số điện thoại hợp lệ
-    if (!preg_match('/^(0[3|5|7|8|9])[0-9]{8}$/', $number)) {
-        echo json_encode(['status' => 'error', 'message' => 'Invalid phone number. Please enter a valid 10-digit phone number.']);
+    // Kiểm tra thẻ đã tồn tại
+    $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_account_id = ? AND type_name = ? AND number = ?");
+    $stmt->bind_param("iss", $customer_account_id, $type_name, $number);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        echo json_encode(['status' => 'error', 'message' => 'The card already exists.']);
         exit;
     }
 
-    // Kiểm tra các trường khác
-    if (!empty($type_name) && !empty($number) && $balance >= 0) {
-        // Kiểm tra ví đã tồn tại
-        $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_account_id = ? AND type_name = ? AND number = ?");
-        $stmt->bind_param("iss", $customer_account_id, $type_name, $number);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    // Kiểm tra định dạng ngày/tháng
+    if (preg_match('/^(0[1-9]|1[0-2])\/(\d{2})$/', $expiration_date)) {
+        list($month, $year) = explode('/', $expiration_date);
 
-        if ($result->num_rows > 0) {
-            echo json_encode(['status' => 'error', 'message' => 'The wallet already exists.']);
+        // Chuyển đổi năm thành định dạng đầy đủ (20YY)
+        $currentYear = intval(date('y')); // Lấy 2 chữ số cuối của năm hiện tại
+        $currentMonth = intval(date('m')); // Lấy tháng hiện tại
+        $year = intval($year);
+
+        if ($year < $currentYear || ($year === $currentYear && intval($month) < $currentMonth)) {
+            echo json_encode(['status' => 'error', 'message' => 'Expiration date must be in the future.']);
             exit;
         }
-
-        // Thêm ví vào cơ sở dữ liệu
-        $stmt = $conn->prepare("INSERT INTO payments (customer_account_id, type, type_name, number, balance) VALUES (?, 'wallet', ?, ?, ?)");
-        $stmt->bind_param("issd", $customer_account_id, $type_name, $number, $balance);
-        $stmt->execute();
-
-        // Lưu URL hiện tại vào session
-        $_SESSION['return_to'] = $_SERVER['HTTP_REFERER'] ?? $_SERVER['REQUEST_URI'];
-
-        // Chuyển hướng sang trang xác thực
-        echo json_encode(['status' => 'success', 'redirect' => 'verification.php']);
-        exit;
     } else {
-        echo json_encode(['status' => 'error', 'message' => 'Please fill in all wallet details.']);
+        echo json_encode(['status' => 'error', 'message' => 'Invalid date format. Please use MM/YY.']);
+        exit;
+    }
+
+    // Kiểm tra CVV
+    if (!preg_match('/^\d{3}$/', $cvv)) {
+        echo json_encode(['status' => 'error', 'message' => 'CVV must be exactly 3 digits.']);
+        exit;
+    }
+
+    // Thêm thẻ vào cơ sở dữ liệu
+    if (!empty($type_name) && !empty($number) && !empty($expiration_date) && !empty($cvv) && $balance >= 0) {
+        if (preg_match('/^\d{16}$/', $number)) {
+            $stmt = $conn->prepare("INSERT INTO payments (customer_account_id, type, type_name, number, expiration_date, cvv, balance) VALUES (?, 'card', ?, ?, ?, ?, ?)");
+            $stmt->bind_param("issssd", $customer_account_id, $type_name, $number, $expiration_date, $cvv, $balance);
+            $stmt->execute();
+
+            // Lưu đường dẫn hiện tại vào session
+            $_SESSION['return_to'] = $_SERVER['HTTP_REFERER'] ?? $_SERVER['REQUEST_URI'];
+
+            // Chuyển hướng sang trang xác thực
+            echo json_encode(['status' => 'success', 'redirect' => 'verification.php']);
+            exit;
+        } else {
+            echo json_encode(['status' => 'error', 'message' => 'The card number must be exactly 16 digits.']);
+        }
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Please fill in all card details.']);
     }
     exit;
 }
-
 // XOÁ THẺ
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     $cardId = intval($_POST['id']);
@@ -94,9 +116,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     } else {
         echo 'error';
     }
-    exit;
+    exit; // Đảm bảo không có nội dung nào khác được gửi sau phản hồi
 }
-
 
 ?>
 
@@ -106,8 +127,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="userpage.css">
-    <link rel="stylesheet" href="userpage_reponsive.css">
+    <link rel="stylesheet" href="../assets/styles/userpage.css">
+    <link rel="stylesheet" href="../assets/styles/userpage_reponsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +177,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     <div class="menu">
         <a href="../../index.php">
             <div class="logo">
-                <img src="../assets/IMG_VID/LOGO/CIRCLE LOGO.PNG" alt="">
+                <img src="../assets/IMG_VID/LOGO/CIRCLE%20LOGO.PNG" alt="">
                 <p>HSH STORE</p>
             </div>
         </a>
@@ -177,18 +198,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
     <div class="payment">
         <div class="methods_container">
             <form class="methods_table" method="POST">
-                <button type="submit" name="cards">CARDS</button>
-                <button type="submit" name="wallets"
+                <button type="submit" name="cards"
                         style="background: linear-gradient(to right, #a48d49, #cdb15d, #ddc06e, #d2a938);color: white">
-                    E-WALLETS
+                    CARDS
                 </button>
+                <button type="submit" name="wallets">E-WALLETS</button>
                 <button type="submit" name="accounts">BANK ACCOUNTS</button>
             </form>
         </div>
 
         <?php
-        if (isset($_POST['cards'])) {
-            echo "<script>window.location.href = 'payment(cards).php';</script>";
+        if (isset($_POST['wallets'])) {
+            echo "<script>window.location.href = 'payment(wallets).php';</script>";
         } elseif (isset($_POST['accounts'])) {
             // Hiển thị Bank Accounts
             echo "<script>window.location.href = 'payment(accounts).php';</script>";
@@ -201,7 +222,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             <div class="cards" id="cards-section">
                 <?php if ($dem != 0): ?>
                     <?php foreach ($_SESSION['payment_methods'] as $index => $method): ?>
-                        <?php if ($method['type'] === 'wallet'): ?>
+                        <?php if ($method['type'] === 'card'): ?>
                             <div class="each_card selectable-card" data-card='<?= json_encode($method) ?>'>
                                 <div class="infor_card">
                                     <p>CURRENT BALANCE</p>
@@ -211,8 +232,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                                 </div>
                                 <div class="logo_method">
                                     <img src="../assets/IMG_VID/icon/<?= strtolower($method['type_name']) ?>_logo.png"
-                                         alt="icon">
-                                    <!-- <p><?= $method['expiration_date'] ?></p> -->
+                                         alt="">
+                                    <p><?= $method['expiration_date'] ?></p>
                                 </div>
                             </div>
                             <button style="border: none" class="delete-card-btn" data-id="<?= $method['id'] ?>"><i
@@ -222,7 +243,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                     <?php endforeach; ?>
                 <?php endif; ?>
 
-                <?php if ($wallet < 3): ?>
+                <?php if ($card < 3): ?>
                     <div class="each_card add">
                         <i class="fa-solid fa-circle-plus custom-add" style="font-size: 32px; color: #007bff;"></i>
                     </div>
@@ -231,42 +252,49 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
             <!-- Thông tin chi tiết thẻ -->
             <div class="infor" id="infoView">
-                <p>USING WALLET:</p>
+                <p>USING CARD:</p>
                 <img id="card-logo" src="" alt="">
-                <p>PHONE NUMBER:</p>
+                <p>CARD NUMBER: </p>
                 <input type="text" class="text_box" id="card-number" readonly>
-                <p>NAME:</p>
+                <p>NAME: </p>
                 <input type="text" class="text_box" id="card-name" readonly>
-                <!-- <p>EXPIRATION DATE: </p>
+                <p>EXPIRATION DATE: </p>
                 <input type="text" class="text_box" id="card-exp" readonly>
                 <p>CVV: </p>
-                <input type="text" class="text_box" id="card-cvv" readonly> -->
+                <input type="text" class="text_box" id="card-cvv" readonly>
             </div>
 
             <!-- Form thêm thẻ -->
             <form method="POST" action="" id="addCardForm" class="infor" style="display: none; margin-right: 10%;">
                 <div id="messageBox" style="display: none; margin-bottom: 10px;"></div> <!-- Thông báo lỗi -->
-                <p>USING WALLET:</p>
+                <p>TYPE NAME:</p>
                 <select name="type_name" class="text_box" style="box-shadow:none" required>
-                    <option value="">-- Choose Wallet Type --</option>
-                    <option value="MOMO">MOMO</option>
-                    <option value="VNPAY">VNPAY</option>
+                    <option value="">-- Choose Card Type --</option>
+                    <option value="VISA">VISA</option>
+                    <option value="MASTERCARD">MASTERCARD</option>
+                    <option value="NAPAS">NAPAS</option>
                 </select>
 
-                <p>PHONE NUMBER:</p>
-                <input type="text" name="number" class="text_box" required placeholder="Enter phone number">
+                <p>CARD NUMBER:</p>
+                <input type="text" name="number" class="text_box" required>
+
+                <p>EXPIRATION DATE:</p>
+                <input type="text" name="expiration_date" class="text_box" required placeholder="MM/YY" maxlength="5">
+
+                <p>CVV:</p>
+                <input type="text" name="cvv" class="text_box" required>
 
                 <p>BALANCE:</p>
                 <input type="number" name="balance" class="text_box" step="0.01" required>
 
-                <input type="hidden" name="add_wallet" value="1">
+                <input type="hidden" name="add_card" value="1">
 
                 <div class="button-row">
-                    <button type="submit" class="add_button">Add Wallet</button>
+                    <button type="submit" class="add_button">Add Card</button>
                     <button type="button" id="cancelAdd" class="add_button cancel">Cancel</button>
                 </div>
             </form>
-
+            <div id="messageBox" style="display: none;"></div>
         </div>
 
         <script>
@@ -282,11 +310,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                     cardLogo.src = "../assets/IMG_VID/icon/" + data.type_name.toLowerCase() + "_logo.png";
                     document.getElementById('card-number').value = data.number;
                     document.getElementById('card-name').value = "<?= $_SESSION['first_name'] ?> <?= $_SESSION['last_name'] ?>";
+                    document.getElementById('card-exp').value = data.expiration_date;
+                    document.getElementById('card-cvv').value = data.cvv;
                 } else {
-                    // Hiển thị hình ảnh mặc định khi không có ví
+                    // Hiển thị hình ảnh mặc định khi không có thẻ
                     cardLogo.src = "../assets/IMG_VID/icon/card_no_information.png";
                     document.getElementById('card-number').value = "";
                     document.getElementById('card-name').value = "";
+                    document.getElementById('card-exp').value = "";
+                    document.getElementById('card-cvv').value = "";
                 }
             }
 
@@ -302,7 +334,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             });
 
             if (cardElements.length === 0) {
-                updateCardInfo(null); // Không có ví nào, hiển thị hình mặc định
+                updateCardInfo(null); // Không có thẻ nào, hiển thị hình mặc định
             }
 
             const addBtn = document.querySelector('.custom-add');
@@ -324,9 +356,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             document.querySelectorAll('.delete-card-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
                     const cardId = this.dataset.id;
-                    if (!confirm("Bạn có chắc muốn xóa thẻ này?")) return;
+                    if (!confirm("Are you sure you want to delete this card?")) return;
 
-                    fetch('payment(wallets).php', {
+                    fetch('payment(cards).php', {
                         method: 'POST',
                         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
                         body: 'id=' + encodeURIComponent(cardId)
@@ -348,12 +380,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                                 // alert('Thẻ đã được xóa thành công!');
                                 location.reload(); // Reload lại trang sau khi thông báo
                             } else {
-                                alert('Xóa thất bại');
+                                alert('Failed to delete the card.');
                             }
                         })
                         .catch(err => {
-                            console.error('Lỗi khi xóa thẻ:', err);
-                            alert('Đã xảy ra lỗi. Vui lòng thử lại.');
+                            console.error('Error while deleting the card:', err);
+                            alert('An error occurred. Please try again.');
                         });
                 });
             });
@@ -363,7 +395,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
                 const formData = new FormData(this);
 
-                fetch('payment(wallets).php', {
+                fetch('payment(cards).php', {
                     method: 'POST',
                     body: formData
                 })
@@ -383,6 +415,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                     .catch(error => {
                         console.error('Lỗi:', error);
                     });
+            });
+
+            // Hàm kiểm tra ngày hợp lệ
+            function checkDate(day, month, year) {
+                const date = new Date(year, month - 1, day);
+                return date.getMonth() + 1 === month && date.getDate() === day;
+            }
+
+            document.querySelector('input[name="expiration_date"]').addEventListener('input', function (e) {
+                const value = this.value.replace(/\D/g, ''); // Loại bỏ ký tự không phải số
+                if (value.length >= 2) {
+                    this.value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                } else {
+                    this.value = value;
+                }
+            });
+
+            document.addEventListener("DOMContentLoaded", function () {
+                const expirationInput = document.querySelector('input[name="expiration_date"]');
+
+                if (expirationInput) {
+                    expirationInput.addEventListener("input", function () {
+                        let value = this.value.replace(/\D/g, ""); // Loại bỏ ký tự không phải số
+                        if (value.length >= 2) {
+                            this.value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                        } else {
+                            this.value = value;
+                        }
+                    });
+                }
             });
         </script>
 

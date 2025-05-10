@@ -1,4 +1,4 @@
-<?php include_once('../config.php');?>
+<?php include_once('../config.php'); ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -110,7 +110,7 @@
             <img class="user_position" src="../assets/IMG_VID/icon/user.png" alt="user_img">
         </a> <?php
     } else { ?>
-        <a href="../userpage/userpage.php">
+        <a href="../pages/userpage.php">
             <p class="user_name"><?= $_SESSION['username'] ?></p>
             <?php
             if ($_SESSION['image_url'] == NULL || $_SESSION['image_url'] == "") {

@@ -231,8 +231,8 @@ if (isset($_POST['save_address'])) {
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="userpage.css">
-    <link rel="stylesheet" href="userpage_reponsive.css">
+    <link rel="stylesheet" href="../assets/styles/userpage.css">
+    <link rel="stylesheet" href="../assets/styles/userpage_reponsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,7 +281,7 @@ if (isset($_POST['save_address'])) {
     <div class="menu">
         <a href="../../index.php">
             <div class="logo">
-                <img src="../assets/IMG_VID/LOGO/CIRCLE LOGO.PNG" alt="">
+                <img src="../assets/IMG_VID/LOGO/CIRCLE%20LOGO.PNG" alt="">
                 <p>HSH STORE</p>
             </div>
         </a>

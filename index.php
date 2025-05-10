@@ -113,7 +113,7 @@ $id = $_SESSION['id'] ?? NULL;
                         WHERE customer_accounts.id =' . $id);
                 $result = $customer->fetch_assoc();
                 echo '
-                            <a href="user/userpage/userpage.php">
+                            <a href="user/pages/userpage.php">
                             <p class="user_name">' . $result['last_name'] . ' ' . $result['first_name'] . '</p>';
 
                 if ($result['image_url'] == NULL || $result['image_url'] == "") {
@@ -194,7 +194,7 @@ $id = $_SESSION['id'] ?? NULL;
 
             <label for="max-price-search"></label>
             <input type="number" name="max-price-search" id="max-price-search" class="form-control"
-                   placeholder="Max price search">
+                   placeholder="Max price search" min="0">
 
             <button type="submit" name="search-submit" class="btn btn-primary">Search</button>
         </form>

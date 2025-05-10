@@ -348,7 +348,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
     <a href="../bag_page/bag(user).html"><img class="bag_position" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag"></a>
     <?php if (!empty($id)): ?>
-        <a href="../userpage/userpage.php">
+        <a href="userpage.php">
             <p class="user_name"><?= htmlspecialchars($username) ?></p>
             <img class="user_position" style="border-radius: 50%; border: 0.17vw solid#6b6b6b;"
                  src="<?= htmlspecialchars($image_url) ?>" alt="user_img">

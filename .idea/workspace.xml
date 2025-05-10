@@ -4,13 +4,44 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
+    <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="merge &quot;HO&quot; and &quot;SANG&quot;">
+      <change afterPath="$PROJECT_DIR$/User/assets/styles/product-detail.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/User/pages/order-history/order-history.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/User/pages/order_detail.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/User/pages/orderhistory.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sgu-coursework-web.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sgu-coursework-web.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/assets/script/product.js" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/script/product.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/includes/admin-check.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/includes/admin-check.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/includes/connect.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/includes/connect.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/assets/styles/all-shoes.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/all-shoes.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/orderhistory_page/orderhistory.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/orderhistory_page/orderhistory.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/User/pages/bag.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/bag.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/pages/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/detail-product.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/User/pages/pay.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/pay.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746842694.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/customer_images/profile_1746842694.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/userpage/order_detail.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/userpage/orderhistory.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377cb4e0_NIKE+FREE+2025.avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377ccc1a_NIKE+FREE+2025 (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377cdd2d_NIKE+FREE+2025 (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377ced63_NIKE+FREE+2025 (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377cfd27_NIKE+FREE+2025 (4).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377d0dcb_NIKE+FREE+2025 (5).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/681f0377d1df9_NIKE+FREE+2025 (6).avif" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/logout.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/logout.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/order-history/order-history.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/order-history/order-history.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/order-history/order-history.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/order-history/order-history_reponsive.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/order-history/order-history_reponsive.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/payment(accounts).php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/payment(accounts).php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/payment(cards).php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/payment(cards).php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/payment(wallets).php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/payment(wallets).php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/setting.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/setting.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/userpage.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/userpage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/userpage.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/userpage.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/userpage_reponsive.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/userpage_reponsive.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/user/userpage/verification.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/verification.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +68,9 @@
   </component>
   <component name="PhpDebugGeneral" listening_started="true" />
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="C:\xampp\php\php.exe" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -76,10 +110,10 @@
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\xampp\htdocs\sgu-coursework-web\assets\customer_images" />
-      <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles\responsive" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\pages" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
+      <recent name="C:\xampp\htdocs\sgu-coursework-web\assets\customer_images" />
+      <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles\responsive" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets" />
     </key>
   </component>
@@ -122,8 +156,17 @@
       <workItem from="1746697954097" duration="2553000" />
       <workItem from="1746765061267" duration="3124000" />
       <workItem from="1746853073030" duration="12442000" />
-      <workItem from="1746870556727" duration="5628000" />
+      <workItem from="1746870556727" duration="21999000" />
     </task>
+    <task id="LOCAL-00001" summary="merge &quot;HO&quot; and &quot;SANG&quot;">
+      <option name="closed" value="true" />
+      <created>1746876400512</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1746876400512</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -139,5 +182,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="merge &quot;HO&quot; and &quot;SANG&quot;" />
+    <option name="LAST_COMMIT_MESSAGE" value="merge &quot;HO&quot; and &quot;SANG&quot;" />
   </component>
 </project>

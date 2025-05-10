@@ -12,8 +12,6 @@ body a {
     height: 2.78vw;
     background-color: #EBEBEB;
     position: absolute;
-    top: 0vw;
-    left: 0vw;
     display: flex;
     align-items: center;
     /* Căn giữa theo trục dọc */
@@ -63,7 +61,7 @@ body a {
     margin: 0 5px;
 }
 
-.menu>li {
+.menu > li {
     display: inline-block;
     position: relative;
     padding-bottom: 12px;
@@ -74,7 +72,7 @@ body a {
     color: #000;
 }
 
-.menu>li:hover .sub-menu {
+.menu > li:hover .sub-menu {
     display: block;
 }
 
@@ -105,7 +103,6 @@ body a {
 }
 
 /* --------------END notification badge--------------- */
-
 
 
 .searchbox_wrapper {
@@ -162,8 +159,7 @@ body a {
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
-    padding: auto;
+    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0 #cdcdcd;
     color: #5c5c5c;
     font-size: 0.90278vw;
     position: absolute;
@@ -176,7 +172,6 @@ body a {
     align-items: center;
     justify-content: center;
     text-align: right;
-    padding: auto;
     color: #5c5c5c;
     font-size: 0.90278vw;
     position: absolute;
@@ -213,7 +208,6 @@ body a {
     /* Thay đổi từ absolute sang relative */
     margin-top: 15.27778vw;
     /* Thay thế cho top */
-    left: 0vw;
     font-size: 1.736111vw;
     font-weight: 700;
 }
@@ -226,7 +220,6 @@ body a {
     /* Giữ nguyên absolute */
     top: 100%;
     /* Đặt ngay dưới container */
-    left: 0vw;
 }
 
 .container p {
@@ -251,7 +244,6 @@ body a {
     font-size: 2.013889vw;
     font-weight: 300;
     position: sticky;
-    top: 0%;
 }
 
 .brand_list_box {
@@ -411,16 +403,12 @@ body a {
 }
 
 
-
-
-
 .option_bottom {
     width: 100vw;
     height: 14.23611vw;
     background-color: #EBEBEB;
     position: absolute;
     top: 147.5vw;
-    left: 0vw;
 }
 
 .text_bottom {
@@ -473,7 +461,6 @@ body a {
     font-size: 1.180556vw;
     position: absolute;
     top: 161.73611vw;
-    left: 0vw;
     color: #FFF;
 }
 
