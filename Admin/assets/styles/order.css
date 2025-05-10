@@ -60,15 +60,20 @@
     text-align: center;
 }
 
+
+
 .list-order th,
 .list-order td {
     padding: 8px;
-    text-align: left;
+    text-align: center;
     border-bottom: 1px solid #ddd;
 }
 
 .list-order th {
     background-color: #f6f6f6;
+    font-weight: bold;
+
+
 }
 
 .list-order tr:hover {
@@ -84,7 +89,7 @@
     position: relative;
     overflow: hidden;
     box-shadow: 2px 2px 4px #d1d1d1,
-    -2px -2px 4px #f9f9f9;
+        -2px -2px 4px #f9f9f9;
 }
 
 .list-order button:hover {

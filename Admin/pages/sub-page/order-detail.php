@@ -64,7 +64,7 @@ function getOrderItems($orderId)
     o.total_amount as subtotal,
     p.name,
     p.brand,
-    CONCAT('../../assets/shoes-img/', pi.image_url) AS image_url
+    CONCAT('../../../assets/shoes-img/', pi.image_url) AS image_url
 FROM 
     order_items oi
 JOIN 

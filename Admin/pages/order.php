@@ -35,7 +35,7 @@ include '../includes/admin-check.php'
     <link rel="stylesheet" href="../../assets/fonts/stylesheet.css">
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
-    <link rel="stylesheet" href="../assets/styles/order.css">
+    <link rel="stylesheet" href="../assets/styles/order.css ">
 </head>
 
 <body>
@@ -193,7 +193,7 @@ include '../includes/admin-check.php'
                          <th>Order Date</th>
                          <th>Shipping Address</th>
                          <th>Total</th>
-                         <th>Status</th>
+                         <th>Edit</th>
                      </tr>';
              while ($row = $result->fetch_assoc()) {
                  if (empty($row['name'])) {
@@ -233,7 +233,6 @@ include '../includes/admin-check.php'
                  ';
              }
              echo '</table>';
-             // Đóng kết nối
              
              // cập nhật trạng thái order
              if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
