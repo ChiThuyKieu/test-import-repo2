@@ -1347,6 +1347,44 @@ tbody td {
 
 }
 
+.cancel_button {
+    position: fixed;
+    bottom: 3vw;
+    right: 5.5vw;
+    background-color: #000000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.5vw;
+    font-size: 1.3vw;
+    font-weight: 700;
+    border: 0.11vw solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4vw;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cancel_button:hover {
+    background-color: #ca1f1f;
+    border: 0.11vw solid #ca1f1f;
+}
+
+.success_message {
+    color: green;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.error_message {
+    color: red;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
 /* ----------------------------KẾT THÚC CSS ORDER DETAIL---------------------------- */
 
 /* ----------------------------BẮT ĐẦU CSS SUCCESSFUL---------------------------- */

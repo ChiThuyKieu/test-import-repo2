@@ -11,6 +11,61 @@ include_once("../config.php");
 // Lấy ID đơn hàng từ URL
 $order_id = isset($_GET['order_id']) ? intval($_GET['order_id']) : 0;
 
+// Xử lý hủy đơn hàng
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_order'])) {
+    // Kiểm tra trạng thái đơn hàng
+    $order_query = $conn->prepare("SELECT status FROM orders WHERE id = ?");
+    $order_query->bind_param("i", $order_id);
+    $order_query->execute();
+    $order_result = $order_query->get_result();
+    $order = $order_result->fetch_assoc();
+
+    if ($order && in_array(strtolower($order['status']), ['pending', 'processing'])) {
+        // Lấy danh sách sản phẩm trong đơn hàng
+        $items_query = $conn->prepare("
+            SELECT product_id, quantity 
+            FROM order_items 
+            WHERE order_id = ?
+        ");
+        $items_query->bind_param("i", $order_id);
+        $items_query->execute();
+        $items_result = $items_query->get_result();
+
+        // Cộng lại số lượng sản phẩm vào kho
+        while ($item = $items_result->fetch_assoc()) {
+            $product_id = $item['product_id'];
+            $quantity = $item['quantity'];
+
+            $update_query = $conn->prepare("
+                UPDATE products 
+                SET quantity_received = quantity_received + ? 
+                WHERE id = ?
+            ");
+            $update_query->bind_param("ii", $quantity, $product_id);
+            $update_query->execute();
+        }
+
+        // Xóa đơn hàng khỏi bảng orders
+        $delete_order_query = $conn->prepare("DELETE FROM orders WHERE id = ?");
+        $delete_order_query->bind_param("i", $order_id);
+        $delete_order_query->execute();
+
+        // Xóa các sản phẩm liên quan khỏi bảng order_items
+        $delete_items_query = $conn->prepare("DELETE FROM order_items WHERE order_id = ?");
+        $delete_items_query->bind_param("i", $order_id);
+        $delete_items_query->execute();
+
+        // Chuyển hướng về trang trước với thông báo
+        $_SESSION['cancel_success'] = "Order has been cancelled successfully.";
+        header("Location: $return_to");
+        exit;
+    } else {
+        $_SESSION['cancel_error'] = "Order cannot be cancelled.";
+        header("Location: order_detail.php?order_id=$order_id");
+        exit;
+    }
+}
+
 // Truy vấn thông tin đơn hàng
 $order_query = $conn->prepare("
     SELECT 
@@ -81,6 +136,14 @@ $items_result = $items_query->get_result();
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
+    <script>
+        function confirmCancel() {
+            const confirmation = confirm("Are you sure you want to cancel this order?");
+            if (confirmation) {
+                document.getElementById("cancelOrderForm").submit();
+            }
+        }
+    </script>
 </head>
 
 <body>
@@ -133,6 +196,22 @@ $items_result = $items_query->get_result();
             </div>
         </div>
         </div>
+            <?php if (isset($_SESSION['cancel_success'])): ?>
+                <div class="success_message"><?= htmlspecialchars($_SESSION['cancel_success']) ?></div>
+                <?php unset($_SESSION['cancel_success']); ?>
+            <?php endif; ?>
+
+            <?php if (isset($_SESSION['cancel_error'])): ?>
+                <div class="error_message"><?= htmlspecialchars($_SESSION['cancel_error']) ?></div>
+                <?php unset($_SESSION['cancel_error']); ?>
+            <?php endif; ?>
+
+            <?php if (in_array(strtolower($order['status']), ['pending', 'processing'])): ?>
+                <form method="POST" id="cancelOrderForm">
+                    <input type="hidden" name="cancel_order" value="1">
+                    <button type="button" class="cancel_button" onclick="confirmCancel()">CANCEL ORDER</button>
+                </form>
+            <?php endif; ?>
             <a href="<?= htmlspecialchars($return_to) ?>">
                 <div class="back_button">BACK TO MENU</div>
             </a>
