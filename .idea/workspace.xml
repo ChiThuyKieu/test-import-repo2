@@ -6,6 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/pages/bag.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/bag.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/pages/pay.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/pay.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746842694.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/customer_images/profile_1746842694.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -72,11 +76,11 @@
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\xampp\htdocs\sgu-coursework-web\assets\customer_images" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles\responsive" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\pages" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets" />
-      <recent name="C:\xampp\htdocs\sgu-coursework-web\assets" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -116,6 +120,9 @@
       <workItem from="1746677907354" duration="42000" />
       <workItem from="1746678761873" duration="2302000" />
       <workItem from="1746697954097" duration="2553000" />
+      <workItem from="1746765061267" duration="3124000" />
+      <workItem from="1746853073030" duration="12442000" />
+      <workItem from="1746870556727" duration="5628000" />
     </task>
     <servers />
   </component>

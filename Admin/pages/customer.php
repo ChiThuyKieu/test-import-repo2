@@ -114,9 +114,9 @@ global $conn;
             //                return password_hash($x, PASSWORD_DEFAULT);
             //            }
             //
-            //            $hash = generatePasswordHash('1234');
+            //            $hash = generatePasswordHash('123456');
             //            echo $hash;
-            //            if (password_verify('1234', $hash)) {
+            //            if (password_verify('123456', $hash)) {
             //                echo 'Đúng mật khẩu';
             //            } else {
             //                echo 'Sai mật khẩu';
@@ -182,7 +182,7 @@ global $conn;
             <div class="modal__add-customer">
                 <h2 class="title-modal">Add Customer</h2>
                 <span class="close-btn-add">x</span>
-                <form action="" method="POST" class="add-customer-form">
+                <form action="" method="POST" class="add-customer-form" enctype="multipart/form-data">
                     <label for="username">username*</label>
                     <input type="text" name="username" id="username" pattern="^[a-zA-Z0-9._]{5,20}$"
                            title="Username must be 5–20 characters long and contain only letters, numbers, dots, or underscores."
@@ -190,6 +190,33 @@ global $conn;
 
                     <label for="password">password*</label>
                     <input type="password" name="password" id="password" required>
+
+                    <label for="avt">Avatar</label>
+                    <input type="file" name="avt" id="avt" accept="image/*">
+                    <div id="preview"></div>
+
+                    <script>
+                        // Lắng nghe khi người dùng chọn file
+                        document.getElementById('avt').addEventListener('change', function (e) {
+                            const preview = document.getElementById('preview');
+                            preview.innerHTML = ''; // Xóa ảnh cũ nếu có
+                            const files = e.target.files;
+
+                            // Lặp qua từng file được chọn
+                            for (let i = 0; i < files.length; i++) {
+                                const file = files[i];
+
+                                // Chỉ xử lý file ảnh
+                                if (file.type.startsWith('image/')) {
+                                    const img = document.createElement('img');
+                                    img.src = URL.createObjectURL(file); // Tạo URL tạm để hiển thị
+                                    img.style.width = '200px';
+                                    img.style.margin = '10px';
+                                    preview.appendChild(img);
+                                }
+                            }
+                        });
+                    </script>
 
                     <label for="email">email</label>
                     <input type="email" name="email" id="email">
@@ -212,10 +239,15 @@ global $conn;
 
                     <label for="sex">sex</label>
                     <select name="sex" id="sex">
-                        <option selected value="none set">None</option>
+                        <option selected value="other">Other</option>
                         <option value="male">Male</option>
                         <option value="female">Female</option>
-                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="status">status</label>
+                    <select name="status" id="status">
+                        <option selected value="active">active</option>
+                        <option value="block">block</option>
                     </select>
 
                     <button type="submit" name="add-customer">ADD</button>
@@ -228,12 +260,39 @@ global $conn;
             <div class="modal__edit-customer">
                 <h2>Edit Customer</h2>
                 <span class="close-btn-edit">x</span>
-                <form action="" method="POST" class="edit-customer-form">
+                <form action="" method="POST" class="edit-customer-form" enctype="multipart/form-data">
                     <label for="edit-id"></label>
                     <input type="text" name="customer_id" id="edit-id" hidden>
 
                     <label for="edit-password">Password:</label>
                     <input type="password" name="password" id="edit-password">
+
+                    <label for="avt">Avatar</label>
+                    <input type="file" name="avt" id="avt" accept="image/*">
+                    <div id="preview"></div>
+
+                    <script>
+                        // Lắng nghe khi người dùng chọn file
+                        document.getElementById('avt').addEventListener('change', function (e) {
+                            const preview = document.getElementById('preview');
+                            preview.innerHTML = ''; // Xóa ảnh cũ nếu có
+                            const files = e.target.files;
+
+                            // Lặp qua từng file được chọn
+                            for (let i = 0; i < files.length; i++) {
+                                const file = files[i];
+
+                                // Chỉ xử lý file ảnh
+                                if (file.type.startsWith('image/')) {
+                                    const img = document.createElement('img');
+                                    img.src = URL.createObjectURL(file); // Tạo URL tạm để hiển thị
+                                    img.style.width = '200px';
+                                    img.style.margin = '10px';
+                                    preview.appendChild(img);
+                                }
+                            }
+                        });
+                    </script>
 
                     <label for="edit-firstName">First Name:</label>
                     <input type="text" name="first_name" id="edit-firstName">
@@ -256,16 +315,15 @@ global $conn;
 
                     <label for="edit-sex">Sex:</label>
                     <select name="sex" id="edit-sex">
-                        <option value="None">None</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
+                        <option value="male">male</option>
+                        <option value="female">female</option>
+                        <option value="other">other</option>
                     </select>
 
                     <label for="edit-status">Status:</label>
                     <select name="status" id="edit-status">
-                        <option value="active">Active</option>
-                        <option value="block">Block</option>
+                        <option value="active">active</option>
+                        <option value="block">block</option>
                     </select>
 
                     <button type="submit" name="edit-customer">Update</button>
@@ -279,12 +337,12 @@ global $conn;
 // add feature
 if (isset($_POST['add-customer']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
     // kiểm tra username, email, phone có tồn tại trong db không
-    $stmt = $conn->prepare('SELECT username FROM customer_accounts WHERE username = ?');
-    $stmt->bind_param('s', $_POST['username']);
+    $stmt = $conn->prepare('SELECT username, email, phone FROM customer_accounts JOIN customer_info_details ON customer_accounts.id = customer_info_details.customer_account_id WHERE username = ? OR email = ? OR phone = ?');
+    $stmt->bind_param('sss', $_POST['username'], $_POST['email'], $_POST['phone']);
     $stmt->execute();
     $result = $stmt->get_result();
     if ($result->num_rows > 0) {
-        echo '<script> alert("username, email, phone has exist") </script>';
+        echo '<script> alert("username, email, phone has exist, if you have not use (email, phone) before may be username has use ") </script>';
     } else {
         // tạo account
         $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
@@ -299,18 +357,32 @@ if (isset($_POST['add-customer']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
         $phone = $_POST['phone'] ?? NULL;
         $dateOfBirth = $_POST['date'] ?? NULL;
         $address = $_POST['address'] ?? NULL;
+        $sex = $_POST['sex'] ?? "other";
+        $status = $_POST['status'] ?? "active";
+        $image = NULL;
+        if (isset($_FILES['avt'])) {
+            $orgName = basename($_FILES['avt']['name']);
+            $image = uniqid() . $orgName;
+        }
 
         $stmt = $conn->prepare('INSERT INTO customer_info_details 
-                                        (customer_account_id, first_name, last_name, phone, date_of_birth, address) 
-                                        VALUES (?, ?, ?, ?, ?, ?)');
-        $stmt->bind_param('isssss',
+                                        (customer_account_id, first_name, last_name, phone, date_of_birth, address, status, sex, image_url) 
+                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->bind_param('issssssss',
             $recentID,
             $firstName,
             $lastName,
             $phone,
             $dateOfBirth,
-            $address);
-        if (!$stmt->execute()) echo '<script> alert("data error!!!!!!!!!!!!") </script>';
+            $address,
+            $status,
+            $sex,
+            $image);
+        if ($stmt->execute()) {
+            if (isset($_FILES['avt'])) {
+                move_uploaded_file($_FILES['avt']['tmp_name'], '../../assets/customer_images/' . $image);
+            }
+        } else echo '<script> alert("data error ' . $stmt->error . '") </script>';
     }
     echo '<script>window.location.href = window.location.href;</script>';
 }
@@ -325,11 +397,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit-customer'])) {
     $address = $_POST['address'];
     $sex = $_POST['sex'];
     $status = $_POST['status'];
+    $image = NULL;
+    if (isset($_FILES['avt'])) {
+        $orgName = basename($_FILES['avt']['name']);
+        $image = uniqid() . $orgName;
+    }
+
 
     // cập nhật bảng customer_info_detail
-    $stmt = $conn->prepare('UPDATE customer_info_details SET first_name = ?, last_name = ?, phone = ?, status = ?, date_of_birth = ?, address = ?, sex = ? WHERE customer_account_id = ?');
-    $stmt->bind_param('ssssssssssi', $firstName, $lastName, $phone, $status, $dateOfBirth, $address, $sex, $customers_account_ID);
-    $stmt->execute();
+    $stmt = $conn->prepare('UPDATE customer_info_details SET first_name = ?, last_name = ?, phone = ?, status = ?, date_of_birth = ?, address = ?, sex = ?, image_url = ? WHERE customer_account_id = ?');
+    $stmt->bind_param('ssssssssi', $firstName, $lastName, $phone, $status, $dateOfBirth, $address, $sex, $image, $customers_account_ID);
+    if ($stmt->execute()) {
+        if (isset($_FILES['avt'])) {
+            move_uploaded_file($_FILES['avt']['tmp_name'], '../../assets/customer_images/' . $image);
+        }
+    }
 
     // Cập nhật bảng customers_account
     $email = $_POST['email'];
