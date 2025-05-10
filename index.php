@@ -12,7 +12,7 @@ $id = $_SESSION['id'] ?? NULL;
 //     if ($query && $query->num_rows > 0) {
 //         $row = $query->fetch_assoc();
 
-//         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "/user/IMG_VID/icon/user.png";
+//         $_SESSION['image_url'] = (!empty($row['image_url'])) ? $row['image_url'] : "/user/customer_img/icon/user.png";
 
 //     }
 
@@ -119,7 +119,7 @@ $id = $_SESSION['id'] ?? NULL;
                 if ($result['image_url'] == NULL || $result['image_url'] == "") {
                     echo '<img class="user-img" src="user/assets/IMG_VID/icon/user2.png" alt="user_img">';
                 } else {
-                    echo '<img class="user-img" src="' . $result['image_url'] . '" alt="user_img">';
+                    echo '<img class="user-img" src="assets/customer_images/' . $result['image_url'] . '" alt="user_img">';
                 }
             }
             echo '</a>';

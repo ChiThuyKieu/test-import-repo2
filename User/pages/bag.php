@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 $username = "Guest";
-$image_url = "../assets/IMG_VID/icon/user.png"; // Hình ảnh mặc định
+$image_url = "../assets/customer_img/icon/user.png"; // Hình ảnh mặc định
 
 // Khởi tạo danh sách sản phẩm được chọn nếu chưa tồn tại
 if (!isset($_SESSION['selected_products'])) {
@@ -90,7 +90,7 @@ if (!empty($id)) {
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
-        $image_url = !empty($row['image_url']) ? "../assets/IMG_VID/" . $row['image_url'] : "../assets/IMG_VID/icon/user2.png";
+        $image_url = !empty($row['image_url']) ? "../assets/customer_img/" . $row['image_url'] : "../assets/customer_img/icon/user2.png";
     }
 
     // Lấy dữ liệu giỏ hàng từ bảng `bags` và `products`, kết hợp với bảng `product_images` để lấy hình ảnh
@@ -233,11 +233,11 @@ $_SESSION['checkout_products'] = $selectedProducts;
         </div>
     </form>
     <?php if (!empty($id)): ?>
-    <a href="../userpage/userpage.php">
-        <p class="user_name"><?= htmlspecialchars($username) ?></p>
-        <img class="user_position" style="border-radius: 50%; border: 0.17vw solid #6b6b6b;"
-             src="<?= htmlspecialchars($_SESSION['image_url']) ?>" alt="user_img">
-    </a>
+        <a href="../userpage/userpage.php">
+            <p class="user_name"><?= htmlspecialchars($username) ?></p>
+            <img class="user_position" style="border-radius: 50%; border: 0.17vw solid #6b6b6b;"
+                 src="<?= htmlspecialchars($_SESSION['image_url']) ?>" alt="user_img">
+        </a>
     <?php else: ?>
         <a href="signin.php" style="text-decoration: none;">
             <p class="signin_button">SIGN IN</p>

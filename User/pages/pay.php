@@ -6,14 +6,14 @@ include_once("../config.php");
 
 $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
 $username = "Guest";
-$image_url = "../../user/IMG_VID/icon/user.png"; // Hình ảnh mặc định
+$image_url = "../../user/customer_img/icon/user.png"; // Hình ảnh mặc định
 
 if (!empty($id)) {
     $query = $conn->query("SELECT u.username, c.image_url FROM customer_accounts u JOIN customer_info_details c ON u.id = c.id WHERE u.id = '$id'");
     if ($query && $query->num_rows > 0) {
         $row = $query->fetch_assoc();
         $username = $row['username'] ?? "Guest";
-        $image_url = !empty($row['image_url']) ? "../../user/IMG_VID/" . $row['image_url'] : "../../user/IMG_VID/icon/user.png";
+        $image_url = !empty($row['image_url']) ? "../../user/customer_img/" . $row['image_url'] : "../../user/customer_img/icon/user.png";
     }
 }
 
