@@ -367,22 +367,19 @@ body a {
     font-size: 1.1111vw;
     font-weight: 700;
     background-color: white;
-    /* Màu nền mặc định */
     color: black;
-    /* Màu chữ mặc định */
     cursor: pointer;
     transition: all 0.3s;
 }
 
-/* Khi radio button được chọn */
+.box_size input {
+    display: none;
+}
+
+/* Khi input được chọn thì span bên cạnh sẽ có style mới */
 .box_size input:checked+span {
     background-color: black;
-    /* Nền khi được chọn */
     color: white;
-    /* Màu chữ khi được chọn */
-    /* box-shadow: inset 0 0 0 0.10416667vw white; */
-    /* border-radius: 0.69444vw; */
-    /* padding: 0.2vw; */
 }
 
 

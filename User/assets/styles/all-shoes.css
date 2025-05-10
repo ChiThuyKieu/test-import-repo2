@@ -6,6 +6,7 @@ body a {
     text-decoration: none;
     color: inherit;
 }
+
 .box_top {
     width: 100vw;
     height: 2.78vw;
@@ -202,26 +203,30 @@ body a {
     right: 6vw;
 }
 
-.box_top2 {
-    width: 100vw;
-    height: 5.556vw;
-    background-color: #EBEBEB;
-    position: absolute;
-    top: 6.944vw;
-    left: 0vw;
-}
-
 .container {
     width: 100vw;
     height: fit-content;
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: absolute;
-    top: 15.27778vw;
+    position: relative;
+    /* Thay đổi từ absolute sang relative */
+    margin-top: 15.27778vw;
+    /* Thay thế cho top */
     left: 0vw;
     font-size: 1.736111vw;
     font-weight: 700;
+}
+
+.box_top2 {
+    width: 100vw;
+    height: 5.556vw;
+    background-color: #EBEBEB;
+    position: absolute;
+    /* Giữ nguyên absolute */
+    top: 100%;
+    /* Đặt ngay dưới container */
+    left: 0vw;
 }
 
 .container p {
@@ -470,4 +475,11 @@ body a {
     top: 161.73611vw;
     left: 0vw;
     color: #FFF;
+}
+
+.footer {
+    background: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
 }
