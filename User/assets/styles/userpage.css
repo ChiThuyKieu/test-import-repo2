@@ -1254,6 +1254,29 @@ tbody td {
 /* ----------------------------KẾT THÚC CSS VERIFICATION---------------------------- */
 
 /* ----------------------------BẮT ĐẦU CSS ORDER DETAIL---------------------------- */
+.container_sucessful {
+    width: 100%;
+    height: 57.5vw;
+    display: flex;
+    position: absolute;
+    top: 2.78vw;
+    left: 0vw;
+}
+
+.container_sucessful p {
+    font-weight: normal;
+    padding: 0;
+}
+
+.details2 {
+    width: 75%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF;
+    /* justify-content: center; */
+    align-items: center;
+}
 
 .container_detail {
     width: 90%;
@@ -1326,6 +1349,84 @@ tbody td {
 
 /* ----------------------------KẾT THÚC CSS ORDER DETAIL---------------------------- */
 
+/* ----------------------------BẮT ĐẦU CSS SUCCESSFUL---------------------------- */
+
+
+.successful_table {
+    width: 57%;
+    height: 40vh;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #4aa647;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 1vw 1vw 1vw 0 rgb(0, 0, 0, 0.15);
+    border-radius: 0.5vw;
+    border: 0.11vw solid #d8d8d8;
+    margin-top: 4vw;
+}
+
+.successful_table p {
+    margin: 0;
+    color: #FFF;
+    font-size: 3vw;
+    font-weight: 700;
+}
+
+.circle {
+    width: 7vw;
+    height: 7vw;
+    border-radius: 50%;
+    background-color: #66df62;
+    color: #FFF;
+    font-size: 5vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3vw;
+
+}
+
+.complete_button:hover {
+    background-color: #000000;
+    color: #FFF;
+}
+
+.back_button_successful {
+    margin-top: 4vw;
+    width: 20vw;
+    height: 5vw;
+    border-radius: 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.2vw solid #000;
+    background-color: #494949;
+    color: #FFF;
+    font-size: 2vw;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.back_button_successful:hover {
+    background-color: #000;
+}
+
+.view_successful {
+    margin-top: 2vw;
+    color: #000;
+    font-size: 1.2vw;
+    cursor: pointer;
+}
+
+.view_successful:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------KẾT THÚC CSS SUCCESSFUL---------------------------- */
 
 
 .option_bottom {

@@ -41,7 +41,7 @@ if (isset($_POST['cropped_image']) && !empty($_POST['cropped_image'])) {
 
     // Tạo tên file ảnh
     $fileName = "profile_" . time() . ".png";
-    $uploadPath = "../../assets/IMG_VID/upload/" . $fileName;
+    $uploadPath = "../../assets/customer_images/" . $fileName;
 
     // Ghi file ảnh
     file_put_contents($uploadPath, $data);
@@ -173,18 +173,6 @@ if (isset($_POST['save_sex'])) {
     $stmt->execute();
     $_SESSION['sex'] = $sex;
     // echo "<script>alert('Sex updated successfully!'); location.href='';</script>";
-}
-
-if (isset($_POST['save_email'])) {
-    $email = trim($_POST['email']);
-    $stmt = $conn->prepare("UPDATE customer_info_details SET email=? WHERE customer_account_id=?");
-    $stmt->bind_param("si", $email, $id);
-    $stmt->execute();
-    $stmt2 = $conn->prepare("UPDATE customer_accounts SET email=? WHERE id=?");
-    $stmt2->bind_param("si", $email, $id);
-    $stmt2->execute();
-    $_SESSION['email'] = $email;
-    // echo "<script>alert('Email updated successfully!'); location.href='';</script>";
 }
 
 if (isset($_POST['save_phone'])) {

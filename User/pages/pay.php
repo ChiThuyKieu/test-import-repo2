@@ -91,10 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param("ssssi", $first_name_input, $last_name_input, $address_input, $phone_input, $id);
         $stmt->execute();
         $stmt->close();
-
-        // Redirect to verification page
-        // header("Location: ../userpage/verification.php");
-        // exit;
     }
 }
 
@@ -121,7 +117,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // If no errors, redirect to verification page
     if (empty($errors)) {
         // header("Location: ../userpage/verification.php");
-        // exit;
     }
 }
 
@@ -185,6 +180,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Lấy ID của đơn hàng vừa tạo
             $orderId = $stmt->insert_id;
 
+            // Lưu order_id vào session
+            $_SESSION['order_id'] = $orderId;
 
             // Lưu vào bảng order_items
             foreach ($checkoutProducts as $product) {
@@ -216,8 +213,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Xóa list
             unset($_SESSION['checkout_products']);
 
-            $_SESSION['return_to'] = '../pages/successful.html';
-            header("Location: ../userpage/verification.php");
+            $_SESSION['return_to'] = 'successful.php';
+            header("Location: verification.php");
             exit;
         } else {
             echo "<script>alert('Failed to create order. Please try again.');</script>";
@@ -1181,8 +1178,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 // Nếu hợp lệ, chuyển hướng đến trang verification.php
                 console.log("Form is valid. Submitting...");
-                $_SESSION['return_to'] = '../pages/successful.html';
-                header("Location: ../userpage/verification.php");
+                $_SESSION['return_to'] = 'successful.php';
+                header("Location: verification.php");
             }
         });
 

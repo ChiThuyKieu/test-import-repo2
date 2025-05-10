@@ -1,33 +1,33 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
 
-include_once("../config.php");
+    include_once("../config.php");
 
-// Kiểm tra xem người dùng đã đăng nhập chưa
-$id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
+    // Kiểm tra xem người dùng đã đăng nhập chưa
+    $id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
+    $_SESSION['return_to'] = 'orderhistory.php'; 
+    if (!empty($id)) {
 
-if (!empty($id)) {
-
-    $query = $conn->prepare("
-        SELECT 
-            o.id, 
-            o.name, 
-            o.order_date, 
-            o.shipping_address, 
-            o.total_amount, 
-            o.status, 
-            SUM(oi.quantity) AS total_quantity
-        FROM orders o
-        LEFT JOIN order_items oi ON o.id = oi.order_id
-        WHERE o.customer_account_id = ?
-        GROUP BY o.id
-    ");
-    $query->bind_param("i", $id);
-    $query->execute();
-    $result = $query->get_result();
-}
+        $query = $conn->prepare("
+            SELECT 
+                o.id, 
+                o.name, 
+                o.order_date, 
+                o.shipping_address, 
+                o.total_amount, 
+                o.status, 
+                SUM(oi.quantity) AS total_quantity
+            FROM orders o
+            LEFT JOIN order_items oi ON o.id = oi.order_id
+            WHERE o.customer_account_id = ?
+            GROUP BY o.id
+        ");
+        $query->bind_param("i", $id);
+        $query->execute();
+        $result = $query->get_result();
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">

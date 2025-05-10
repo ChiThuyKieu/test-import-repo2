@@ -1,4 +1,7 @@
 <?php
+session_start();
+$return_to = isset($_SESSION['return_to']) ? $_SESSION['return_to'] : 'orderhistory.php'; // Mặc định quay về orderhistory
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -81,62 +84,60 @@ $items_result = $items_query->get_result();
 </head>
 
 <body>
-<div class="box_top">
-    <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
-</div>
+    <div class="box_top">
+        <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
+    </div>
 
-<a href="../../index.php" class="container_logo">
-    <img class="logo_position" src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="Logo">
-</a>
-<div class="container_detail">
-    <div class="title">ORDER DETAIL</div>
-    <div class="info_and_products">
+    <a href="../../index.php" class="container_logo">
+        <img class="logo_position" src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="Logo">
+    </a>
+    <div class="container_detail">
+        <div class="title">ORDER DETAIL</div>
+        <div class="info_and_products">
+            <div class="info_section">
+                <div class="order_info">
+                    <h2>Order Information</h2>
+                    <p><strong>Order ID:</strong> <?= htmlspecialchars($order['id']) ?></p>
+                    <p><strong>Order Date:</strong> <?= htmlspecialchars($order['order_date']) ?></p>
+                    <p><strong>Delivery
+                            Date:</strong> <?= $order['status'] === 'Delivered' ? htmlspecialchars(date('Y-m-d', strtotime($order['order_date'] . ' + 10 days'))) : 'Soon' ?>
+                    </p>
+                    <p><strong>Status:</strong> <?= htmlspecialchars($order['status']) ?></p>
+                    <p><strong>Total:</strong> $<?= htmlspecialchars($order['total_amount']) ?></p>
+                    <p><strong>Payment Method:</strong> <?= htmlspecialchars($order['payment_method']) ?></p>
+                </div>
 
-        <!-- Thông tin cơ bản của đơn hàng và người nhận -->
-        <div class="info_section">
-            <div class="order_info">
-                <h2>Order Information</h2>
-                <p><strong>Order ID:</strong> <?= htmlspecialchars($order['id']) ?></p>
-                <p><strong>Order Date:</strong> <?= htmlspecialchars($order['order_date']) ?></p>
-                <p><strong>Delivery
-                        Date:</strong> <?= $order['status'] === 'Delivered' ? htmlspecialchars(date('Y-m-d', strtotime($order['order_date'] . ' + 10 days'))) : 'Soon' ?>
-                </p>
-                <p><strong>Status:</strong> <?= htmlspecialchars($order['status']) ?></p>
-                <p><strong>Total:</strong> $<?= htmlspecialchars($order['total_amount']) ?></p>
-                <p><strong>Payment Method:</strong> <?= htmlspecialchars($order['payment_method']) ?></p>
+                <div class="recipient_info">
+                    <h2>Recipient Information</h2>
+                    <p><strong>Name:</strong> <?= htmlspecialchars($order['recipient_name']) ?></p>
+                    <p><strong>Phone:</strong> <?= htmlspecialchars($order['phone']) ?></p>
+                    <p><strong>Address:</strong> <?= htmlspecialchars($order['shipping_address']) ?></p>
+                </div>
             </div>
 
-            <div class="recipient_info">
-                <h2>Recipient Information</h2>
-                <p><strong>Name:</strong> <?= htmlspecialchars($order['recipient_name']) ?></p>
-                <p><strong>Phone:</strong> <?= htmlspecialchars($order['phone']) ?></p>
-                <p><strong>Address:</strong> <?= htmlspecialchars($order['shipping_address']) ?></p>
+            <!-- Danh sách sản phẩm -->
+            <div class="product_list">
+                <h2>PRODUCTS</h2>
+                <?php while ($item = $items_result->fetch_assoc()): ?>
+                    <div class="product_item">
+                        <img src="../../assets/shoes-img/<?= htmlspecialchars($item['image_url']) ?>"
+                            alt="<?= htmlspecialchars($item['product_name']) ?>">
+                        <div class="product_details">
+                            <p><u><?= htmlspecialchars($item['product_name']) ?></u></p>
+                            <p><strong>Size:</strong> <?= htmlspecialchars($item['size']) ?>,
+                                <strong>Quantity:</strong> <?= htmlspecialchars($item['quantity']) ?></p>
+                            <p><strong>Price:</strong> $<?= htmlspecialchars($item['price']) ?></p>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
             </div>
         </div>
-
-        <!-- Danh sách sản phẩm -->
-        <div class="product_list">
-            <h2>PRODUCTS</h2>
-            <?php while ($item = $items_result->fetch_assoc()): ?>
-                <div class="product_item">
-                    <img src="../../assets/shoes-img/<?= htmlspecialchars($item['image_url']) ?>"
-                         alt="<?= htmlspecialchars($item['product_name']) ?>">
-                    <div class="product_details">
-                        <p><u><?= htmlspecialchars($item['product_name']) ?></u></p>
-                        <p><strong>Size:</strong> <?= htmlspecialchars($item['size']) ?>,
-                            <strong>Quantity:</strong> <?= htmlspecialchars($item['quantity']) ?></p>
-                        <p><strong>Price:</strong> $<?= htmlspecialchars($item['price']) ?></p>
-                    </div>
-                </div>
-            <?php endwhile; ?>
+        </div>
+            <a href="<?= htmlspecialchars($return_to) ?>">
+                <div class="back_button">BACK TO MENU</div>
+            </a>
         </div>
     </div>
-</div>
-<a href="orderhistory.php">
-    <div class="back_button">BACK TO MENU</div>
-</a>
-</div>
-</div>
 </body>
 
 </html>
