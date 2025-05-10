@@ -141,10 +141,12 @@ include '../includes/admin-check.php'
              $from_date = $_GET['from_date'] ?? '';
              $to_date = $_GET['to_date'] ?? '';
              $address = $_GET['address'] ?? '';
-             $sql = "SELECT *, o.id as orderid, o.status as order_status, o.total_amount as total , c.phone as phonee 
+             $sql = "SELECT *, o.id as orderid, o.status as order_status, 
+             o.total_amount as total , c.phone as phonee 
          FROM orders o 
          JOIN customer_info_details c ON o.customer_account_id = c.id
          Join order_items d ON o.id = d.order_id
+        
          WHERE 1";
  
  $params = [];
@@ -192,8 +194,9 @@ include '../includes/admin-check.php'
                          <th>Phone</th>
                          <th>Order Date</th>
                          <th>Shipping Address</th>
+                         <th>Status</th>
                          <th>Total</th>
-                         <th>Edit</th>
+                         <th>Detail</th>
                      </tr>';
              while ($row = $result->fetch_assoc()) {
                  if (empty($row['name'])) {
@@ -211,50 +214,18 @@ include '../includes/admin-check.php'
                      <td>' . $phonee . '</td>
                      <td>' . $row['order_date'] . '</td>
                      <td>' . $row['shipping_address'] . '</td>
+                     <td>' . $row['order_status'] . '</td>
                      <td>$ ' . $row['total'] . '</td>
                      <td>
-                         <form action="order.php" method="POST">
-                             <input type="hidden" name="id" value="' . $row['orderid'] . '">
-                             <select name="status" onchange="this.form.submit()">
-                                 <option selected value="' . $row['order_status'] . '">' . $row['order_status'] . '</option>';
-                 // in ra các option còn lại
-                 $allStatus = ['pending', 'processing', 'delivered', 'shipped', 'cancelled'];
-                 $otherStatus = array_filter($allStatus, function ($value) use ($row) {
-                     return $value !== $row['order_status'];
-                 });
-                 foreach ($otherStatus as $value) {
-                     echo '<option value="' . $value . '">' . $value . '</option>';
-                 }
-                 echo '
-                             </select>
-                         </form>
+                     <a href="sub-page/order-detail(update-status).php?id=' . $row['orderid'] . '" target="blank"> Edit view</a>
                      </td>
-                 </tr>
-                 ';
+                     </tr>';
              }
-             echo '</table>';
-             
-             // cập nhật trạng thái order
-             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id']) && isset($_POST['status'])) {
-                 $orderId = intval($_POST['id']);
-                 $status = $_POST['status'];
-             
-                 // Cập nhật đơn hàng
-                 $conn = new mysqli("localhost", "root", "", "shoe_store"); // đảm bảo bạn có kết nối lại nếu đã đóng
-                 $conn->query("UPDATE orders SET status = '$status' WHERE id = $orderId");
-                 $conn->close();
-                 // Reload lại trang và giữ nguyên các filter
-                 $query = $_SERVER['QUERY_STRING'];
-                 echo '<script>window.location.href = window.location.pathname + "?" + "' . $query . '";</script>';
-                 exit();
-             }
-             
-                 exit();
-                
+             echo '</table>';                  
              ?>
-        </div>
+                
+                   
     </div>
 </div>
 </body>
-
 </html>

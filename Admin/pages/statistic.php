@@ -21,37 +21,49 @@ try {
     exit;
 }
 
-function getTopCustomers($startDate, $endDate)
+function getTopCustomers($startDate = null, $endDate = null)
 {
     global $pdo;
 
+    // Base SQL query without date filters
     $sql = "SELECT
-            c.id ,
+            c.id,
             c.first_name,
             c.last_name,
             c.phone,
             SUM(o.total_amount) as total_purchase
             FROM customer_info_details c
             JOIN orders o ON c.id = o.customer_account_id	
-            Join order_items oi ON o.id = oi.order_id
-            WHERE o.order_date BETWEEN ? AND ?
-            GROUP BY c.id, c.first_name, c.last_name, c.phone
-            ORDER BY total_purchase DESC
-            LIMIT 5";
+            JOIN order_items oi ON o.id = oi.order_id
+            WHERE o.status = 'Delivered'";
+    
+    // Add date filter if provided
+    if ($startDate && $endDate) {
+        $sql .= " AND o.order_date BETWEEN ? AND ?";
+        $params = [$startDate, $endDate];
+    } else {
+        $params = [];
+    }
+    
+    // Complete the SQL query
+    $sql .= " GROUP BY c.id, c.first_name, c.last_name, c.phone
+              ORDER BY total_purchase DESC
+              LIMIT 5";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$startDate, $endDate]);
+    $stmt->execute($params);
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-// Function to get orders of a customer within a time period
-function getCustomerOrders($customerId, $startDate, $endDate)
+// Function to get orders of a customer (only Delivered orders)
+function getCustomerOrders($customerId, $startDate = null, $endDate = null)
 {
     global $pdo;
 
+    // Base SQL query
     $sql = "SELECT 
-                 o.id,
+                o.id,
                 o.order_date,
                 o.total_amount as total_amount,
                 o.status
@@ -59,22 +71,37 @@ function getCustomerOrders($customerId, $startDate, $endDate)
                 orders o
                 JOIN order_items oi ON o.id = oi.order_id
             WHERE 
-                o.customer_account_id = ? AND
-                o.order_date BETWEEN ? AND ?
-            ORDER BY 
-                o.order_date DESC";
+                o.customer_account_id = ? AND o.status = 'Delivered'";
+    
+    // Add date filter if provided
+    if ($startDate && $endDate) {
+        $sql .= " AND o.order_date BETWEEN ? AND ?";
+        $params = [$customerId, $startDate, $endDate];
+    } else {
+        $params = [$customerId];
+    }
+    
+    // Complete the SQL
+    $sql .= " ORDER BY o.order_date DESC";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$customerId, $startDate, $endDate]);
+    $stmt->execute($params);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 // Handle filter when user clicks "Filter" button
 $startDate = $endDate = $errorMsg = "";
-$showResults = false;
+$showResults = true; // Changed to true by default to show results on page load
 $topCustomers = [];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+// Initialize with default values (all time data)
+$topCustomers = getTopCustomers();
+foreach ($topCustomers as $key => $customer) {
+    $topCustomers[$key]['orders'] = getCustomerOrders($customer['id']);
+}
+
+// When form is submitted, apply date filters
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
     $startDate = $_POST['startDate'];
     $endDate = $_POST['endDate'];
 
@@ -86,7 +113,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errorMsg = "Start date cannot be greater than end date.";
     } else {
         $topCustomers = getTopCustomers($startDate, $endDate);
-        $showResults = true;
         foreach ($topCustomers as $key => $customer) {
             $topCustomers[$key]['orders'] = getCustomerOrders($customer['id'], $startDate, $endDate);
         }
@@ -204,16 +230,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="container-statistic" >
                 <div class="tab" >
                     <div class="title"  >
-                        <h5>5 customers with the highest purchase volume in the selected period</h5>
+                        <h5>5 customers with the highest delivered purchase volume</h5>
                     </div>
                     <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
                         <div class="date-group">
                             <label for="startDate">From:</label>
-                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>"
-                                required>
+                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>">
                                 <span><i class="fa-solid fa-arrow-right"></i></span>
                             <label for="endDate">To:</label>
-                            <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>" required>
+                            <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>">
 
                             <button class="filter-btn center-filter-btn" type="submit" name="filter">
                                 <i class="fa-solid fa-filter"></i> Filter
@@ -225,14 +250,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <?php endif; ?>
 
                     <?php if ($showResults): ?>
+                    <?php if (!empty($startDate) && !empty($endDate)): ?>
                     <h2 class="heading-date">Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
                         <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
+                    <?php else: ?>
+                    <h2 class="heading-date">Statistics for all time</h2>
+                    <?php endif; ?>
 
                     <?php if (empty($topCustomers)): ?>
-                    <p>No statistics data in this time period.</p>
+                    <p>No delivered orders found.</p>
                     <?php else: ?>
                 </div>
-            
                 <div class="table-statis">
                     <table>
                         <thead>
@@ -261,7 +289,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     <?php echo htmlspecialchars($customer['last_name']); ?><br>
                                     <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
                                 </td>
-                                <td colspan="5"><strong>Order List</strong></td>
+                                <td colspan="5"><strong>Order List (Delivered Only)</strong></td>
                             </tr>
 
                             <?php foreach ($customer['orders'] as $order): ?>
@@ -288,10 +316,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <?php endif; ?>
                 </div>
             </div>
-
-            <!-- Rest of the content structure remains the same -->
-
-            <!-- Modal section remains the same -->
         </div>
     </div>
 </body>
