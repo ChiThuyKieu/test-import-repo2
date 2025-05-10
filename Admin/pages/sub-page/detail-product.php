@@ -18,7 +18,7 @@ $id = (int)$_GET['id'];
 </head>
 
 <body>
-<?php
+    <?php
 $dbThisProd = $conn->query('SELECT * FROM products WHERE id = ' . $id);
 $prod = $dbThisProd->fetch_assoc();
 
@@ -42,7 +42,7 @@ echo '
 
 if (isset($_POST['delete-prod']) && $prod['sold'] > 0) {
     mysqli_query($conn, "UPDATE products SET hidden = 0 WHERE id =" . $id);
-    echo '<script> alert("Product has hidden"); </script>';
+    echo '<script> alert("Product sold -> product has hidden"); </script>';
     echo '<script>window.location.href = "../product.php";</script>';
 } else if (isset($_POST['delete-prod']) && $prod['sold'] == 0) {
     echo '<script> 
@@ -117,14 +117,16 @@ echo '<label for="price">Price</label>
                     <input type="text" name="size" value="' . $prod['size'] . '"><br>
             
                     <label for="sex">Sex</label>
-                    <input type="text" name="sex" value="' . $prod['sex'] . '"><br>
+                    <select name="sex" id="sex">
+                        <option value="' . $prod['sex'] . '">' . $prod['sex'] . '</option>
+                        <option value="male">male</option>
+                        <option value="female">female</option>
+                        <option value="other">other</option>
+                    </select>
             
                     <label for="sold">Sold</label>
                     <input type="number" name="sold" value="' . $prod['sold'] . '"><br>
-            
-                    <label for="hidden">Hidden</label>
-                    <input type="number" name="hidden" value="' . $prod['hidden'] . '"><br>
-                    
+
                     <button type="submit" name="update-form" class="update-btn">Update</button>
                 </form>
             </div>
@@ -138,6 +140,8 @@ if (isset($_POST['update-form'])) {
     $color = $_POST['color'];
     $discount_price = $_POST['discount_price'];
     $size = $_POST['size'];
+    $sex = $_POST['sex'];
+    $sold = $_POST['sold'];
     $stmt = $conn->query("UPDATE products SET 
                                 category_id = '$category',
                                 price = '$price',
@@ -145,7 +149,9 @@ if (isset($_POST['update-form'])) {
                                 brand = '$brand',
                                 color = '$color',
                                 discount_price = '$discount_price',
-                                size = '$size'
+                                sold = '$sold',
+                                size = '$size',
+                                sex = '$sex' 
                                 WHERE id = $id");
     echo '<script>window.location.href = window.location.href</script>';
 }

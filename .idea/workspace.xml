@@ -6,6 +6,119 @@
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/customer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/customer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/product.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/User/assets/styles/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/home.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746554006.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746555153.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746557942.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746598864.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746679152.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746679226.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/IMG_VID/upload/profile_1746753812.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819ae920d65c_W+NIKE+V2K+RUN (4).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819ae920e458_W+NIKE+V2K+RUN (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819ae920effa_W+NIKE+V2K+RUN (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819ae920fbe9_W+NIKE+V2K+RUN (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819ae921069c_W+NIKE+V2K+RUN.avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19b3ca_NIKE+COSMIC+RUNNER+(PSV) (5).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19c028_NIKE+COSMIC+RUNNER+(PSV) (4).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19cab7_NIKE+COSMIC+RUNNER+(PSV) (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19d649_NIKE+COSMIC+RUNNER+(PSV) (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19e0c3_NIKE+COSMIC+RUNNER+(PSV) (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819aef19ee51_NIKE+COSMIC+RUNNER+(PSV).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819af613728a_NIKE+VOMERO+18+SE (4).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819af6138199_NIKE+VOMERO+18+SE (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819af6138bab_NIKE+VOMERO+18+SE (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819af6139613_NIKE+VOMERO+18+SE (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819af613a0ae_NIKE+VOMERO+18+SE.avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b122175c9_custom-nike-blazer-low-shoes-by-you (4).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b1221886f_custom-nike-blazer-low-shoes-by-you (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b1221951a_custom-nike-blazer-low-shoes-by-you (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b12219ff9_custom-nike-blazer-low-shoes-by-you (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b1221ac7a_custom-nike-blazer-low-shoes-by-you.avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b18a2021d_NIKE+AIR+MAX+AP (3).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b18a20d7c_NIKE+AIR+MAX+AP (2).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b18a21b96_NIKE+AIR+MAX+AP (1).avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/6819b18a22b08_NIKE+AIR+MAX+AP.avif" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90 (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (1).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90+GTX.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/AIR+MAX+90.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017 (1).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017 (2).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017 (3).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017 (4).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017 (5).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+AIR+MAX+2017.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV) (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/NIKE+COURT+LEGACY+(PSV).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SB+BLAZER+LOW+PRO+GT+PRM.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS) (8).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/SUNRAY+PROTECT+4+(PS).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90 (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+AIR+MAX+90.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/WMNS+NIKE+AIR+MAX+CORRELATE.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-nike-mercurial-vapor-16-elite-by-you.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (1).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (2).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (3).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (4).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (5).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (6).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you (7).png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/shoes-img/custom-v2k-run-shoes-by-you.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/index.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -116,6 +229,8 @@
       <workItem from="1746677907354" duration="42000" />
       <workItem from="1746678761873" duration="2302000" />
       <workItem from="1746697954097" duration="2553000" />
+      <workItem from="1746765061267" duration="3124000" />
+      <workItem from="1746853073030" duration="12258000" />
     </task>
     <servers />
   </component>
