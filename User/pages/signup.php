@@ -7,6 +7,9 @@ include_once('../config.php');
 $thongbao = "";
 global $conn;
 if (isset($_POST['submit'])) {
+    $first_name = mysqli_real_escape_string($conn, strip_tags($_POST['first_name']));
+    $last_name = mysqli_real_escape_string($conn, strip_tags($_POST['last_name']));
+    $phone = mysqli_real_escape_string($conn, strip_tags($_POST['phone']));
     $username = mysqli_real_escape_string($conn, strip_tags($_POST['username']));
     $password = mysqli_real_escape_string($conn, strip_tags($_POST['password']));
     $repassword = mysqli_real_escape_string($conn, strip_tags($_POST['repassword']));
@@ -18,8 +21,15 @@ if (isset($_POST['submit'])) {
     $checkusername = $conn->query("SELECT * FROM `customer_accounts` WHERE  `username` = '$username'");
     $checkemail = $conn->query("SELECT * FROM `customer_accounts` WHERE `email` = '$email'");
 
-    if (empty($username) || empty($password) || empty($repassword) || empty($email)) {
+    // Kiểm tra điều kiện nhập liệu
+    if (empty($first_name) || empty($last_name) || empty($phone) || empty($username) || empty($password) || empty($repassword) || empty($email)) {
         $thongbao = "Please fill in all fields!";
+    } elseif (!preg_match('/^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸỳỵỷỹ\s]+$/', $first_name)) {
+        $thongbao = "First Name must only contain letters, spaces, and Vietnamese characters!";
+    } elseif (!preg_match('/^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸỳỵỷỹ\s]+$/', $last_name)) {
+        $thongbao = "Last Name must only contain letters, spaces, and Vietnamese characters!";
+    } elseif (!preg_match('/^(03|05|07|08|09)\d{8}$/', $phone)) {
+        $thongbao = "Invalid phone number format!";
     } elseif ($password !== $repassword) {
         $thongbao = "Passwords do not match!";
     } elseif ($dodai_username < 6) {
@@ -42,8 +52,9 @@ if (isset($_POST['submit'])) {
         if ($thongtin) {
             $_SESSION['username'] = $username;
             $id_recent = $conn->insert_id; // Lấy ID vừa insert vào bảng `customer_accounts`
-            $conn->query("INSERT INTO `customer_info_details` (`customer_account_id`) VALUES ('$id_recent')");
 
+            // Lưu thông tin chi tiết vào bảng `customer_info_details`
+            $conn->query("INSERT INTO `customer_info_details` (`customer_account_id`, `first_name`, `last_name`, `phone`) VALUES ('$id_recent', '$first_name', '$last_name', '$phone')");
 
             $thongbao = "Registration successful!";
             echo '<script> location.href = "signin.php" </script>';
@@ -111,21 +122,41 @@ if (isset($_POST['submit'])) {
         <div class="auth-form__error"><?= $thongbao ?></div>
     <?php } ?>
 
-    <div class="auth-form__group">
-        <input type="text" class="auth-form__input" placeholder="USERNAME" id="username" name="username">
+    <!-- First Name and Last Name -->
+    <div class="auth-form__group auth-form__group--row">
+        <input type="text" class="auth-form__input" placeholder="FIRST NAME" id="first_name" name="first_name"
+               value="<?= htmlspecialchars($_POST['first_name'] ?? '') ?>">
+        <input type="text" class="auth-form__input" placeholder="LAST NAME" id="last_name" name="last_name"
+               value="<?= htmlspecialchars($_POST['last_name'] ?? '') ?>">
     </div>
 
+    <!-- Phone Number -->
+    <div class="auth-form__group">
+        <input type="text" class="auth-form__input" placeholder="PHONE NUMBER" id="phone" name="phone"
+               value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
+    </div>
+
+    <!-- Username -->
+    <div class="auth-form__group">
+        <input type="text" class="auth-form__input" placeholder="USERNAME" id="username" name="username"
+               value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+    </div>
+
+    <!-- Password -->
     <div class="auth-form__group">
         <input type="password" class="auth-form__input" placeholder="PASSWORD" id="password" name="password">
     </div>
 
+    <!-- Confirm Password -->
     <div class="auth-form__group">
         <input type="password" class="auth-form__input" placeholder="CONFIRM PASSWORD" id="repassword"
                name="repassword">
     </div>
 
+    <!-- Email -->
     <div class="auth-form__group">
-        <input type="email" class="auth-form__input" placeholder="EMAIL" id="email" name="email">
+        <input type="email" class="auth-form__input" placeholder="EMAIL" id="email" name="email"
+               value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
     </div>
 
     <a href="signin.php" class="auth-form__link">Already have an account</a>
