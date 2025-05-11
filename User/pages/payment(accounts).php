@@ -42,7 +42,7 @@ if (!empty($customer_account_id)) {
 if (isset($_POST['add_account'])) {
     $type_name = trim($_POST['type_name']);
     $number = trim($_POST['number']);
-    $balance = floatval($_POST['balance']);
+    $balance = rand(9000, 10000);
     $customer_account_id = $_SESSION['id'];
 
     // Kiểm tra số tài khoản theo ngân hàng
@@ -55,7 +55,7 @@ if (isset($_POST['add_account'])) {
     }
 
     // Kiểm tra các trường khác
-    if (!empty($type_name) && !empty($number) && $balance >= 0) {
+    if (!empty($type_name) && !empty($number)) {
         $stmt = $conn->prepare("INSERT INTO payments (customer_account_id, type, type_name, number, balance) VALUES (?, 'account', ?, ?, ?)");
         $stmt->bind_param("issd", $customer_account_id, $type_name, $number, $balance);
         $stmt->execute();
@@ -241,9 +241,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
                 <p>ACCOUNT NUMBER:</p>
                 <input type="text" name="number" class="text_box" required>
-
-                <p>BALANCE:</p>
-                <input type="number" name="balance" class="text_box" step="0.01" required>
 
                 <input type="hidden" name="add_account" value="1">
 

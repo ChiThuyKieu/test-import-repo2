@@ -31,7 +31,7 @@ if (!empty($customer_account_id)) {
                 case 'wallet':
                     $wallet++;
                     break;
-                case 'bank': // hoặc 'account' tùy theo bạn đặt
+                case 'bank': 
                     $account++;
                     break;
             }
@@ -43,7 +43,7 @@ if (!empty($customer_account_id)) {
 if (isset($_POST['add_wallet'])) {
     $type_name = trim($_POST['type_name']);
     $number = trim($_POST['number']);
-    $balance = floatval($_POST['balance']);
+    $balance = rand(9000, 10000); 
     $customer_account_id = $_SESSION['id'];
 
     // Kiểm tra số điện thoại hợp lệ
@@ -53,7 +53,7 @@ if (isset($_POST['add_wallet'])) {
     }
 
     // Kiểm tra các trường khác
-    if (!empty($type_name) && !empty($number) && $balance >= 0) {
+    if (!empty($type_name) && !empty($number)) {
         // Kiểm tra ví đã tồn tại
         $stmt = $conn->prepare("SELECT * FROM payments WHERE customer_account_id = ? AND type_name = ? AND number = ?");
         $stmt->bind_param("iss", $customer_account_id, $type_name, $number);
@@ -237,10 +237,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
                 <input type="text" class="text_box" id="card-number" readonly>
                 <p>NAME:</p>
                 <input type="text" class="text_box" id="card-name" readonly>
-                <!-- <p>EXPIRATION DATE: </p>
-                <input type="text" class="text_box" id="card-exp" readonly>
-                <p>CVV: </p>
-                <input type="text" class="text_box" id="card-cvv" readonly> -->
             </div>
 
             <!-- Form thêm thẻ -->
@@ -255,9 +251,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
                 <p>PHONE NUMBER:</p>
                 <input type="text" name="number" class="text_box" required placeholder="Enter phone number">
-
-                <p>BALANCE:</p>
-                <input type="number" name="balance" class="text_box" step="0.01" required>
 
                 <input type="hidden" name="add_wallet" value="1">
 

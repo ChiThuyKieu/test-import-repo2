@@ -45,7 +45,7 @@ if (isset($_POST['add_card'])) {
     $number = trim($_POST['number']);
     $expiration_date = trim($_POST['expiration_date']);
     $cvv = trim($_POST['cvv']);
-    $balance = floatval($_POST['balance']);
+    $balance = rand(9000, 10000); 
     $customer_account_id = $_SESSION['id'];
 
     // Kiểm tra thẻ đã tồn tại
@@ -84,7 +84,7 @@ if (isset($_POST['add_card'])) {
     }
 
     // Thêm thẻ vào cơ sở dữ liệu
-    if (!empty($type_name) && !empty($number) && !empty($expiration_date) && !empty($cvv) && $balance >= 0) {
+    if (!empty($type_name) && !empty($number) && !empty($expiration_date) && !empty($cvv)) {
         if (preg_match('/^\d{16}$/', $number)) {
             $stmt = $conn->prepare("INSERT INTO payments (customer_account_id, type, type_name, number, expiration_date, cvv, balance) VALUES (?, 'card', ?, ?, ?, ?, ?)");
             $stmt->bind_param("issssd", $customer_account_id, $type_name, $number, $expiration_date, $cvv, $balance);
@@ -283,9 +283,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
 
                 <p>CVV:</p>
                 <input type="text" name="cvv" class="text_box" required>
-
-                <p>BALANCE:</p>
-                <input type="number" name="balance" class="text_box" step="0.01" required>
 
                 <input type="hidden" name="add_card" value="1">
 
