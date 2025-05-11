@@ -1,6 +1,6 @@
 <?php
 session_start();
-$return_to = isset($_SESSION['return_to']) ? $_SESSION['return_to'] : 'orderhistory.php'; // Mặc định quay về orderhistory
+$return_to = 'orderhistory.php';
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -45,15 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_order'])) {
             $update_query->execute();
         }
 
-        // Xóa đơn hàng khỏi bảng orders
-        $delete_order_query = $conn->prepare("DELETE FROM orders WHERE id = ?");
-        $delete_order_query->bind_param("i", $order_id);
-        $delete_order_query->execute();
-
-        // Xóa các sản phẩm liên quan khỏi bảng order_items
-        $delete_items_query = $conn->prepare("DELETE FROM order_items WHERE order_id = ?");
-        $delete_items_query->bind_param("i", $order_id);
-        $delete_items_query->execute();
+        // Cập nhật trạng thái đơn hàng thành "Cancelled"
+        $update_status_query = $conn->prepare("UPDATE orders SET status = 'Cancelled' WHERE id = ?");
+        $update_status_query->bind_param("i", $order_id);
+        $update_status_query->execute();
 
         // Chuyển hướng về trang trước với thông báo
         $_SESSION['cancel_success'] = "Order has been cancelled successfully.";
