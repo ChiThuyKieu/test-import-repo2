@@ -31,6 +31,8 @@ function getTopCustomers($startDate = null, $endDate = null)
             c.first_name,
             c.last_name,
             c.phone,
+             o.name as order_name,
+             o.phone as order_phone,
             SUM(o.total_amount) as total_purchase
             FROM customer_info_details c
             JOIN orders o ON c.id = o.customer_account_id	
@@ -279,15 +281,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
                     $counter = 1;
                     foreach ($topCustomers as $customer):
                         $rowspan = count($customer['orders']) + 1; // +1 for total row
+                         $displayName = !empty($customer['order_name']) ? $customer['order_name'] : $customer['first_name'] . ' ' . $customer['last_name'];
+                        $displayPhone = !empty($customer['order_phone']) ? $customer['order_phone'] : $customer['phone'];
                         ?>
                         <tr class="customer-header">
                             <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
                             <td rowspan="<?php echo $rowspan; ?>">
-                                <strong>First Name:</strong>
-                                <?php echo htmlspecialchars($customer['first_name']); ?><br>
-                                <strong>Last Name:</strong>
-                                <?php echo htmlspecialchars($customer['last_name']); ?><br>
-                                <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
+                                  <?php echo htmlspecialchars($displayName); ?><br>
+                                <strong>Phone:</strong> <?php echo htmlspecialchars($displayPhone); ?>
                             </td>
                             <td colspan="5"><strong>Order List </strong></td>
                         </tr>
