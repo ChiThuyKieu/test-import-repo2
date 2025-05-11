@@ -1,285 +1,12 @@
-body {
-    font-family: 'JetBrains Mono', monospace;
-}
-
-/* THEM CSS */
-body a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.bag_position:hover {
-    transform: scale(1.2);
-}
-
-.signin_button:hover {
-    transform: scale(1.2);
-}
-
-.user_position:hover {
-    transform: scale(1.2);
-}
-
-.each_box img:hover {
-    box-shadow: 0.5vw 0.5vw 0.5vw 0 rgba(0, 0, 0, 0.25);
-}
-
-.text_bottom p:hover {
-    text-decoration: underline;
-}
-
-/* KET THUC THEM CSS */
-
-/* Thông báo lỗi nhỏ */
-.error-message {
-    color: red;
-    font-size: 0.9em;
-    margin-top: 5px;
-    display: block;
-}
-
-.error {
-    border: 2px solid red;
-}
-
-.box_top {
-    width: 100vw;
-    height: 2.78vw;
-    background-color: #EBEBEB;
-    position: absolute;
-    top: 0vw;
-    left: 0vw;
-    display: flex;
-    align-items: center;
-    /* Căn giữa theo trục dọc */
-    justify-content: center;
-    /* Căn giữa theo trục ngang */
-    text-align: center;
-    /* Căn giữa văn bản */
-    color: #7b7b7b;
-
-}
-
-.box_top h1 {
-    font-size: 1.11vw;
-    font-weight: normal
-}
-
-.logo_position {
-    display: flex;
-    width: 9.1667vw;
-    height: auto;
-    position: absolute;
-    top: 0.278vw;
-    left: 5.2083vw;
-}
-
-.arrange_textbox {
-    /*bo tri va tao o text */
-    position: absolute;
-    top: 2.46vw;
-    left: 32.01389vw;
-    display: flex;
-    gap: 2.778vw;
-    /* khoang cach cac o text*/
-    padding: 0.41667vw 0.06944vw;
-    font-size: 1.25vw;
-}
-
-
-/* ----------notification badge (by Minh Sang)-------- */
-.menu ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.menu li {
-    padding: 0;
-    margin: 0 5px;
-}
-
-.menu>li {
-    display: inline-block;
-    position: relative;
-    padding-bottom: 12px;
-}
-
-.menu a {
-    text-decoration: none;
-    color: #000;
-}
-
-.menu>li:hover .sub-menu {
-    display: block;
-}
-
-.sub-menu {
-    position: absolute;
-    display: none;
-    top: 32px;
-    left: -12px;
-    width: 140px;
-    border-radius: 4px;
-    background-color: #ccc;
-    z-index: 1;
-}
-
-.sub-menu li {
-    border-radius: 6px;
-
-}
-
-.sub-menu li:hover {
-    background-color: #b2b2b2;
-}
-
-.sub-menu a {
-    display: block;
-    padding: 8px 16px;
-    border-bottom: 1px solid #fff;
-}
-
-/* --------------END notification badge--------------- */
-
-
-
-.searchbox_wrapper {
-    position: relative;
-    top: 3.1vw;
-    left: 25.1vw;
-    width: 13.19444vw;
-    margin: 0 auto;
-}
-
-.searchbox {
-    width: 100%;
-    height: 2.5vw;
-    border: none;
-    border-radius: 2.0833vw;
-    background-color: #EBEBEB;
-    padding-left: 2.5vw;
-    padding-right: 2.5vw;
-    box-sizing: border-box;
-    font-size: 1vw;
-}
-
-.searchbox:focus {
-    border: 0.13889vw solid #7ebd78;
-    outline: none;
-}
-
-.search-icon {
-    position: absolute;
-    top: 50%;
-    left: 0.55vw;
-    transform: translateY(-50%);
-    width: 1.73611vw;
-    height: auto;
-    pointer-events: none;
-}
-
-.bag_position {
-    display: flex;
-    width: 2.15vw;
-    height: auto;
-    position: absolute;
-    top: 3.81944vw;
-    right: 15.2083vw;
-}
-
-.signin_button {
-    width: 5.8461vw;
-    height: 1.875vw;
-    background-color: #EBEBEB;
-    border-radius: 1.389vw;
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    box-shadow: 0.0694vw 0.1389vw 0.2778vw 0vw #cdcdcd;
-    padding: auto;
-    color: #5c5c5c;
-    font-size: 0.90278vw;
-    position: absolute;
-    top: 2.9vw;
-    right: 6.25vw;
-}
-
-.user_name {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: right;
-    padding: auto;
-    color: #5c5c5c;
-    font-size: 0.90278vw;
-    position: absolute;
-    top: 3.5vw;
-    right: 5.8vw;
-}
-
-.user_position {
-    display: flex;
-    width: 1.8056vw;
-    height: auto;
-    position: absolute;
-    top: 3.9583vw;
-    right: 3.40278vw;
-}
-
-.option-mobile_position {
-    display: none;
-    width: 5vw;
-    height: auto;
-    position: absolute;
-    top: 9.24vw;
-    right: 6vw;
-}
-
-.box_top2 {
-    width: 100vw;
-    height: 5.556vw;
-    background-color: #EBEBEB;
-    position: absolute;
-    top: 6.944vw;
-    left: 0vw;
-    display: flex;
-    align-items: center;
-    /* Căn giữa theo trục dọc */
-    justify-content: center;
-    /* Căn giữa theo trục ngang */
-    text-align: center;
-    /* Căn giữa văn bản */
-    font-size: 1.11vw;
-    color: #000000;
-}
-
-
-
-
-
-
 .title {
-    margin: 0;
-    font-size: 2.08333vw;
-    position: absolute;
-    top: 15.2778vw;
-    left: 50vw;
-    transform: translateX(-50%);
+    margin: 20px 20px 0;
     font-weight: 700;
 }
 
 .container {
-    width: 80vw;
-    height: fit-content;
     display: flex;
-    justify-content: space-between;
-    position: absolute;
-    top: 20.83333vw;
-    left: 50vw;
-    transform: translateX(-50%);
+    justify-content: space-around;
+    margin: 20px 0;
 }
 
 #form-available {
@@ -363,7 +90,6 @@ body a {
     border: 0.12vw solid #000;
     box-shadow: 0.2vw 0.2vw 0.3vw 0 rgba(0, 0, 0, 0.2);
 }
-
 
 
 .user_infor h3 {
@@ -776,8 +502,6 @@ input {
 }
 
 
-
-
 .list {
     width: 38.2638889vw;
     height: fit-content;
@@ -845,7 +569,6 @@ input {
 }
 
 
-
 .product:hover {
     overflow-x: auto;
     /* Cho phép vuốt ngang khi hover */
@@ -865,7 +588,6 @@ input {
     font-size: 1.25vw;
     color: #CB0000;
 }
-
 
 
 .line {
@@ -915,15 +637,6 @@ input {
     height: auto;
     object-fit: cover;
 }
-
-
-
-
-
-
-
-
-
 
 
 .option_bottom {
@@ -1048,7 +761,7 @@ input {
 }
 
 /* Khi radio button được chọn, thay đổi màu chữ và nền */
-input[type="radio"]:checked+label {
+input[type="radio"]:checked + label {
     background-color: #000;
     /* Nền màu đen */
     color: #fff;

@@ -5,7 +5,7 @@ ini_set('display_errors', 1);
 
 include_once('../config.php');
 $thongbao = "";
-
+global $conn;
 if (isset($_POST['submit'])) {
     $username = mysqli_real_escape_string($conn, strip_tags($_POST['username']));
     $password = mysqli_real_escape_string($conn, strip_tags($_POST['password']));
@@ -61,9 +61,9 @@ if (isset($_POST['submit'])) {
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../assets/styles/signup.css">
+    <!--    <link rel="stylesheet" href="../assets/styles/signup.css">-->
     <link rel="stylesheet" href="../assets/styles/responsive/signup_reponsive.css">
-
+    <link rel="stylesheet" href="../assets/styles/signin-signup.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
@@ -90,87 +90,51 @@ if (isset($_POST['submit'])) {
     <meta name="msapplication-TileImage" content="../../favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 </head>
-
 <body>
-
-<div class="box_top">
-    <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
+<div class="auth-background">
+    <video class="auth-background__video" autoplay loop muted playsinline>
+        <source src="../assets/IMG_VID/VID/Nike%20Air%20Max..%20Nike%20JP%20(2).mp4" type="video/mp4">
+        <!-- Fallback to image if video doesn't load -->
+        <img src="../assets/IMG_VID/IMG/1.jpeg" alt="background">
+    </video>
 </div>
 
-<div class="background">
-    <img src="../assets/IMG_VID/IMG/1.jpeg" alt="background">
-</div>
-<a href="../../index.php">
-    <div class="logo_top">
-        <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="logo_top">
-        <p>STORE</p>
-    </div>
+<a href="../../index.php" class="logo">
+    <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="Logo" class="logo__image">
 </a>
 
-<form class="signup_table" method="POST">
-    <p><span class="title"><b>SIGN UP</b></span></p>
+<form class="auth-form" method="POST">
+    <h2 class="auth-form__title">SIGN UP</h2>
 
-    <!-- Đặt thông báo trong một div riêng biệt -->
+    <!-- PHP error message -->
     <?php if ($thongbao != "") { ?>
-        <div style="z-index: 2 ;position: absolute; margin-top: 7vw; top: 0; color: red;"><?= $thongbao ?></div>
+        <div class="auth-form__error"><?= $thongbao ?></div>
     <?php } ?>
 
-    <div>
-        <input type="username" class="infor_box in1" placeholder="USERNAME" id="username" name="username">
+    <div class="auth-form__group">
+        <input type="text" class="auth-form__input" placeholder="USERNAME" id="username" name="username">
     </div>
-    <div>
-        <input type="password" class="infor_box in2" placeholder="PASSWORD" id="password" name="password">
+
+    <div class="auth-form__group">
+        <input type="password" class="auth-form__input" placeholder="PASSWORD" id="password" name="password">
     </div>
-    <div>
-        <input type="password" class="infor_box in3" placeholder="CONFIRM PASSWORD" id="repassword" name="repassword">
+
+    <div class="auth-form__group">
+        <input type="password" class="auth-form__input" placeholder="CONFIRM PASSWORD" id="repassword"
+               name="repassword">
     </div>
-    <div>
-        <input type="email" class="infor_box in4" placeholder="EMAIL" id="email" name="email">
+
+    <div class="auth-form__group">
+        <input type="email" class="auth-form__input" placeholder="EMAIL" id="email" name="email">
     </div>
-    <a href="signin.php"><u>Already have an account</u></a>
-    <button class="signup_button" type="submit" id="submit" name="submit">SIGN UP</button>
+
+    <a href="signin.php" class="auth-form__link">Already have an account</a>
+
+    <button class="auth-form__button btn-red" type="submit" id="submit" name="submit">SIGN UP</button>
 </form>
 
-
-<div class="icon_tag">
-    <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="icon_tag">
-</div>
-
-<div class="option_bottom">
-    <div class="text_bottom">
-        <div class="text1">
-            <span>BRAND</span>
-            <p>ADIDAS</p>
-            <p>NIKE</p>
-            <p>YEEZY</p>
-            <p>VANS</p>
-            <p>BALENCIAGA</p>
-        </div>
-        <div class="text2">
-            <span>ABOUT US</span>
-            <p>OVERVIEW</p>
-            <p>HISTORY</p>
-            <p>FOUNDERS</p>
-            <p>OBJECTIVES</p>
-        </div>
-        <div class="text3">
-            <span>HELP</span>
-            <p>PAY</p>
-            <p>DELIVERY</p>
-            <p>RETURN</p>
-            <p>OTHER</p>
-        </div>
-        <div class="text4">
-            <span>CONTACT US</span>
-            <p>HOTLINE</p>
-            <p>FACEBOOK</p>
-            <p>INSTAGRAM</p>
-        </div>
-    </div>
-</div>
-<div class="copyright">
-    <p>© 2024 HSH STORE</p>
+<div class="footer-logo">
+    <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="Footer Logo" class="footer-logo__image">
 </div>
 </body>
-
 </html>

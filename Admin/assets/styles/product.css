@@ -1,24 +1,72 @@
-/*========== side bar =========*/
+/* Import common styles */
+@import 'common.css';
+
+:root {
+    /* Product page specific variables - Light mode */
+    --active-tab-bg: #4f7093;
+    --active-tab-text: #fff;
+    --add-product-btn-bg: #1c3b59;
+    --add-product-btn-text: white;
+    --product-card-bg: #fff;
+    --product-card-shadow: rgba(0, 0, 0, 0.05);
+    --product-card-hover-shadow: rgba(0, 0, 0, 0.1);
+    --product-img-bg: #f5f5f5;
+    --product-brand-color: #9e9da8;
+    --modal-bg: white;
+    --modal-overlay: rgba(0, 0, 0, 0.4);
+    --modal-title: #333;
+    --modal-input-border: #ccc;
+    --modal-button-bg: #838383;
+    --modal-button-text: white;
+    --modal-close-btn: #aaa;
+    --modal-close-btn-hover: #000;
+}
+
+.dark-mode {
+    /* Product page specific variables - Dark mode */
+    --active-tab-bg: #5d84ad;
+    --active-tab-text: #ffffff;
+    --add-product-btn-bg: #2c5a85;
+    --add-product-btn-text: #ffffff;
+    --product-card-bg: #2d2d2d;
+    --product-card-shadow: rgba(0, 0, 0, 0.2);
+    --product-card-hover-shadow: rgba(0, 0, 0, 0.3);
+    --product-img-bg: #3a3a3a;
+    --product-brand-color: #a0a0a0;
+    --modal-bg: #1e1e1e;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+    --modal-title: #e0e0e0;
+    --modal-input-border: #444;
+    --modal-button-bg: #5d5d5d;
+    --modal-button-text: #ffffff;
+    --modal-close-btn: #888;
+    --modal-close-btn-hover: #ccc;
+}
+
+/* Active tab styling - specific to product page */
 .sidebar__option .itemTab:nth-child(3) .button-option {
-    background-color: #4f7093;
-    color: #fff;
+    background-color: var(--active-tab-bg);
+    color: var(--active-tab-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .sidebar__option .itemTab:nth-child(3) .button-option span {
-    color: #fff;
+    color: var(--active-tab-text);
+    transition: color 0.3s ease;
 }
 
-/*========== content ==========*/
+/* Add product button */
 #modal-add-product-btn {
     display: flex;
     margin: 0 30px 0 auto;
     padding: 10px 20px;
     font-size: 16px;
-    background-color: #1c3b59;
-    color: white;
+    background-color: var(--add-product-btn-bg);
+    color: var(--add-product-btn-text);
     border: none;
     cursor: pointer;
     border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #modal-add-product-btn:hover {
@@ -35,22 +83,23 @@
 }
 
 .item-product {
-    background-color: #fff;
+    background-color: var(--product-card-bg);
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px var(--product-card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     position: relative;
 }
 
 .item-product:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px var(--product-card-hover-shadow);
 }
 
 .item-product a {
     text-decoration: none;
-    color: inherit;
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 .item-product article {
@@ -61,11 +110,12 @@
     width: 100%;
     height: 100px;
     object-fit: contain;
-    background-color: #f5f5f5;
+    background-color: var(--product-img-bg);
     border-radius: 6px;
     margin-bottom: 15px;
     padding: 0;
     display: block;
+    transition: background-color 0.3s ease;
 }
 
 .item-product .product-name {
@@ -75,13 +125,16 @@
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 .item-product .product-brand {
     margin: 16px 0;
-    color: #9e9da8;
+    color: var(--product-brand-color);
     font-size: 1.5rem;
     line-height: 146.667%;
+    transition: color 0.3s ease;
 }
 
 .item-product .row3 {
@@ -120,13 +173,14 @@
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: var(--modal-overlay);
+    transition: background-color 0.3s ease;
 }
 
 /* Modal Content */
 .modal-content {
     position: relative;
-    background-color: white;
+    background-color: var(--modal-bg);
     margin: auto;
     padding: 20px;
     border-radius: 5px;
@@ -135,13 +189,15 @@
     max-height: 600px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     overflow: auto;
+    transition: background-color 0.3s ease;
 }
 
 /* Modal Title */
 .modal .title {
     margin-bottom: 20px;
     font-size: 24px;
-    color: #333;
+    color: var(--modal-title);
+    transition: color 0.3s ease;
 }
 
 /* Labels */
@@ -149,6 +205,8 @@
     font-size: 16px;
     margin-bottom: 5px;
     display: block;
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 /* Inputs, Selects, Buttons */
@@ -158,19 +216,23 @@
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--modal-input-border);
     border-radius: 4px;
     font-size: 16px;
+    background-color: var(--modal-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 /* Button Styles */
 .modal button {
-    background-color: #838383;
-    color: white;
+    background-color: var(--modal-button-bg);
+    color: var(--modal-button-text);
     border: none;
     cursor: pointer;
     font-size: 18px;
     border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .modal button:hover {
@@ -184,10 +246,11 @@
     right: 20px;
     font-size: 24px;
     padding: 20px;
-    color: #aaa;
+    color: var(--modal-close-btn);
     cursor: pointer;
+    transition: color 0.3s ease;
 }
 
 .modal .close-btn:hover {
-    color: #000;
+    color: var(--modal-close-btn-hover);
 }

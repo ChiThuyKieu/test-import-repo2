@@ -36,6 +36,14 @@ global $conn;
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/product.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
 </head>
 
 <body>
@@ -312,6 +320,7 @@ global $conn;
 </div>
 <!-- script -->
 <script src="../assets/script/product.js"></script>
+<script src="../assets/script/darkmode.js"></script>
 </body>
 
 </html>

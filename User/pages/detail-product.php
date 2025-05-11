@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     // Check if a user is logged in
     if (!isset($_SESSION['id']) || $id_customer == NULL) {
         // User is not logged in, redirect to login page
-        header('Location: signin.php?id_prod=' . $id_prod . '99999999999999999999');
+        header('Location: signin.php?id_prod=' . $id_prod);
         exit;
     }
 
@@ -135,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                 <?php
                 // Reset result pointer
                 $stmt = $conn->prepare('SELECT * FROM product_images WHERE product_id = ?');
-                $stmt->bind_param('i', $id);
+                $stmt->bind_param('i', $id_prod);
                 $stmt->execute();
                 $images = $stmt->get_result();
                 $stmt->close();
@@ -187,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
 
             <!-- Product Options Form -->
             <form method="POST" action="">
-                <input type="hidden" name="product_id" value="<?= $id ?>">
+                <input type="hidden" name="product_id" value="<?= $id_prod ?>">
 
                 <div class="product-options">
                     <?php if ($prod['size'] ?? false) { ?>
@@ -199,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                 foreach ($sizes as $size) {
                                     $size = trim($size);
                                     echo '<label class="size-option">
-                                <input type="radio" name="size" value="' . $size . '" required hidden>
+                                <input type="radio" name="size" value="' . $size . '" required style="opacity:0; position:absolute;" >
                                 <span>' . $size . '</span>
                               </label>';
                                 }
@@ -218,7 +218,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                     'Black' => '#000000',
                                     'White' => '#eaeaea',
                                     'Red' => '#ff4c4c',
-                                    'Blue' => '#00c4ff'
+                                    'Green' => '#00c4ff',
+                                    'Blue' => '#00c4ff',
+                                    'Pink' => '#ff4c4c',
                                 ];
 
                                 foreach ($colors as $color) {
@@ -230,7 +232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                     $border = ($color == 'White') ? 'border: 1px solid #ddd;' : '';
 
                                     echo '<label class="color-option" style="' . $colorStyle . $border . '">
-                                <input type="radio" name="color" value="' . $color . '" required hidden>
+                                <input type="radio" name="color" value="' . $color . '" required style="opacity:0; position:absolute;">
                                 <span class="sr-only">' . $color . '</span>
                               </label>';
                                 }
@@ -399,7 +401,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                 <div class="write-review">
                     <h3>Write a Review</h3>
                     <form id="review-form" action="" method="post">
-                        <input type="hidden" name="product_id" value="<?= $id ?>">
+                        <input type="hidden" name="product_id" value="<?= $id_prod ?>">
 
                         <div class="form-group">
                             <label for="rating">Your Rating:</label>
@@ -448,7 +450,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                     LIMIT 4');
 
             $category_id = $prod['category_id'] ?? 0;
-            $stmt->bind_param('ii', $category_id, $id);
+            $stmt->bind_param('ii', $category_id, $id_prod);
             $stmt->execute();
             $related = $stmt->get_result();
             $stmt->close();

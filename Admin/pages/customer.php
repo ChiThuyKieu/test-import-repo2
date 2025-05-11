@@ -37,6 +37,15 @@ global $conn;
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/customer.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+
 </head>
 
 <body>
@@ -425,6 +434,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit-customer'])) {
 ?>
 <!-- script -->
 <script src="../assets/script/customer.js"></script>
+<script src="../assets/script/darkmode.js"></script>
 </body>
 
 </html>

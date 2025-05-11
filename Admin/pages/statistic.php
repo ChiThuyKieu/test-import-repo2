@@ -36,7 +36,7 @@ function getTopCustomers($startDate = null, $endDate = null)
             JOIN orders o ON c.id = o.customer_account_id	
             JOIN order_items oi ON o.id = oi.order_id
             WHERE o.status = 'Delivered'";
-    
+
     // Add date filter if provided
     if ($startDate && $endDate) {
         $sql .= " AND o.order_date BETWEEN ? AND ?";
@@ -44,7 +44,7 @@ function getTopCustomers($startDate = null, $endDate = null)
     } else {
         $params = [];
     }
-    
+
     // Complete the SQL query
     $sql .= " GROUP BY c.id, c.first_name, c.last_name, c.phone
               ORDER BY total_purchase DESC
@@ -72,7 +72,7 @@ function getCustomerOrders($customerId, $startDate = null, $endDate = null)
                 JOIN order_items oi ON o.id = oi.order_id
             WHERE 
                 o.customer_account_id = ? AND o.status = 'Delivered'";
-    
+
     // Add date filter if provided
     if ($startDate && $endDate) {
         $sql .= " AND o.order_date BETWEEN ? AND ?";
@@ -80,7 +80,7 @@ function getCustomerOrders($customerId, $startDate = null, $endDate = null)
     } else {
         $params = [$customerId];
     }
-    
+
     // Complete the SQL
     $sql .= " ORDER BY o.order_date DESC";
 
@@ -147,8 +147,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
     <meta name="theme-color" content="#ffffff">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
 
     <!--reset css-->
@@ -158,51 +158,60 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/statistic.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+
 </head>
 
 <body>
-    <div class="Container">
-        <nav class="sidebar">
-            <div class="sidebar__logo">
-                <a href="">
-                    <img src="../../assets/logo/circle_white.png" alt="logo">
-                    <p>HSH Store</p>
+<div class="Container">
+    <nav class="sidebar">
+        <div class="sidebar__logo">
+            <a href="">
+                <img src="../../assets/logo/circle_white.png" alt="logo">
+                <p>HSH Store</p>
+            </a>
+        </div>
+        <div class="sidebar__option">
+            <div class="itemTab">
+                <a href="overview.php" class="button-option">
+                    <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
+                    <span>Overview</span>
                 </a>
             </div>
-            <div class="sidebar__option">
-                <div class="itemTab">
-                    <a href="overview.php" class="button-option">
-                        <img src="../assets/images/icon/overview_icon.png" alt="overview_icon">
-                        <span>Overview</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="customer.php" class="button-option">
-                        <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
-                        <span>Customer</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="product.php" class="button-option">
-                        <img src="../assets/images/icon/product_icon.png" alt="product_icon">
-                        <span>Product</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="order.php" class="button-option">
-                        <img src="../assets/images/icon/order_icon.png" alt="order_icon">
-                        <span>Order</span>
-                    </a>
-                </div>
-                <div class="itemTab">
-                    <a href="statistic.php" class="button-option">
-                        <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
-                        <span>Statistic</span>
-                    </a>
-                </div>
+            <div class="itemTab">
+                <a href="customer.php" class="button-option">
+                    <img src="../assets/images/icon/customer_icon.png" alt="customer_icon">
+                    <span>Customer</span>
+                </a>
             </div>
-            <div class="sidebar__account">
-                <?php
+            <div class="itemTab">
+                <a href="product.php" class="button-option">
+                    <img src="../assets/images/icon/product_icon.png" alt="product_icon">
+                    <span>Product</span>
+                </a>
+            </div>
+            <div class="itemTab">
+                <a href="order.php" class="button-option">
+                    <img src="../assets/images/icon/order_icon.png" alt="order_icon">
+                    <span>Order</span>
+                </a>
+            </div>
+            <div class="itemTab">
+                <a href="statistic.php" class="button-option">
+                    <img src="../assets/images/icon/statistic_icon.png" alt="statistic_icon">
+                    <span>Statistic</span>
+                </a>
+            </div>
+        </div>
+        <div class="sidebar__account">
+            <?php
             $userId = (int)$_SESSION['admin_id']; // Ép kiểu để an toàn
             $stmt = $conn->query("SELECT username FROM admin_accounts WHERE id = $userId");
             $row = $stmt->fetch_assoc();
@@ -224,100 +233,102 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
         </div>
     </nav>
     <div class="content">
-         <div class="toolbar">
+        <div class="toolbar">
             <h1>Statistics</h1>
-            </div>
-            <div class="container-statistic" >
-                <div class="tab" >
-                    <div class="title"  >
-                        <h5>5 customers with the highest delivered purchase volume</h5>
+        </div>
+        <div class="container-statistic">
+            <div class="tab">
+                <div class="title">
+                    <h5>5 customers with the highest delivered purchase volume</h5>
+                </div>
+                <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+                    <div class="date-group">
+                        <label for="startDate">From:</label>
+                        <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>">
+                        <span><i class="fa-solid fa-arrow-right"></i></span>
+                        <label for="endDate">To:</label>
+                        <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>">
+
+                        <button class="filter-btn center-filter-btn" type="submit" name="filter">
+                            <i class="fa-solid fa-filter"></i> Filter
+                        </button>
                     </div>
-                    <form class="form" method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
-                        <div class="date-group">
-                            <label for="startDate">From:</label>
-                            <input type="date" id="startDate" name="startDate" value="<?php echo $startDate; ?>">
-                                <span><i class="fa-solid fa-arrow-right"></i></span>
-                            <label for="endDate">To:</label>
-                            <input type="date" id="endDate" name="endDate" value="<?php echo $endDate; ?>">
-
-                            <button class="filter-btn center-filter-btn" type="submit" name="filter">
-                                <i class="fa-solid fa-filter"></i> Filter
-                            </button>
-                        </div>
-                    </form>
-                    <?php if (!empty($errorMsg)): ?>
+                </form>
+                <?php if (!empty($errorMsg)): ?>
                     <div class="error"><?php echo $errorMsg; ?></div>
-                    <?php endif; ?>
+                <?php endif; ?>
 
-                    <?php if ($showResults): ?>
-                    <?php if (!empty($startDate) && !empty($endDate)): ?>
+                <?php if ($showResults): ?>
+                <?php if (!empty($startDate) && !empty($endDate)): ?>
                     <h2 class="heading-date">Statistics from <?php echo date('d/m/Y', strtotime($startDate)); ?> to
                         <?php echo date('d/m/Y', strtotime($endDate)); ?></h2>
-                    <?php else: ?>
+                <?php else: ?>
                     <h2 class="heading-date">Statistics for all time</h2>
-                    <?php endif; ?>
+                <?php endif; ?>
 
-                    <?php if (empty($topCustomers)): ?>
+                <?php if (empty($topCustomers)): ?>
                     <p>No delivered orders found.</p>
-                    <?php else: ?>
-                </div>
-                <div class="table-statis">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Customer Information</th>
-                                <th>Order ID</th>
-                                <th>Order Date</th>
-                                <th>Total Amount</th>
-                                <th>Status</th>
-                                <th>Details</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
+                <?php else: ?>
+            </div>
+            <div class="table-statis">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Customer Information</th>
+                        <th>Order ID</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php
                     $counter = 1;
                     foreach ($topCustomers as $customer):
                         $rowspan = count($customer['orders']) + 1; // +1 for total row
                         ?>
-                            <tr class="customer-header">
-                                <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
-                                <td rowspan="<?php echo $rowspan; ?>">
-                                    <strong>First Name:</strong>
-                                    <?php echo htmlspecialchars($customer['first_name']); ?><br>
-                                    <strong>Last Name:</strong>
-                                    <?php echo htmlspecialchars($customer['last_name']); ?><br>
-                                    <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
-                                </td>
-                                <td colspan="5"><strong>Order List (Delivered Only)</strong></td>
-                            </tr>
+                        <tr class="customer-header">
+                            <td rowspan="<?php echo $rowspan; ?>"><?php echo $counter++; ?></td>
+                            <td rowspan="<?php echo $rowspan; ?>">
+                                <strong>First Name:</strong>
+                                <?php echo htmlspecialchars($customer['first_name']); ?><br>
+                                <strong>Last Name:</strong>
+                                <?php echo htmlspecialchars($customer['last_name']); ?><br>
+                                <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
+                            </td>
+                            <td colspan="5"><strong>Order List (Delivered Only)</strong></td>
+                        </tr>
 
-                            <?php foreach ($customer['orders'] as $order): ?>
-                            <tr class="order-detail">
-                                <td><?php echo htmlspecialchars($order['id']); ?></td>
-                                <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
-                                <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
-                                <td><?php echo htmlspecialchars($order['status']); ?></td>
-                                <td><a href="sub-page/order-detail.php?id=<?php echo $order['id']; ?>"
-                                        target="_blank">View
-                                        details</a></td>
-                            </tr>
-                            <?php endforeach; ?>
+                        <?php foreach ($customer['orders'] as $order): ?>
+                        <tr class="order-detail">
+                            <td><?php echo htmlspecialchars($order['id']); ?></td>
+                            <td><?php echo date('d/m/Y', strtotime($order['order_date'])); ?></td>
+                            <td>$<?php echo number_format($order['total_amount'], 0, ',', '.'); ?> </td>
+                            <td><?php echo htmlspecialchars($order['status']); ?></td>
+                            <td><a href="sub-page/order-detail.php?id=<?php echo $order['id']; ?>"
+                                   target="_blank">View
+                                    details</a></td>
+                        </tr>
+                    <?php endforeach; ?>
 
-                            <tr class="total-row">
-                                <td colspan="4">Total</td>
-                                <td>$<?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?></td>
-                                <td colspan="2"></td>
-                            </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                    <?php endif; ?>
-                    <?php endif; ?>
-                </div>
+                        <tr class="total-row">
+                            <td colspan="4">Total</td>
+                            <td>$<?php echo number_format($customer['total_purchase'], 0, ',', '.'); ?></td>
+                            <td colspan="2"></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <?php endif; ?>
+                <?php endif; ?>
             </div>
         </div>
     </div>
+</div>
+
+<script src="../assets/script/darkmode.js"></script>
 </body>
 
 </html>

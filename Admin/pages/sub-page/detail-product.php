@@ -61,7 +61,7 @@ if (isset($_POST['update-form'])) {
                                 size = '$size',
                                 sex = '$sex' 
                                 WHERE id = $id");
-    if (isset($_FILES['img_prod']) && count($_FILES['img_prod']['name']) > 0) {
+    if (isset($_FILES['img_prod']) && array_filter($_FILES['img_prod']['name'])) {
         // delete old image
         $stmtDeleteOldImage = $conn->query("DELETE FROM product_images WHERE product_id = $id");
         // new image
@@ -75,7 +75,7 @@ if (isset($_POST['update-form'])) {
             $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'avif'];
 
             if (!in_array($imageFileType, $allowedTypes)) {
-//                die("File type không hợp lệ: $imageFileType");
+                die("File type không hợp lệ: $imageFileType");
             }
             $uploadFilePath = $uploadDir . $urlName;
             if (move_uploaded_file($_FILES['img_prod']['tmp_name'][$i], $uploadFilePath)) {

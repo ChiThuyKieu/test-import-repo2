@@ -30,6 +30,13 @@
 </head>
 
 <body>
+
+<div class="auth-background">
+    <video class="auth-background__video" autoplay loop muted playsinline>
+        <source src="../user/assets/IMG_VID/VID/Nike.%20Just%20Do%20It.%20Nike%20JP.mp4" type="video/mp4">
+    </video>
+</div>
+
 <div class="login-container">
     <div class="login-center">
         <img class="login-icon" src="assets/images/login_admin_icon.png" alt="Admin icon"/>

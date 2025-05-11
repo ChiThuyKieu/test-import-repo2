@@ -1,20 +1,44 @@
-/*========== side bar =========*/
+/* Import common styles */
+@import 'common.css';
+
+:root {
+    /* Statistics page specific variables - Light mode */
+    --active-tab-bg: #4f7093;
+    --active-tab-text: #fff;
+    --tab-bg: #f6f6f6;
+    --table-header-bg: #f6f6f6;
+    --table-border: #ddd;
+    --table-hover-bg: #f1f1f1;
+}
+
+.dark-mode {
+    /* Statistics page specific variables - Dark mode */
+    --active-tab-bg: #5d84ad;
+    --active-tab-text: #ffffff;
+    --tab-bg: #2a2a2a;
+    --table-header-bg: #2a2a2a;
+    --table-border: #444;
+    --table-hover-bg: #333333;
+}
+
+/* Active tab styling - specific to statistics page */
 .sidebar__option .itemTab:nth-child(5) .button-option {
-    background-color: #4f7093;
-    color: #fff;
+    background-color: var(--active-tab-bg);
+    color: var(--active-tab-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .sidebar__option .itemTab:nth-child(5) .button-option span {
-    color: #fff;
+    color: var(--active-tab-text);
+    transition: color 0.3s ease;
 }
-
-
 
 /* form toolbar */
 .tab {
-    background-color: #f6f6f6;
+    background-color: var(--tab-bg);
     padding-bottom: 12px;
     margin-left: 12px;
+    transition: background-color 0.3s ease;
 }
 
 .title {
@@ -23,7 +47,8 @@
     align-items: center;
     font-weight: bold;
     font-size: 20px;
-
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 .form {
@@ -32,7 +57,6 @@
 }
 
 .form .date-group {
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -42,11 +66,23 @@
 .form .date-group label {
     padding-left: 10px;
     font-size: 16px;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.form .date-group input {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: 1px solid var(--table-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .heading-date {
     margin-top: 20px;
-
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 /* ====== table ======*/
@@ -60,13 +96,22 @@
 .table-statis td {
     text-align: center;
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--table-border);
+    transition: border-color 0.3s ease;
 }
 
 .table-statis th {
-    background-color: #f6f6f6;
+    background-color: var(--table-header-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .table-statis tr:hover {
-    background-color: #f1f1f1;
+    background-color: var(--table-hover-bg);
+    transition: background-color 0.3s ease;
+}
+
+.table-statis td {
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }

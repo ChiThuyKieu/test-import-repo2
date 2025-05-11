@@ -36,6 +36,15 @@ include '../includes/admin-check.php'
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/order.css ">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+
 </head>
 
 <body>
@@ -136,58 +145,58 @@ include '../includes/admin-check.php'
 
         </div>
         <div class="list-order">
-             <?php
-             $status = $_GET['status'] ?? 'All';
-             $from_date = $_GET['from_date'] ?? '';
-             $to_date = $_GET['to_date'] ?? '';
-             $address = $_GET['address'] ?? '';
-             $sql = "SELECT *, o.id as orderid, o.status as order_status, 
+            <?php
+            $status = $_GET['status'] ?? 'All';
+            $from_date = $_GET['from_date'] ?? '';
+            $to_date = $_GET['to_date'] ?? '';
+            $address = $_GET['address'] ?? '';
+            $sql = "SELECT *, o.id as orderid, o.status as order_status, 
              o.total_amount as total , c.phone as phonee 
          FROM orders o 
          JOIN customer_info_details c ON o.customer_account_id = c.id
          Join order_items d ON o.id = d.order_id
         
          WHERE 1";
- 
- $params = [];
- $types = "";
- $name = [];
- $phonee=[];
- 
- 
- if ($status !== 'All') {
-     $sql .= " AND o.status = ?";
-     $params[] = $status;
-     $types .= "s";
- }
- if (!empty($from_date) && !empty($to_date)) {
-     $sql .= " AND o.order_date BETWEEN ? AND ?";
-     $params[] = $from_date;
-     $params[] = $to_date;
-     $types .= "ss";
- }
- if (!empty($address)) {
-     $sql .= " AND o.shipping_address LIKE ?";
-     $params[] = "%$address%";
-     $types .= "s";
- }
- 
- // Chuẩn bị và bind
- $stmt = $conn->prepare($sql);
- if (!$stmt) {
-     die("Lỗi prepare: " . $conn->error);
- }
- 
- if (!empty($params)) {
-     // bind_param chỉ chấp nhận biến rời, không phải mảng → dùng unpack (...)
-     $stmt->bind_param($types, ...$params);
- }
- 
- $stmt->execute();
- $result = $stmt->get_result();
- 
-             // In bảng
-             echo '
+
+            $params = [];
+            $types = "";
+            $name = [];
+            $phonee = [];
+
+
+            if ($status !== 'All') {
+                $sql .= " AND o.status = ?";
+                $params[] = $status;
+                $types .= "s";
+            }
+            if (!empty($from_date) && !empty($to_date)) {
+                $sql .= " AND o.order_date BETWEEN ? AND ?";
+                $params[] = $from_date;
+                $params[] = $to_date;
+                $types .= "ss";
+            }
+            if (!empty($address)) {
+                $sql .= " AND o.shipping_address LIKE ?";
+                $params[] = "%$address%";
+                $types .= "s";
+            }
+
+            // Chuẩn bị và bind
+            $stmt = $conn->prepare($sql);
+            if (!$stmt) {
+                die("Lỗi prepare: " . $conn->error);
+            }
+
+            if (!empty($params)) {
+                // bind_param chỉ chấp nhận biến rời, không phải mảng → dùng unpack (...)
+                $stmt->bind_param($types, ...$params);
+            }
+
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            // In bảng
+            echo '
                  <table class="table-order">
                      <tr>
                          <th>Name</th>
@@ -198,19 +207,18 @@ include '../includes/admin-check.php'
                          <th>Total</th>
                          <th>Detail</th>
                      </tr>';
-             while ($row = $result->fetch_assoc()) {
-                 if (empty($row['name'])) {
-                     $name = $row['first_name'] . ' ' . $row['last_name'];
-                     $phonee = $row['phone'];
-                 }
-                 else{
-                     $name =$row['name'];
-                     $phonee = $row['phonee'];
-                 }
-            
-                 echo '
+            while ($row = $result->fetch_assoc()) {
+                if (empty($row['name'])) {
+                    $name = $row['first_name'] . ' ' . $row['last_name'];
+                    $phonee = $row['phone'];
+                } else {
+                    $name = $row['name'];
+                    $phonee = $row['phonee'];
+                }
+
+                echo '
                      <tr>
-                     <td>' .$name. '</td>
+                     <td>' . $name . '</td>
                      <td>' . $phonee . '</td>
                      <td>' . $row['order_date'] . '</td>
                      <td>' . $row['shipping_address'] . '</td>
@@ -220,12 +228,13 @@ include '../includes/admin-check.php'
                      <a href="sub-page/order-detail(update-status).php?id=' . $row['orderid'] . '" target="blank"> Edit view</a>
                      </td>
                      </tr>';
-             }
-             echo '</table>';                  
-             ?>
-                
-                   
+            }
+            echo '</table>';
+            ?>
+
+
+        </div>
     </div>
-</div>
+    <script src="../assets/script/darkmode.js"></script>
 </body>
 </html>

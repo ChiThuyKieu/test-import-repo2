@@ -1,25 +1,71 @@
-/*========== side bar =========*/
+/* Import common styles */
+@import 'common.css';
+
+:root {
+    /* Customer management specific variables - Light mode */
+    --active-tab-bg: #4f7093;
+    --active-tab-text: #fff;
+    --add-customer-btn-bg: #1c3b59;
+    --add-customer-btn-text: white;
+    --table-header-bg: #f6f6f6;
+    --table-border: #ddd;
+    --table-hover-bg: #f1f1f1;
+    --button-shadow-dark: #d1d1d1;
+    --button-shadow-light: #f9f9f9;
+    --modal-bg: white;
+    --modal-overlay: rgba(0, 0, 0, 0.4);
+    --modal-title: #333;
+    --modal-input-border: #ccc;
+    --modal-button-bg: #838383;
+    --modal-button-text: white;
+    --modal-close-btn: #aaa;
+    --modal-close-btn-hover: #000;
+}
+
+.dark-mode {
+    /* Customer management specific variables - Dark mode */
+    --active-tab-bg: #5d84ad;
+    --active-tab-text: #ffffff;
+    --add-customer-btn-bg: #2c5a85;
+    --add-customer-btn-text: #ffffff;
+    --table-header-bg: #2a2a2a;
+    --table-border: #444;
+    --table-hover-bg: #333333;
+    --button-shadow-dark: #151515;
+    --button-shadow-light: #2e2e2e;
+    --modal-bg: #1e1e1e;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+    --modal-title: #e0e0e0;
+    --modal-input-border: #444;
+    --modal-button-bg: #5d5d5d;
+    --modal-button-text: #ffffff;
+    --modal-close-btn: #888;
+    --modal-close-btn-hover: #ccc;
+}
+
+/* Active tab styling - specific to customer page */
 .sidebar__option .itemTab:nth-child(2) .button-option {
-    background-color: #4f7093;
+    background-color: var(--active-tab-bg);
+    transition: background-color 0.3s ease;
 }
 
 .sidebar__option .itemTab:nth-child(2) .button-option span {
-    color: #fff;
+    color: var(--active-tab-text);
+    transition: color 0.3s ease;
 }
 
-
-/*========== content ==========*/
-/* -------- toolbar --------*/
+/* Add customer button */
 #modal-add-customer {
     display: flex;
     margin: 0 80px 0 auto;
     padding: 10px 20px;
     font-size: 16px;
-    background-color: #1c3b59;
-    color: white;
+    background-color: var(--add-customer-btn-bg);
+    color: var(--add-customer-btn-text);
     border: none;
     cursor: pointer;
     border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #modal-add-customer:hover {
@@ -42,15 +88,19 @@
 .list-customer td {
     text-align: center;
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--table-border);
+    transition: border-color 0.3s ease;
 }
 
 .list-customer th {
-    background-color: #f6f6f6;
+    background-color: var(--table-header-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .list-customer tr:hover {
-    background-color: #f1f1f1;
+    background-color: var(--table-hover-bg);
+    transition: background-color 0.3s ease;
 }
 
 .list-customer button {
@@ -61,8 +111,9 @@
     border: none;
     position: relative;
     overflow: hidden;
-    box-shadow: 2px 2px 4px #d1d1d1,
-    -2px -2px 4px #f9f9f9;
+    box-shadow: 2px 2px 4px var(--button-shadow-dark),
+    -2px -2px 4px var(--button-shadow-light);
+    transition: box-shadow 0.3s ease;
 }
 
 .list-customer button:hover {
@@ -83,14 +134,15 @@
     width: 100%;
     height: 100%;
     /*overflow: auto;*/
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: var(--modal-overlay);
+    transition: background-color 0.3s ease;
 }
 
 /* Modal Content */
 .modal-add .modal__add-customer,
 .modal-edit .modal__edit-customer {
     position: relative;
-    background-color: white;
+    background-color: var(--modal-bg);
     margin: auto auto;
     padding: 20px;
     border-radius: 5px;
@@ -99,6 +151,7 @@
     max-height: 600px;
     overflow: auto;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
 }
 
 /* Modal Title */
@@ -107,7 +160,8 @@
 h2 {
     margin-bottom: 20px;
     font-size: 24px;
-    color: #333;
+    color: var(--modal-title);
+    transition: color 0.3s ease;
 }
 
 /* Labels */
@@ -116,6 +170,8 @@ h2 {
     font-size: 16px;
     margin-bottom: 5px;
     display: block;
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 /* Inputs, Selects, Buttons */
@@ -128,20 +184,24 @@ h2 {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--modal-input-border);
     border-radius: 4px;
     font-size: 16px;
+    background-color: var(--modal-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 /* Button Styles */
 .modal-add button,
 .modal-edit button {
-    background-color: #838383;
-    color: white;
+    background-color: var(--modal-button-bg);
+    color: var(--modal-button-text);
     border: none;
     cursor: pointer;
     font-size: 18px;
     border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .modal-add button:hover,
@@ -157,11 +217,12 @@ h2 {
     right: 20px;
     font-size: 24px;
     padding: 20px;
-    color: #aaa;
+    color: var(--modal-close-btn);
     cursor: pointer;
+    transition: color 0.3s ease;
 }
 
 .modal-add .close-btn-add:hover,
 .modal-edit .close-btn-edit:hover {
-    color: #000;
+    color: var(--modal-close-btn-hover);
 }
