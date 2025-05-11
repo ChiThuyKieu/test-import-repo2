@@ -58,31 +58,6 @@ $id = $_SESSION['id'] ?? NULL;
 </head>
 
 <body>
-<!-- Mobile & Tablet -->
-<div class="mobile-header">
-    <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
-    <label for="menu-checkbox" class="menu-overlay"></label>
-    <div class="menu-drawer">
-        <a href="index.php"><img src="user/assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
-
-        <div class="option">
-            <div class="item"><a href="user/product-sales/sales(no user).html">SALE</a></div>
-            <div class="item"><a href="user/product-newproduct/newproduct_1(no user).html">NEW PRODUCT</a></div>
-            <div class="item">
-                <ul>
-                    <li><a href="user/product-adidas/adidas_1(no user).html">ADIDAS</a></li>
-                    <li><a href="user/product-nike/nike_1(no user).html">NIKE</a></li>
-                    <li><a href="user/product-yeezy/yeezy(no user).html">YEEZY</a></li>
-                    <li><a href="user/product-vans/vans(no user).html">VANS</a></li>
-                    <li><a href="user/product-balenciaga/balen(no user).html">BALENCIAGA</a></li>
-                </ul>
-            </div>
-            <div class="item"><a href="user/product-male/male_1(no user).html">MALE</a></div>
-            <div class="item"><a href="user/product-female/female_1(no user).html">FEMALE</a></div>
-        </div>
-    </div>
-</div>
-<!--PC-->
 <div class="header-toolbar">
     <div class="logo">
         <a href="index.php">
@@ -96,6 +71,15 @@ $id = $_SESSION['id'] ?? NULL;
         <div class="bag">
             <a href="user/pages/bag.php">
                 <img class="bag-img" src="user/assets/IMG_VID/icon/gio_hang.png" alt="bag">
+                <?php
+                if ($id == NULL) {
+                    echo '<span class="bag-count">0</span>';
+                } else {
+                    $count = $conn->query('SELECT COUNT(*) AS total FROM bags WHERE customer_account_id = ' . $id);
+                    $count_row = $count->fetch_assoc();
+                    echo '<span class="bag-count">' . $count_row['total'] . '</span>';
+                }
+                ?>
             </a>
         </div>
         <div class="login-out">

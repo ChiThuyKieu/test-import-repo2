@@ -1,10 +1,11 @@
 <?php
-session_start();
+//session_start();
 include_once("../config.php");
+global $conn;
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-$id = isset($_SESSION['id']) ? $_SESSION['id'] : "";
+$id = $_SESSION['id'] ?? "";
 $username = "Guest";
 $image_url = "../assets/customer_img/icon/user.png"; // Hình ảnh mặc định
 
@@ -16,7 +17,7 @@ if (!isset($_SESSION['selected_products'])) {
 // Xử lý tăng/giảm số lượng sản phẩm và chọn/bỏ chọn sản phẩm
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bag_id = isset($_POST['bag_id']) ? intval($_POST['bag_id']) : 0;
-    $action = isset($_POST['action']) ? $_POST['action'] : '';
+    $action = $_POST['action'] ?? '';
 
     if (!empty($bag_id) && $action === 'delete') {
         // Xóa sản phẩm khỏi bảng `bags`
@@ -173,7 +174,7 @@ $_SESSION['checkout_products'] = $selectedProducts;
     <input type="checkbox" name="" id="menu-checkbox" class="menu-checkbox" hidden>
     <label for="menu-checkbox" class="menu-overlay"></label>
     <div class="menu-drawer">
-        <a href="/home(user).html"><img src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
+        <a href="../../index.php"><img src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
 
         <div class="option">
             <div class="item"><a href="../product-sales/sales(user).html">SALE</a></div>
@@ -200,7 +201,7 @@ $_SESSION['checkout_products'] = $selectedProducts;
 </div>
 
 <div>
-    <a href="/home(user).html"><img class="logo_position" src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
+    <a href="../../index.php"><img class="logo_position" src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo"></a>
     <div class="arrange_textbox">
         <!-- <p>SALES</p>
         <p>NEW PRODUCT</p>

@@ -1,6 +1,8 @@
 <?php
 include_once("../config.php");
+global $conn;
 $thongbao = "";
+$prod_id = $_GET['id_prod'];;
 
 if (isset($_POST['submit'])) {
     $username = $_POST['username'];
@@ -18,7 +20,12 @@ if (isset($_POST['submit'])) {
         $_SESSION['id'] = $checkvar['id'];
         $_SESSION['username'] = $checkvar['username'];
 
-        echo '<script> location.href = "../../index.php" </script>';
+
+        if (isset($_GET['id_prod'])) {
+            echo '<script> location.href = "detail-product.php?id=' . $prod_id . '" </script>';
+        } else {
+            echo '<script> location.href = "../../index.php" </script>';
+        }
     }
 }
 ?>
@@ -90,53 +97,53 @@ if (isset($_POST['submit'])) {
         <div><u>SIGN UP</u></div>
     </a>
     <button class="signin_button" type="submit" id="submit" name="submit">SIGN IN</button>
-    </div>
+</form>
 
-    <div class="icon_tag">
-        <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="icon_tag">
-    </div>
+<div class="icon_tag">
+    <img src="../assets/IMG_VID/LOGO/white%20logo.PNG" alt="icon_tag">
+</div>
 
 
-    <div class="option_bottom">
-        <div class="text_bottom">
-            <div class="text1">
-                <span>BRAND</span>
-                <p>ADIDAS</p>
-                <p>NIKE</p>
-                <p>YEEZY</p>
-                <p>VANS</p>
-                <p>BALENCIAGA</p>
-            </div>
-
-            <div class="text2">
-                <span>ABOUT US</span>
-                <p>OVERVIEW</p>
-                <p>HISTORY</p>
-                <p>FOUNDERS</p>
-                <p>OBJECTIVES</p>
-            </div>
-
-            <div class="text3">
-                <span>HELP</span>
-                <p>PAY</p>
-                <p>DELIVERY</p>
-                <p>RETURN</p>
-                <p>OTHER</p>
-            </div>
-
-            <div class="text4">
-                <span>CONTACT US</span>
-                <p>HOTLINE</p>
-                <p>FACEBOOK</p>
-                <p>INSTAGRAM</p>
-            </div>
+<div class="option_bottom">
+    <div class="text_bottom">
+        <div class="text1">
+            <span>BRAND</span>
+            <p>ADIDAS</p>
+            <p>NIKE</p>
+            <p>YEEZY</p>
+            <p>VANS</p>
+            <p>BALENCIAGA</p>
         </div>
 
+        <div class="text2">
+            <span>ABOUT US</span>
+            <p>OVERVIEW</p>
+            <p>HISTORY</p>
+            <p>FOUNDERS</p>
+            <p>OBJECTIVES</p>
+        </div>
+
+        <div class="text3">
+            <span>HELP</span>
+            <p>PAY</p>
+            <p>DELIVERY</p>
+            <p>RETURN</p>
+            <p>OTHER</p>
+        </div>
+
+        <div class="text4">
+            <span>CONTACT US</span>
+            <p>HOTLINE</p>
+            <p>FACEBOOK</p>
+            <p>INSTAGRAM</p>
+        </div>
     </div>
 
-    <div class="copyright">
-        <p>© 2024 HSH STORE</p>
-    </div>
+</div>
+
+<div class="copyright">
+    <p>© 2024 HSH STORE</p>
+</div>
 
 
 </body>

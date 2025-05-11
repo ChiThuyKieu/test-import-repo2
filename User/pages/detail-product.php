@@ -2,13 +2,56 @@
 include '../config.php';
 global $conn;
 $id_customer = $_SESSION['id'] ?? NULL;
-$id = $_GET['id'];
+$id_prod = $_GET['id'];
 $stmt = $conn->prepare('SELECT p.*, pi.*, c.name AS name_category, c.id AS id_category FROM products p LEFT JOIN product_images pi ON p.id = pi.product_id JOIN categories c ON p.category_id = c.id WHERE p.id = ?');
-$stmt->bind_param('i', $id);
+$stmt->bind_param('i', $id_prod);
 $stmt->execute();
 $result = $stmt->get_result();
 $prod = $result->fetch_assoc();
 $stmt->close();
+
+// add to bags
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
+    $size = $_POST['size'] ?? '';
+    $color = $_POST['color'] ?? '';
+    $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;
+
+    // Check if a user is logged in
+    if (!isset($_SESSION['id']) || $id_customer == NULL) {
+        // User is not logged in, redirect to login page
+        header('Location: signin.php?id_prod=' . $id_prod . '99999999999999999999');
+        exit;
+    }
+
+    // Check product availability and stock
+    $stmt = $conn->prepare("SELECT quantity_received, sold FROM products WHERE id = ?");
+    $stmt->bind_param("i", $id_prod);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 0) {
+        die('Product not found');
+    }
+
+    $product = $result->fetch_assoc();
+
+    if ($quantity > ($product['quantity_received'] - $product['sold'])) {
+        die('Not enough stock available');
+    }
+
+    // Add to the bag table
+    $stmt = $conn->prepare("INSERT INTO bags (customer_account_id, product_id, size, quantity, color) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("iisis", $id_customer, $id_prod, $size, $quantity, $color);
+
+    if (!$stmt->execute()) {
+        die('Failed to add product to bag: ' . $conn->error);
+    }
+
+    $stmt->close();
+    header('Location: detail-product.php?id=' . $id_prod);
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -39,6 +82,15 @@ $stmt->close();
         <div class="bag">
             <a href="bag.php">
                 <img class="bag-img" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag">
+                <?php
+                if ($id_customer == NULL) {
+                    echo '<span class="bag-count">0</span>';
+                } else {
+                    $count = $conn->query('SELECT COUNT(*) AS total FROM bags WHERE customer_account_id = ' . $id_customer);
+                    $count_row = $count->fetch_assoc();
+                    echo '<span class="bag-count">' . $count_row['total'] . '</span>';
+                }
+                ?>
             </a>
         </div>
         <div class="login-out">
@@ -60,9 +112,9 @@ $stmt->close();
                             <p class="user_name">' . $result['last_name'] . ' ' . $result['first_name'] . '</p>';
 
                 if ($result['image_url'] == NULL || $result['image_url'] == "") {
-                    echo '<img class="user-img" src="../assets/IMG_VID/icon/user2.png" alt="user_img">';
+                    echo '<img class="user-img" src="../assets/IMG_VID/icon/user2.png" alt="user_img_NULL">';
                 } else {
-                    echo '<img class="user-img" src="assets/customer_images/' . $result['image_url'] . '" alt="user_img">';
+                    echo '<img class="user-img" src="../../assets/customer_images/' . $result['image_url'] . '" alt="user_img_NOT_NULL">';
                 }
             }
             echo '</a>';
@@ -102,9 +154,9 @@ $stmt->close();
             <h1 class="product-title"><?= $prod['name'] ?></h1>
 
             <div class="product-price">
-                <?php if ($prod['price'] && $prod['price'] < $prod['price']) { ?>
+                <?php if ($prod['price'] && $prod['discount_price'] < $prod['price']) { ?>
                     <span class="original-price">$<?= number_format($prod['price'], 2) ?></span>
-                    <span class="sale-price">$<?= number_format($prod['price'], 2) ?></span>
+                    <span class="sale-price">$<?= number_format($prod['discount_price'], 2) ?></span>
                 <?php } else { ?>
                     <span class="current-price">$<?= number_format($prod['price'], 2) ?></span>
                 <?php } ?>
@@ -133,55 +185,79 @@ $stmt->close();
                 <p><?= $prod['description'] ?></p>
             </div>
 
-            <!-- Product Options -->
-            <div class="product-options">
-                <?php if ($prod['has_sizes'] ?? false) { ?>
-                    <div class="option-group">
-                        <label for="size">Size:</label>
-                        <div class="size-options">
-                            <button class="size-option" data-size="S">S</button>
-                            <button class="size-option" data-size="M">M</button>
-                            <button class="size-option" data-size="L">L</button>
-                            <button class="size-option" data-size="XL">XL</button>
-                        </div>
-                        <input type="hidden" id="selected-size" name="size" value="">
-                    </div>
-                <?php } ?>
+            <!-- Product Options Form -->
+            <form method="POST" action="">
+                <input type="hidden" name="product_id" value="<?= $id ?>">
 
-                <?php if ($prod['has_colors'] ?? false) { ?>
-                    <div class="option-group">
-                        <label for="color">Color:</label>
-                        <div class="color-options">
-                            <button class="color-option" style="background-color: #000000;" data-color="Black"></button>
-                            <button class="color-option" style="background-color: #FFFFFF; border: 1px solid #ddd;"
-                                    data-color="White"></button>
-                            <button class="color-option" style="background-color: #FF0000;" data-color="Red"></button>
-                            <button class="color-option" style="background-color: #0000FF;" data-color="Blue"></button>
+                <div class="product-options">
+                    <?php if ($prod['size'] ?? false) { ?>
+                        <div class="option-group">
+                            <label for="size">Size:</label>
+                            <div class="size-options">
+                                <?php
+                                $sizes = explode(',', $prod['size']);
+                                foreach ($sizes as $size) {
+                                    $size = trim($size);
+                                    echo '<label class="size-option">
+                                <input type="radio" name="size" value="' . $size . '" required hidden>
+                                <span>' . $size . '</span>
+                              </label>';
+                                }
+                                ?>
+                            </div>
                         </div>
-                        <input type="hidden" id="selected-color" name="color" value="">
-                    </div>
-                <?php } ?>
+                    <?php } ?>
 
-                <div class="option-group">
-                    <label for="quantity">Quantity:</label>
-                    <div class="quantity-selector">
-                        <button class="quantity-btn minus" onclick="updateQuantity(-1)">-</button>
-                        <input type="number" id="quantity" name="quantity" value="1" min="1"
-                               max="<?= $prod['stock'] ?? 10 ?>">
-                        <button class="quantity-btn plus" onclick="updateQuantity(1)">+</button>
+                    <?php if ($prod['color'] ?? false) { ?>
+                        <div class="option-group">
+                            <label for="color">Color:</label>
+                            <div class="color-options">
+                                <?php
+                                $colors = explode(',', $prod['color']);
+                                $colorCodes = [
+                                    'Black' => '#000000',
+                                    'White' => '#eaeaea',
+                                    'Red' => '#ff4c4c',
+                                    'Blue' => '#00c4ff'
+                                ];
+
+                                foreach ($colors as $color) {
+                                    $color = trim($color);
+                                    $colorStyle = isset($colorCodes[$color]) ?
+                                        'background-color: ' . $colorCodes[$color] . ';' :
+                                        'background-color: ' . $color . ';';
+
+                                    $border = ($color == 'White') ? 'border: 1px solid #ddd;' : '';
+
+                                    echo '<label class="color-option" style="' . $colorStyle . $border . '">
+                                <input type="radio" name="color" value="' . $color . '" required hidden>
+                                <span class="sr-only">' . $color . '</span>
+                              </label>';
+                                }
+                                ?>
+                            </div>
+                        </div>
+                    <?php } ?>
+
+                    <div class="option-group">
+                        <label for="quantity">Quantity:</label>
+                        <div class="quantity-selector">
+                            <input type="number" id="quantity" name="quantity" value="1" min="1"
+                                   max="<?= $prod['quantity_received'] - $prod['sold'] ?>" required>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Add to Cart Button -->
-            <div class="product-actions">
-                <button class="add-to-cart-btn" onclick="addToCart(<?= $id ?>)">
-                    <i class="fas fa-shopping-cart"></i> Add to Cart
-                </button>
-                <button class="wishlist-btn" onclick="">
-                    <i class="far fa-heart"></i>
-                </button>
-            </div>
+                <!-- Add to Cart Button -->
+                <div class="product-actions">
+                    <button type="submit" class="add-to-cart-btn" name="add_to_bag">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button type="button" class="wishlist-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </form>
 
             <!-- Product Meta Information -->
             <div class="product-meta">
@@ -208,7 +284,7 @@ $stmt->close();
             <!-- Social Sharing -->
             <div class="social-sharing">
                 <span>Share: </span>
-                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.facebook.com/thaiquanghieuu" class="social-icon"><i class="fab fa-facebook-f"></i></a>
                 <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
                 <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
                 <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
