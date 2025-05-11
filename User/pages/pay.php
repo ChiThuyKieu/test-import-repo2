@@ -394,6 +394,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <img class="nation_icon" src="../assets/IMG_VID/icon/VN.png" alt="nation">
                 </div>
                 <p class="payment-method_text">PAYMENT METHOD</p>
+                <span class="payment-method_question"><a
+                            href="payment(cards).php">do you want to add payment method ?</a></span>
+
                 <div class="payment-method_select">
                     <select id="payment_method_available" name="payment_method_available" required>
                         <?php foreach ($payment_methods as $method): ?>

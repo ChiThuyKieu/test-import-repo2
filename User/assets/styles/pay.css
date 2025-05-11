@@ -444,6 +444,10 @@
     font-weight: 700;
 }
 
+.payment-method_question {
+    margin: 0 0 10px;
+}
+
 .payment-method_select select {
     width: 17.36111vw;
     height: auto;

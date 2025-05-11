@@ -5,11 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="merge &quot;HO&quot; and &quot;SANG&quot;">
-      <change afterPath="$PROJECT_DIR$/assets/customer_images/profile_1746937173.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/order.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/order.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/statistic.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/statistic.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/order-detail.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/order-detail.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,7 +50,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging main",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "C:/xampp/htdocs/sgu-coursework-web/user/assets/styles",
@@ -125,7 +121,7 @@
       <workItem from="1746765061267" duration="3124000" />
       <workItem from="1746853073030" duration="12442000" />
       <workItem from="1746870556727" duration="22324000" />
-      <workItem from="1746924378908" duration="21176000" />
+      <workItem from="1746924378908" duration="23326000" />
     </task>
     <task id="LOCAL-00001" summary="merge &quot;HO&quot; and &quot;SANG&quot;">
       <option name="closed" value="true" />
@@ -135,7 +131,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746876400512</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="merge &quot;HO&quot; and &quot;SANG&quot;">
+      <option name="closed" value="true" />
+      <created>1746948276433</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746948276433</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

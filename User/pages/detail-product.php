@@ -28,26 +28,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     $stmt->bind_param("i", $id_prod);
     $stmt->execute();
     $result = $stmt->get_result();
-
     if ($result->num_rows === 0) {
         die('Product not found');
     }
-
     $product = $result->fetch_assoc();
-
     if ($quantity > ($product['quantity_received'] - $product['sold'])) {
         die('Not enough stock available');
     }
 
-    // Add to the bag table
-    $stmt = $conn->prepare("INSERT INTO bags (customer_account_id, product_id, size, quantity, color) VALUES (?, ?, ?, ?, ?)");
-    $stmt->bind_param("iisis", $id_customer, $id_prod, $size, $quantity, $color);
 
-    if (!$stmt->execute()) {
-        die('Failed to add product to bag: ' . $conn->error);
+    // check bag already exits (same color, size)
+    $stmt = $conn->prepare('SELECT * FROM bags WHERE customer_account_id = ? AND size = ? AND color = ?');
+    $stmt->bind_param("iss", $id_customer, $size, $color);
+    if($stmt->execute()){
+        $result = $stmt->get_result();
+        if ($result->num_rows>0){
+            $row = $result->fetch_assoc();
+            $newQuantity = $row['quantity'] + $quantity;
+            $updateQ = $conn->prepare("UPDATE bags SET quantity = ? WHERE customer_account_id = ? AND size = ? AND color = ?");
+            $updateQ->bind_param("iiss", $newQuantity, $id_customer, $size, $color);
+            $updateQ->execute();
+        } else {
+            // Add to the bag table
+            $stmt = $conn->prepare("INSERT INTO bags (customer_account_id, product_id, size, quantity, color) VALUES (?, ?, ?, ?, ?)");
+            $stmt->bind_param("iisis", $id_customer, $id_prod, $size, $quantity, $color);
+        
+            if (!$stmt->execute()) {
+                die('Failed to add product to bag: ' . $conn->error);
+            }
+            $stmt->close();
+        }
     }
-
-    $stmt->close();
     header('Location: detail-product.php?id=' . $id_prod);
     exit();
 }
@@ -68,21 +79,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
 </head>
 
 <body>
-<div class="header-toolbar">
-    <div class="logo">
-        <a href="../../index.php">
-            <!--            <img class="logo-img" src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo">-->
-            Back
-        </a>
-    </div>
-    <div class="slogan">
-        <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
-    </div>
-    <div class="right">
-        <div class="bag">
-            <a href="bag.php">
-                <img class="bag-img" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag">
-                <?php
+    <div class="header-toolbar">
+        <div class="logo">
+            <a href="../../index.php">
+                <!--            <img class="logo-img" src="../assets/IMG_VID/LOGO/LOGO.PNG" alt="Logo">-->
+                Back
+            </a>
+        </div>
+        <div class="slogan">
+            <h1>PROTECT YOUR FEET | IMPROVE YOUR FASHION</h1>
+        </div>
+        <div class="right">
+            <div class="bag">
+                <a href="bag.php">
+                    <img class="bag-img" src="../assets/IMG_VID/icon/gio_hang.png" alt="bag">
+                    <?php
                 if ($id_customer == NULL) {
                     echo '<span class="bag-count">0</span>';
                 } else {
@@ -91,10 +102,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                     echo '<span class="bag-count">' . $count_row['total'] . '</span>';
                 }
                 ?>
-            </a>
-        </div>
-        <div class="login-out">
-            <?php
+                </a>
+            </div>
+            <div class="login-out">
+                <?php
             if ($id_customer == NULL) {
                 echo '
                             <a href="signin.php">
@@ -119,20 +130,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
             }
             echo '</a>';
             ?>
+            </div>
         </div>
     </div>
-</div>
 
-<div class="container">
-    <!-- Product Detail Section -->
-    <div class="product-detail">
-        <!-- Product Images Gallery -->
-        <div class="product-gallery">
-            <div class="main-image">
-                <img src="../../assets/shoes-img/<?= $prod['image_url'] ?>" alt="<?= $prod['name'] ?>" id="mainImage">
-            </div>
-            <div class="thumbnail-container">
-                <?php
+    <div class="container">
+        <!-- Product Detail Section -->
+        <div class="product-detail">
+            <!-- Product Images Gallery -->
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="../../assets/shoes-img/<?= $prod['image_url'] ?>" alt="<?= $prod['name'] ?>"
+                        id="mainImage">
+                </div>
+                <div class="thumbnail-container">
+                    <?php
                 // Reset result pointer
                 $stmt = $conn->prepare('SELECT * FROM product_images WHERE product_id = ?');
                 $stmt->bind_param('i', $id_prod);
@@ -146,24 +158,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                               </div>';
                 }
                 ?>
+                </div>
             </div>
-        </div>
 
-        <!-- Product Information -->
-        <div class="product-info">
-            <h1 class="product-title"><?= $prod['name'] ?></h1>
+            <!-- Product Information -->
+            <div class="product-info">
+                <h1 class="product-title"><?= $prod['name'] ?></h1>
 
-            <div class="product-price">
-                <?php if ($prod['price'] && $prod['discount_price'] < $prod['price']) { ?>
+                <div class="product-price">
+                    <?php if ($prod['price'] && $prod['discount_price'] < $prod['price']) { ?>
                     <span class="original-price">$<?= number_format($prod['price'], 2) ?></span>
                     <span class="sale-price">$<?= number_format($prod['discount_price'], 2) ?></span>
-                <?php } else { ?>
+                    <?php } else { ?>
                     <span class="current-price">$<?= number_format($prod['price'], 2) ?></span>
-                <?php } ?>
-            </div>
+                    <?php } ?>
+                </div>
 
-            <div class="product-rating">
-                <?php
+                <div class="product-rating">
+                    <?php
                 $rating = $prod['rating'] ?? 4.5; // Default to 4.5 if not available
                 $fullStars = floor($rating);
                 $halfStar = $rating - $fullStars >= 0.5;
@@ -178,19 +190,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                     }
                 }
                 ?>
-                <span class="rating-count">(<?= $prod['review_count'] ?? 0 ?> reviews)</span>
-            </div>
+                    <span class="rating-count">(<?= $prod['review_count'] ?? 0 ?> reviews)</span>
+                </div>
 
-            <div class="product-description">
-                <p><?= $prod['description'] ?></p>
-            </div>
+                <div class="product-description">
+                    <p><?= $prod['description'] ?></p>
+                </div>
 
-            <!-- Product Options Form -->
-            <form method="POST" action="">
-                <input type="hidden" name="product_id" value="<?= $id_prod ?>">
+                <!-- Product Options Form -->
+                <form method="POST" action="">
+                    <input type="hidden" name="product_id" value="<?= $id_prod ?>">
 
-                <div class="product-options">
-                    <?php if ($prod['size'] ?? false) { ?>
+                    <div class="product-options">
+                        <?php if ($prod['size'] ?? false) { ?>
                         <div class="option-group">
                             <label for="size">Size:</label>
                             <div class="size-options">
@@ -206,9 +218,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                 ?>
                             </div>
                         </div>
-                    <?php } ?>
+                        <?php } ?>
 
-                    <?php if ($prod['color'] ?? false) { ?>
+                        <?php if ($prod['color'] ?? false) { ?>
                         <div class="option-group">
                             <label for="color">Color:</label>
                             <div class="color-options">
@@ -239,101 +251,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                 ?>
                             </div>
                         </div>
-                    <?php } ?>
+                        <?php } ?>
 
-                    <div class="option-group">
-                        <label for="quantity">Quantity:</label>
-                        <div class="quantity-selector">
-                            <input type="number" id="quantity" name="quantity" value="1" min="1"
-                                   max="<?= $prod['quantity_received'] - $prod['sold'] ?>" required>
+                        <div class="option-group">
+                            <label for="quantity">Quantity:</label>
+                            <div class="quantity-selector">
+                                <input type="number" id="quantity" name="quantity" value="1" min="1"
+                                    max="<?= $prod['quantity_received'] - $prod['sold'] ?>" required>
+                            </div>
                         </div>
+                    </div>
+
+                    <!-- Add to Cart Button -->
+                    <div class="product-actions">
+                        <button type="submit" class="add-to-cart-btn" name="add_to_bag">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button type="button" class="wishlist-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Product Meta Information -->
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>In Stock</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Shipping</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-undo"></i>
+                        <span>30-Day Returns</span>
                     </div>
                 </div>
 
-                <!-- Add to Cart Button -->
-                <div class="product-actions">
-                    <button type="submit" class="add-to-cart-btn" name="add_to_bag">
-                        <i class="fas fa-shopping-cart"></i> Add to Cart
-                    </button>
-                    <button type="button" class="wishlist-btn">
-                        <i class="far fa-heart"></i>
-                    </button>
+                <!-- Product Categories and Tags -->
+                <div class="product-categories">
+                    <span>Category: </span>
+                    <a
+                        href="../../?category_id=<?= $prod['id_category'] ?>"><?= $prod['name_category'] ?? 'Uncategorized' ?></a>
                 </div>
-            </form>
 
-            <!-- Product Meta Information -->
-            <div class="product-meta">
-                <div class="meta-item">
-                    <i class="fas fa-check-circle"></i>
-                    <span>In Stock</span>
+                <!-- Social Sharing -->
+                <div class="social-sharing">
+                    <span>Share: </span>
+                    <a href="https://www.facebook.com/thaiquanghieuu" class="social-icon"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
                 </div>
-                <div class="meta-item">
-                    <i class="fas fa-truck"></i>
-                    <span>Free Shipping</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-undo"></i>
-                    <span>30-Day Returns</span>
-                </div>
-            </div>
-
-            <!-- Product Categories and Tags -->
-            <div class="product-categories">
-                <span>Category: </span>
-                <a href="../../?category_id=<?= $prod['id_category'] ?>"><?= $prod['name_category'] ?? 'Uncategorized' ?></a>
-            </div>
-
-            <!-- Social Sharing -->
-            <div class="social-sharing">
-                <span>Share: </span>
-                <a href="https://www.facebook.com/thaiquanghieuu" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
-                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
-    </div>
 
-    <!-- Product Tabs -->
-    <div class="product-tabs">
-        <div class="tabs-header">
-            <button class="tab-btn active" data-tab="description">Description</button>
-            <button class="tab-btn" data-tab="specifications">Specifications</button>
-            <button class="tab-btn" data-tab="reviews">Reviews</button>
-        </div>
-        <div class="tabs-content">
-            <div class="tab-panel active" id="description">
-                <h3>Product Description</h3>
-                <p><?= $prod['long_description'] ?? $prod['description'] ?></p>
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
             </div>
-            <div class="tab-panel" id="specifications">
-                <h3>Product Specifications</h3>
-                <table class="specs-table">
-                    <tr>
-                        <th>Dimensions</th>
-                        <td><?= $prod['dimensions'] ?? 'N/A' ?></td>
-                    </tr>
-                    <tr>
-                        <th>Weight</th>
-                        <td><?= $prod['weight'] ?? 'N/A' ?> kg</td>
-                    </tr>
-                    <tr>
-                        <th>Materials</th>
-                        <td><?= $prod['materials'] ?? 'N/A' ?></td>
-                    </tr>
-                    <tr>
-                        <th>Warranty</th>
-                        <td><?= $prod['warranty'] ?? '1 year' ?></td>
-                    </tr>
-                </table>
-            </div>
-            <div class="tab-panel" id="reviews">
-                <h3>Customer Reviews</h3>
-                <div class="reviews-summary">
-                    <div class="average-rating">
-                        <span class="rating-value"><?= $prod['rating'] ?? '4.5' ?></span>
-                        <div class="stars">
-                            <?php
+            <div class="tabs-content">
+                <div class="tab-panel active" id="description">
+                    <h3>Product Description</h3>
+                    <p><?= $prod['long_description'] ?? $prod['description'] ?></p>
+                </div>
+                <div class="tab-panel" id="specifications">
+                    <h3>Product Specifications</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Dimensions</th>
+                            <td><?= $prod['dimensions'] ?? 'N/A' ?></td>
+                        </tr>
+                        <tr>
+                            <th>Weight</th>
+                            <td><?= $prod['weight'] ?? 'N/A' ?> kg</td>
+                        </tr>
+                        <tr>
+                            <th>Materials</th>
+                            <td><?= $prod['materials'] ?? 'N/A' ?></td>
+                        </tr>
+                        <tr>
+                            <th>Warranty</th>
+                            <td><?= $prod['warranty'] ?? '1 year' ?></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tab-panel" id="reviews">
+                    <h3>Customer Reviews</h3>
+                    <div class="reviews-summary">
+                        <div class="average-rating">
+                            <span class="rating-value"><?= $prod['rating'] ?? '4.5' ?></span>
+                            <div class="stars">
+                                <?php
                             $rating = $prod['rating'] ?? 4.5;
                             $fullStars = floor($rating);
                             $halfStar = $rating - $fullStars >= 0.5;
@@ -348,95 +362,96 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                                 }
                             }
                             ?>
-                        </div>
-                        <span class="review-count"><?= $prod['review_count'] ?? '0' ?> reviews</span>
-                    </div>
-                </div>
-
-                <!-- Sample Reviews - In a real application, you would fetch these from the database -->
-                <div class="reviews-list">
-                    <div class="review-item">
-                        <div class="reviewer-info">
-                            <img src="../../assets/default-image.webp" alt="Reviewer" class="reviewer-avatar">
-                            <div class="reviewer-details">
-                                <h4>John Doe</h4>
-                                <div class="review-date">June 15, 2023</div>
                             </div>
-                        </div>
-                        <div class="review-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <div class="review-content">
-                            <p>Great product! Exactly as described and arrived quickly. Would definitely recommend.</p>
+                            <span class="review-count"><?= $prod['review_count'] ?? '0' ?> reviews</span>
                         </div>
                     </div>
 
-                    <div class="review-item">
-                        <div class="reviewer-info">
-                            <img src="../../assets/default-image.webp" alt="Reviewer" class="reviewer-avatar">
-                            <div class="reviewer-details">
-                                <h4>Jane Smith</h4>
-                                <div class="review-date">May 28, 2023</div>
+                    <!-- Sample Reviews - In a real application, you would fetch these from the database -->
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <img src="../../assets/default-image.webp" alt="Reviewer" class="reviewer-avatar">
+                                <div class="reviewer-details">
+                                    <h4>John Doe</h4>
+                                    <div class="review-date">June 15, 2023</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-content">
+                                <p>Great product! Exactly as described and arrived quickly. Would definitely recommend.
+                                </p>
                             </div>
                         </div>
-                        <div class="review-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                        </div>
-                        <div class="review-content">
-                            <p>Good quality for the price. Shipping was a bit slow but the product itself is
-                                excellent.</p>
+
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <img src="../../assets/default-image.webp" alt="Reviewer" class="reviewer-avatar">
+                                <div class="reviewer-details">
+                                    <h4>Jane Smith</h4>
+                                    <div class="review-date">May 28, 2023</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="review-content">
+                                <p>Good quality for the price. Shipping was a bit slow but the product itself is
+                                    excellent.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Write a Review Form -->
-                <div class="write-review">
-                    <h3>Write a Review</h3>
-                    <form id="review-form" action="" method="post">
-                        <input type="hidden" name="product_id" value="<?= $id_prod ?>">
+                    <!-- Write a Review Form -->
+                    <div class="write-review">
+                        <h3>Write a Review</h3>
+                        <form id="review-form" action="" method="post">
+                            <input type="hidden" name="product_id" value="<?= $id_prod ?>">
 
-                        <div class="form-group">
-                            <label for="rating">Your Rating:</label>
-                            <div class="rating-selector">
-                                <i class="far fa-star" data-rating="1"></i>
-                                <i class="far fa-star" data-rating="2"></i>
-                                <i class="far fa-star" data-rating="3"></i>
-                                <i class="far fa-star" data-rating="4"></i>
-                                <i class="far fa-star" data-rating="5"></i>
+                            <div class="form-group">
+                                <label for="rating">Your Rating:</label>
+                                <div class="rating-selector">
+                                    <i class="far fa-star" data-rating="1"></i>
+                                    <i class="far fa-star" data-rating="2"></i>
+                                    <i class="far fa-star" data-rating="3"></i>
+                                    <i class="far fa-star" data-rating="4"></i>
+                                    <i class="far fa-star" data-rating="5"></i>
+                                </div>
+                                <input type="hidden" name="rating" id="rating-value" value="0">
                             </div>
-                            <input type="hidden" name="rating" id="rating-value" value="0">
-                        </div>
 
-                        <div class="form-group">
-                            <label for="review-title">Review Title:</label>
-                            <input type="text" id="review-title" name="title" required>
-                        </div>
+                            <div class="form-group">
+                                <label for="review-title">Review Title:</label>
+                                <input type="text" id="review-title" name="title" required>
+                            </div>
 
-                        <div class="form-group">
-                            <label for="review-content">Your Review:</label>
-                            <textarea id="review-content" name="content" rows="5" required></textarea>
-                        </div>
+                            <div class="form-group">
+                                <label for="review-content">Your Review:</label>
+                                <textarea id="review-content" name="content" rows="5" required></textarea>
+                            </div>
 
-                        <button type="submit" class="submit-review-btn">Submit Review</button>
-                    </form>
+                            <button type="submit" class="submit-review-btn">Submit Review</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Related Products -->
-    <div class="related-products">
-        <h2>You May Also Like</h2>
-        <div class="products-grid">
-            <?php
+        <!-- Related Products -->
+        <div class="related-products">
+            <h2>You May Also Like</h2>
+            <div class="products-grid">
+                <?php
             // Fetch related products
             $stmt = $conn->prepare('
                                     SELECT p.*, pi.image_url 
@@ -461,16 +476,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                     <a href="detail-product.php?id=<?= $rel_prod['id'] ?>">
                         <div class="product-image">
                             <img src="../../assets/shoes-img/<?= $rel_prod['image_url'] ?>"
-                                 alt="<?= $rel_prod['name'] ?>">
+                                alt="<?= $rel_prod['name'] ?>">
                         </div>
                         <div class="product-details">
                             <h3 class="product-title"><?= $rel_prod['name'] ?></h3>
                             <div class="product-price">
                                 <?php if ($rel_prod['price'] && $rel_prod['price'] < $rel_prod['price']) { ?>
-                                    <span class="original-price">$<?= number_format($rel_prod['price'], 2) ?></span>
-                                    <span class="sale-price">$<?= number_format($rel_prod['price'], 2) ?></span>
+                                <span class="original-price">$<?= number_format($rel_prod['price'], 2) ?></span>
+                                <span class="sale-price">$<?= number_format($rel_prod['price'], 2) ?></span>
                                 <?php } else { ?>
-                                    <span class="current-price">$<?= number_format($rel_prod['price'], 2) ?></span>
+                                <span class="current-price">$<?= number_format($rel_prod['price'], 2) ?></span>
                                 <?php } ?>
                             </div>
                         </div>
@@ -480,67 +495,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                 <?php
             }
             ?>
+            </div>
         </div>
     </div>
-</div>
-<!-- footer -->
-<footer class="footer">
-    <div class="footer-container">
-        <div class="footer-column">
-            <h3>Resources</h3>
-            <ul>
-                <li><a href="#">Find A Store</a></li>
-                <li><a href="#">Become A Member</a></li>
-                <li><a href="#">Running Shoe Finder</a></li>
-                <li><a href="#">Send Us Feedback</a></li>
-            </ul>
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Find A Store</a></li>
+                    <li><a href="#">Become A Member</a></li>
+                    <li><a href="#">Running Shoe Finder</a></li>
+                    <li><a href="#">Send Us Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">Get Help</a></li>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Payment Options</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Nike</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Impact</a></li>
+                    <li><a href="#">Report a Concern</a></li>
+                </ul>
+            </div>
         </div>
 
-        <div class="footer-column">
-            <h3>Help</h3>
-            <ul>
-                <li><a href="#">Get Help</a></li>
-                <li><a href="#">Order Status</a></li>
-                <li><a href="#">Delivery</a></li>
-                <li><a href="#">Returns</a></li>
-                <li><a href="#">Payment Options</a></li>
-                <li><a href="#">Contact Us</a></li>
-            </ul>
-        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                © 2025 Nike, Inc. All rights reserved
+            </div>
 
-        <div class="footer-column">
-            <h3>Company</h3>
-            <ul>
-                <li><a href="#">About Nike</a></li>
-                <li><a href="#">News</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Investors</a></li>
-                <li><a href="#">Sustainability</a></li>
-                <li><a href="#">Impact</a></li>
-                <li><a href="#">Report a Concern</a></li>
-            </ul>
-        </div>
-    </div>
+            <div class="footer-links">
+                <a href="#">Guides</a>
+                <a href="#">Terms of Sale</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Nike Privacy Policy</a>
+            </div>
 
-    <div class="footer-bottom">
-        <div class="footer-copyright">
-            © 2025 Nike, Inc. All rights reserved
+            <div class="language-selector">
+                <span class="globe-icon">🌐</span>
+                <span>Vietnam</span>
+            </div>
         </div>
-
-        <div class="footer-links">
-            <a href="#">Guides</a>
-            <a href="#">Terms of Sale</a>
-            <a href="#">Terms of Use</a>
-            <a href="#">Nike Privacy Policy</a>
-        </div>
-
-        <div class="language-selector">
-            <span class="globe-icon">🌐</span>
-            <span>Vietnam</span>
-        </div>
-    </div>
-</footer>
-<script>
+    </footer>
+    <script>
     // Image Gallery
     function changeImage(src) {
         document.getElementById('mainImage').src = src;
@@ -564,7 +579,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     // Size Selection
     const sizeOptions = document.querySelectorAll('.size-option');
     sizeOptions.forEach(option => {
-        option.addEventListener('click', function () {
+        option.addEventListener('click', function() {
             // Remove active class from all options
             sizeOptions.forEach(opt => opt.classList.remove('active'));
 
@@ -579,7 +594,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     // Color Selection
     const colorOptions = document.querySelectorAll('.color-option');
     colorOptions.forEach(option => {
-        option.addEventListener('click', function () {
+        option.addEventListener('click', function() {
             // Remove active class from all options
             colorOptions.forEach(opt => opt.classList.remove('active'));
 
@@ -596,7 +611,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     const tabPanels = document.querySelectorAll('.tab-panel');
 
     tabButtons.forEach(button => {
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function() {
             // Remove active class from all buttons and panels
             tabButtons.forEach(btn => btn.classList.remove('active'));
             tabPanels.forEach(panel => panel.classList.remove('active'));
@@ -613,7 +628,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
     // Rating Selector
     const ratingStars = document.querySelectorAll('.rating-selector i');
     ratingStars.forEach(star => {
-        star.addEventListener('mouseover', function () {
+        star.addEventListener('mouseover', function() {
             const rating = parseInt(this.dataset.rating);
 
             // Highlight stars on hover
@@ -626,7 +641,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
             });
         });
 
-        star.addEventListener('mouseout', function () {
+        star.addEventListener('mouseout', function() {
             const currentRating = parseInt(document.getElementById('rating-value').value);
 
             // Reset stars to current rating
@@ -639,7 +654,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
             });
         });
 
-        star.addEventListener('click', function () {
+        star.addEventListener('click', function() {
             const rating = parseInt(this.dataset.rating);
             document.getElementById('rating-value').value = rating;
 
@@ -653,7 +668,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
             });
         });
     });
-</script>
+    </script>
 </body>
 
 </html>
