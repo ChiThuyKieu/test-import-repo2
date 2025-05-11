@@ -206,11 +206,11 @@ include '../includes/admin-check.php'
              while ($row = $result->fetch_assoc()) {
                  if (empty($row['name'])) {
                      $name = $row['first_name'] . ' ' . $row['last_name'];
-                     $phonee = $row['phonee'];
+                     $phonee = $row['phone'];
                  }
                  else{
                      $name =$row['name'];
-                     $phonee = $row['phone'];
+                     $phonee = $row['phonee'];
                  }
             
                  echo '

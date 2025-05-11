@@ -34,7 +34,6 @@ function getTopCustomers($startDate = null, $endDate = null)
             SUM(o.total_amount) as total_purchase
             FROM customer_info_details c
             JOIN orders o ON c.id = o.customer_account_id	
-            JOIN order_items oi ON o.id = oi.order_id
             WHERE o.status = 'Delivered'";
     
     // Add date filter if provided
@@ -71,7 +70,8 @@ function getCustomerOrders($customerId, $startDate = null, $endDate = null)
                 orders o
                 JOIN order_items oi ON o.id = oi.order_id
             WHERE 
-                o.customer_account_id = ? AND o.status = 'Delivered'";
+                o.customer_account_id = ? AND o.status = 'Delivered'
+                GROUP BY o.id, o.order_date, o.total_amount, o.status";
     
     // Add date filter if provided
     if ($startDate && $endDate) {

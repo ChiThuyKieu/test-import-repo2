@@ -33,12 +33,12 @@ function getOrderDetails($orderId)
     $sql = "SELECT 
                 o.id,
                 o.order_date,
-                o.total_amount,
+                o.total_amount ,
                 o.status,
                 c.first_name,
                 c.last_name,
-                c.phone,
-                sum(o.total_amount) as total_amount
+                c.phone
+               
             FROM 
                 orders o
             JOIN 
@@ -61,7 +61,7 @@ function getOrderItems($orderId)
     oi.product_id,
     oi.quantity,
     oi.price,
-    o.total_amount as subtotal,
+    oi.quantity * oi.price AS subtotal,
     p.name,
     p.brand,
     CONCAT('../../../assets/shoes-img/', pi.image_url) AS image_url
