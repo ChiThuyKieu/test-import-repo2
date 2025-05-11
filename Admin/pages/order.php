@@ -141,13 +141,18 @@ include '../includes/admin-check.php'
              $from_date = $_GET['from_date'] ?? '';
              $to_date = $_GET['to_date'] ?? '';
              $address = $_GET['address'] ?? '';
-             $sql = "SELECT *, o.id as orderid, o.status as order_status, 
-             o.total_amount as total , c.phone as phonee 
+                // Kiểm tra và xử lý dữ liệu đầu vào
+             $sql = "SELECT  o.id as orderid, o.status as order_status, 
+             o.total_amount as total , c.phone as phonee, o.order_date, o.shipping_address,
+             c.first_name, c.last_name, o.name ,
+             GROUP_CONCAT(d.product_id SEPARATOR ', ') AS product_ids
          FROM orders o 
          JOIN customer_info_details c ON o.customer_account_id = c.id
          Join order_items d ON o.id = d.order_id
+        WHERE 1
+         GROUP BY o.id
+         order by o.id desc";
         
-         WHERE 1";
  
  $params = [];
  $types = "";
@@ -201,11 +206,11 @@ include '../includes/admin-check.php'
              while ($row = $result->fetch_assoc()) {
                  if (empty($row['name'])) {
                      $name = $row['first_name'] . ' ' . $row['last_name'];
-                     $phonee = $row['phone'];
+                     $phonee = $row['phonee'];
                  }
                  else{
                      $name =$row['name'];
-                     $phonee = $row['phonee'];
+                     $phonee = $row['phone'];
                  }
             
                  echo '

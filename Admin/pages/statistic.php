@@ -289,7 +289,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
                                     <?php echo htmlspecialchars($customer['last_name']); ?><br>
                                     <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
                                 </td>
-                                <td colspan="5"><strong>Order List (Delivered Only)</strong></td>
+                                <td colspan="5"><strong>Order List </strong></td>
                             </tr>
 
                             <?php foreach ($customer['orders'] as $order): ?>
