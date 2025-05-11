@@ -62,6 +62,7 @@ function getOrderItems($orderId)
     oi.quantity,
     oi.price,
     oi.quantity * oi.price AS subtotal,
+    o.payment_method,
     p.name,
     p.brand,
     CONCAT('../../../assets/shoes-img/', pi.image_url) AS image_url
@@ -73,6 +74,7 @@ JOIN
     orders o ON oi.order_id = o.id
 LEFT JOIN 
     product_images pi ON p.id = pi.product_id
+
 WHERE 
     oi.order_id = ?
 GROUP BY oi.product_id";  // Thêm GROUP BY để tránh trùng lặp
@@ -99,6 +101,7 @@ $formattedDate = date('d/m/Y ', strtotime($order['order_date']));
 $totalItems = 0;
 foreach ($orderItems as $item) {
     $totalItems += $item['quantity'];
+    $paymentMethod = $item['payment_method'];
 }
 
 
@@ -586,6 +589,10 @@ $statusColor = isset($statusColors[$order['status']]) ? $statusColors[$order['st
                                     <?php echo $order['status']; ?>
                                 </span>
                     </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Payment method:</div>
+                    <div class="info-value"><?php echo $paymentMethod ; ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Total Items:</div>

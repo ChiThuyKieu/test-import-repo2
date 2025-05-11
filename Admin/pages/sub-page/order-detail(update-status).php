@@ -59,6 +59,7 @@ function getOrderItems($orderId)
                 oi.product_id,
                 oi.quantity,
                 oi.price,
+                o.payment_method,
                 (oi.quantity * oi.price) as subtotal,
                 p.name,
                 p.brand,
@@ -69,6 +70,7 @@ function getOrderItems($orderId)
                 products p ON oi.product_id = p.id
             LEFT JOIN 
                 product_images pi ON p.id = pi.product_id
+            Join orders o on oi.order_id = o.id
             WHERE 
                 oi.order_id = ?
             GROUP BY 
@@ -98,6 +100,7 @@ $subtotal = 0;
 foreach ($orderItems as $item) {
     $totalItems += $item['quantity'];
     $subtotal += $item['subtotal'];
+    $paymentMethod = $item['payment_method'];
 }
 
 $statusColors = [
@@ -531,6 +534,10 @@ $statusColor = isset($statusColors[$normalizedStatus]) ? $statusColors[$normaliz
                             <?php echo $normalizedStatus; ?>
                         </span>
                     </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Payment method:</div>
+                    <div class="info-value"><?php echo $paymentMethod ; ?></div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Total Items:</div>
