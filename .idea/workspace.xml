@@ -5,25 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1fac7c0a-c0e2-4e14-8a01-f1184c072205" name="Changes" comment="merge &quot;HO&quot; and &quot;SANG&quot;">
-      <change afterPath="$PROJECT_DIR$/Admin/assets/script/darkmode.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/User/assets/styles/signin-signup.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/customer_images/profile_1746937173.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/common.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/assets/styles/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/assets/styles/login.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/index.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/overview.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/overview.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/detail-product.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/bag.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/bag.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/common.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/pay.css" beforeDir="false" afterPath="$PROJECT_DIR$/User/assets/styles/pay.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/signin.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/assets/styles/signup.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/pages/bag.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/bag.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/pages/detail-product.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/detail-product.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/pages/pay.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/pay.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/pages/signin.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/signin.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User/pages/signup.php" beforeDir="false" afterPath="$PROJECT_DIR$/User/pages/signup.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/pages/product.php" beforeDir="false" afterPath="$PROJECT_DIR$/admin/pages/product.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/order.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/order.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/statistic.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/statistic.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Admin/pages/sub-page/order-detail.php" beforeDir="false" afterPath="$PROJECT_DIR$/Admin/pages/sub-page/order-detail.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,29 +50,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/xampp/htdocs/sgu-coursework-web/user/assets/styles&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "Merging main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/xampp/htdocs/sgu-coursework-web/user/assets/styles",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\xampp\htdocs\sgu-coursework-web\user\assets\styles" />
@@ -139,7 +125,7 @@
       <workItem from="1746765061267" duration="3124000" />
       <workItem from="1746853073030" duration="12442000" />
       <workItem from="1746870556727" duration="22324000" />
-      <workItem from="1746924378908" duration="20277000" />
+      <workItem from="1746924378908" duration="21176000" />
     </task>
     <task id="LOCAL-00001" summary="merge &quot;HO&quot; and &quot;SANG&quot;">
       <option name="closed" value="true" />

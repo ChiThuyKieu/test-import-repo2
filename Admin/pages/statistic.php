@@ -34,7 +34,6 @@ function getTopCustomers($startDate = null, $endDate = null)
             SUM(o.total_amount) as total_purchase
             FROM customer_info_details c
             JOIN orders o ON c.id = o.customer_account_id	
-            JOIN order_items oi ON o.id = oi.order_id
             WHERE o.status = 'Delivered'";
 
     // Add date filter if provided
@@ -71,7 +70,8 @@ function getCustomerOrders($customerId, $startDate = null, $endDate = null)
                 orders o
                 JOIN order_items oi ON o.id = oi.order_id
             WHERE 
-                o.customer_account_id = ? AND o.status = 'Delivered'";
+                o.customer_account_id = ? AND o.status = 'Delivered'
+                GROUP BY o.id, o.order_date, o.total_amount, o.status";
 
     // Add date filter if provided
     if ($startDate && $endDate) {
@@ -158,15 +158,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
     <!--styles -->
     <link rel="stylesheet" href="../assets/styles/common.css">
     <link rel="stylesheet" href="../assets/styles/statistic.css">
-    <script>
-        (function () {
-            const theme = localStorage.getItem('theme');
-            if (theme === 'dark') {
-                document.documentElement.classList.add('dark-mode');
-            }
-        })();
-    </script>
-
 </head>
 
 <body>
@@ -298,7 +289,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
                                 <?php echo htmlspecialchars($customer['last_name']); ?><br>
                                 <strong>Phone:</strong> <?php echo htmlspecialchars($customer['phone']); ?>
                             </td>
-                            <td colspan="5"><strong>Order List (Delivered Only)</strong></td>
+                            <td colspan="5"><strong>Order List </strong></td>
                         </tr>
 
                         <?php foreach ($customer['orders'] as $order): ?>
@@ -327,8 +318,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['filter'])) {
         </div>
     </div>
 </div>
-
-<script src="../assets/script/darkmode.js"></script>
 </body>
 
 </html>
