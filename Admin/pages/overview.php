@@ -2,6 +2,12 @@
 include "../includes/admin-check.php";
 include "../includes/connect.php";
 global $conn;
+
+$revenueQuery = $conn->query("SELECT DATE(order_date) AS order_date, SUM(total_amount) AS revenue FROM orders GROUP BY DATE(order_date)");
+$revenueData = [];
+while ($row = $revenueQuery->fetch_assoc()) {
+    $revenueData[] = $row;
+}
 ?>
 
 <!DOCTYPE html>
@@ -146,9 +152,45 @@ global $conn;
                 ?>
             </div>
         </div>
+        <div class="content__overview">
+            <canvas id="revenueChart" width="400" height="200"></canvas>
+        </div>
     </div>
 </div>
 <script src="../assets/script/darkmode.js"></script>
 </body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const revenueData = <?php echo json_encode($revenueData); ?>;
 
+    const labels = revenueData.map(item => item.order_date); // Ngày
+    const data = revenueData.map(item => item.revenue); // Doanh thu
+
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line', // Loại biểu đồ (line, bar, etc.)
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Revenue',
+                data: data,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Revenue Over Time'
+                }
+            }
+        }
+    });
+</script>
 </html>
