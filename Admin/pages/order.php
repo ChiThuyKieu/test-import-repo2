@@ -147,58 +147,68 @@ include '../includes/admin-check.php'
         <div class="list-order">
             <?php
             $status = $_GET['status'] ?? 'All';
-            $from_date = $_GET['from_date'] ?? '';
-            $to_date = $_GET['to_date'] ?? '';
-            $address = $_GET['address'] ?? '';
-            // Kiểm tra và xử lý dữ liệu đầu vào
-            $sql = "SELECT  o.id as orderid, o.status as order_status, 
-             o.total_amount as total , c.phone as phonee, o.order_date, o.shipping_address,
-             c.first_name, c.last_name, o.name ,o.phone,
-             GROUP_CONCAT(d.product_id SEPARATOR ', ') AS product_ids
-         FROM orders o 
-         JOIN customer_info_details c ON o.customer_account_id = c.id
-         Join order_items d ON o.id = d.order_id
-        WHERE 1
-         GROUP BY o.id
-         order by o.id desc";
+$from_date = $_GET['from_date'] ?? '';
+$to_date = $_GET['to_date'] ?? '';
+$address = $_GET['address'] ?? '';
 
+// Base query
+$sql = "SELECT o.id as orderid, o.status as order_status,
+        o.total_amount as total, c.phone as phonee, o.order_date, o.shipping_address,
+        c.first_name, c.last_name, o.name, o.phone,
+        GROUP_CONCAT(d.product_id SEPARATOR ', ') AS product_ids
+        FROM orders o
+        JOIN customer_info_details c ON o.customer_account_id = c.id
+        JOIN order_items d ON o.id = d.order_id
+        WHERE 1";
 
-            $params = [];
-            $types = "";
-            $name = [];
-            $phonee = [];
+$params = [];
+$types = "";
 
+// Add conditions based on filters
+if ($status !== 'All') {
+    $sql .= " AND o.status = ?";
+    $params[] = $status;
+    $types .= "s";
+}
 
-            if ($status !== 'All') {
-                $sql .= " AND o.status = ?";
-                $params[] = $status;
-                $types .= "s";
-            }
-            if (!empty($from_date) && !empty($to_date)) {
-                $sql .= " AND o.order_date BETWEEN ? AND ?";
-                $params[] = $from_date;
-                $params[] = $to_date;
-                $types .= "ss";
-            }
-            if (!empty($address)) {
-                $sql .= " AND o.shipping_address LIKE ?";
-                $params[] = "%$address%";
-                $types .= "s";
-            }
+if (!empty($from_date) && !empty($to_date)) {
+    $sql .= " AND o.order_date BETWEEN ? AND ?";
+    $params[] = $from_date;
+    $params[] = $to_date;
+    $types .= "ss";
+}
 
-            // Chuẩn bị và bind
-            $stmt = $conn->prepare($sql);
-            if (!$stmt) {
-                die("Lỗi prepare: " . $conn->error);
-            }
+if (!empty($address)) {
+    $sql .= " AND o.shipping_address LIKE ?";
+    $params[] = "%$address%";
+    $types .= "s";
+}
 
-            if (!empty($params)) {
-                // bind_param chỉ chấp nhận biến rời, không phải mảng → dùng unpack (...)
-                $stmt->bind_param($types, ...$params);
-            }
+// Add GROUP BY and ORDER BY
+$sql .= " GROUP BY o.id ORDER BY o.id DESC";
 
-            $stmt->execute();
-            $result = $stmt->get_result();
+// Prepare and execute the statement
+$stmt = $conn->prepare($sql);
+if (!$stmt) {
+    die("Prepare error: " . $conn->error);
+}
+
+// Only bind parameters if there are any
+if (!empty($params)) {
+    // Dynamic parameter binding
+    $bind_params = array($types);
+    foreach ($params as $key => $value) {
+        $bind_params[] = &$params[$key];
+    }
+    call_user_func_array(array($stmt, 'bind_param'), $bind_params);
+}
+
+// Execute the statement
+if (!$stmt->execute()) {
+    die("Execute error: " . $stmt->error);
+}
+
+$result = $stmt->get_result();
 
             // In bảng
             echo '
