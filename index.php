@@ -215,6 +215,7 @@ $id = $_SESSION['id'] ?? NULL;
         }
 
         $conditions[] = "hidden = 1";
+        $conditions[] = "quantity_received > 0";
         
         // Gộp các điều kiện, nếu không có điều kiện thì WHERE 1 (luôn đúng)
         $where = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
