@@ -17,6 +17,7 @@ if (isset($_POST['delete-prod']) && $prod['sold'] > 0) {
     echo '<script> alert("Product sold -> product has hidden"); </script>';
     echo '<script>window.location.href = "../product.php";</script>';
 } else if (isset($_POST['delete-prod']) && $prod['sold'] == 0) {
+    echo $id; // tính năng xóa sản phẩm
     echo '<script> 
             if(confirm("Are you sure you want to delete this product?")){
                 const form = document.createElement("form");
@@ -114,46 +115,47 @@ if (isset($_POST['update-desc'])) {
 </head>
 
 <body>
-<div class="header">
-    <div class="fixed">
-        <div class="back-page">
-            <a href="../product.php" class="back-btn">Back</a>
-        </div>
-        <div class="name-prod">
-            <h1 class="heading"><?= $prod['name'] ?></h1>
-        </div>
-        <div class="delete-action">
-            <form action="" method="post" class="delete-form">
-                <button class="delete-btn" name="delete-prod">Delete</button>
-            </form>
+    <div class="header">
+        <div class="fixed">
+            <div class="back-page">
+                <a href="../product.php" class="back-btn">Back</a>
+            </div>
+            <div class="name-prod">
+                <h1 class="heading"><?= $prod['name'] ?></h1>
+            </div>
+            <div class="delete-action">
+                <form action="" method="post" class="delete-form">
+                    <button class="delete-btn" name="delete-prod">Delete</button>
+                </form>
+            </div>
         </div>
     </div>
-</div>
 
-<div class="group-image">
-    <?php
+    <div class="group-image">
+        <?php
     // all image
     while ($row = $result->fetch_assoc()) {
         echo '<img src="../../../assets/shoes-img/' . $row['image_url'] . '" alt="shoes" class="image-prod">';
     }
     ?>
-</div>
-<div class="group">
-    <div class="left">
-        <form action="" method="post">
-            <label for="desc">Description</label>
-            <textarea id="desc" name="description" rows="52" spellcheck="false"><?= $prod['description'] ?></textarea>
-            <button type="submit" name="update-desc" class="update-btn">update description</button>
-        </form>
     </div>
-    <div class="right">
-        <form action="" method="post" class="form-update" enctype="multipart/form-data">
-            <label for="img_prod">Image</label>
-            <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple>
-            <div id="preview"></div>
-            <script>
+    <div class="group">
+        <div class="left">
+            <form action="" method="post">
+                <label for="desc">Description</label>
+                <textarea id="desc" name="description" rows="52"
+                    spellcheck="false"><?= $prod['description'] ?></textarea>
+                <button type="submit" name="update-desc" class="update-btn">update description</button>
+            </form>
+        </div>
+        <div class="right">
+            <form action="" method="post" class="form-update" enctype="multipart/form-data">
+                <label for="img_prod">Image</label>
+                <input type="file" id="img_prod" name="img_prod[]" accept="image/*" multiple>
+                <div id="preview"></div>
+                <script>
                 // Lắng nghe khi người dùng chọn file
-                document.getElementById('img_prod').addEventListener('change', function (e) {
+                document.getElementById('img_prod').addEventListener('change', function(e) {
                     const preview = document.getElementById('preview');
                     preview.innerHTML = ''; // Xóa ảnh cũ nếu có
                     const files = e.target.files;
@@ -172,10 +174,10 @@ if (isset($_POST['update-desc'])) {
                         }
                     }
                 });
-            </script>
-            <label for="category_id">Category</label>
-            <select name="category" id="category_id" class="category-btn">';
-                <?php
+                </script>
+                <label for="category_id">Category</label>
+                <select name="category" id="category_id" class="category-btn">';
+                    <?php
                 // lấy option hiện tại trong db và tên
                 $stmt = $conn->query('SELECT * FROM categories WHERE id =' . $prod['category_id']);
                 $row = $stmt->fetch_assoc();
@@ -186,8 +188,8 @@ if (isset($_POST['update-desc'])) {
                     echo '<option value="' . $row['id'] . '">' . $row['name'] . '</option>';
                 }
                 ?>
-            </select>
-            <?php
+                </select>
+                <?php
             echo '
             <label for="price">Price</label>
             <input type="number" name="price" value="' . $prod['price'] . '"><br>
@@ -224,7 +226,7 @@ if (isset($_POST['update-desc'])) {
 </div>';
             ?>
 
-            <?php
+                <?php
 
             ?>
 </body>
