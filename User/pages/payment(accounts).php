@@ -218,7 +218,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id'])) {
             <!-- Thông tin chi tiết thẻ -->
             <div class="infor" id="infoView">
                 <p>BANK NAME:</p>
-                <img id="card-logo" src="" alt="">
+                <img id="card-logo" src="../assets/IMG_VID/icon/card_no_information.png" alt="">
                 <p>ACCOUNT NUMBER: </p>
                 <input type="text" class="text_box" id="card-number" readonly>
                 <p>NAME: </p>
