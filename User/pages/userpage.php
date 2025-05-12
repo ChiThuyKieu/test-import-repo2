@@ -292,7 +292,7 @@ if (isset($_POST['save_address'])) {
 
             <img style="border-radius: 50%; border: 0.347222vw solid #7b7b7b;" src="<?= $_SESSION['image_url'] ?>"
                  alt="user_picture">
-                 <p class="name"><?= htmlspecialchars($_SESSION['first_name'] . ' ' . $_SESSION['last_name']) ?></p>
+                 <p class="name"><?= htmlspecialchars($_SESSION['last_name'] . ' ' . $_SESSION['first_name']) ?></p>
             <input type="checkbox" id="toggle" hidden>
             <form method="POST" enctype="multipart/form-data" id="cropForm">
                 <div class="file-upload">
