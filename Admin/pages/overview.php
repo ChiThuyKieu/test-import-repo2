@@ -3,7 +3,11 @@ include "../includes/admin-check.php";
 include "../includes/connect.php";
 global $conn;
 
-$revenueQuery = $conn->query("SELECT DATE(order_date) AS order_date, SUM(total_amount) AS revenue FROM orders GROUP BY DATE(order_date)");
+// Truy vấn doanh thu theo ngày, chỉ tính các đơn hàng có trạng thái "delivered"
+$revenueQuery = $conn->query("SELECT DATE(order_date) AS order_date, SUM(total_amount) AS revenue 
+                              FROM orders 
+                              WHERE status = 'delivered' 
+                              GROUP BY DATE(order_date)");
 $revenueData = [];
 while ($row = $revenueQuery->fetch_assoc()) {
     $revenueData[] = $row;
