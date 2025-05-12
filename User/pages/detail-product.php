@@ -490,7 +490,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                             </div>
                         </div>
                     </a>
-                    <button class="quick-add-btn" onclick="">Quick Add</button>
+                    <!-- <button class="quick-add-btn" onclick="">Quick Add</button> -->
                 </div>
                 <?php
             }
