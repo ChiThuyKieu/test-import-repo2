@@ -214,6 +214,8 @@ $id = $_SESSION['id'] ?? NULL;
             $conditions[] = "price <= $maxPrice";
         }
 
+        $conditions[] = "hidden = 1";
+        
         // Gộp các điều kiện, nếu không có điều kiện thì WHERE 1 (luôn đúng)
         $where = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
