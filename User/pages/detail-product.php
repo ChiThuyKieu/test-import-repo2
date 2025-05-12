@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                 echo '
                             <a href="signin.php">
                                 <p class="signin_button">Sign in</p>
-                                <img class="user-img" src="../assets/IMG_VID/icon/user.png" alt="user_img">
+                                <img class="user-img" src="../assets/IMG_VID/icon/user.png" alt="user_img_id_null">
                             </a>';
             } else {
                 $customer = $conn->query('SELECT * FROM customer_accounts 
@@ -119,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_to_bag'])) {
                         WHERE customer_accounts.id =' . $id_customer);
                 $result = $customer->fetch_assoc();
                 echo '
-                            <a href="user/pages/userpage.php">
+                            <a href="userpage.php">
                             <p class="user_name">' . $result['last_name'] . ' ' . $result['first_name'] . '</p>';
 
                 if ($result['image_url'] == NULL || $result['image_url'] == "") {
